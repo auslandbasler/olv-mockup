@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OLV Baselland – Redaktions-Studio (Entwurf)</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F6F8}
+.pic-sprint{background:#ECEDF1 url(img/sprintstaffel.svg) center/cover no-repeat}
+a{color:#D6001C}a:hover{color:#A30015}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
+button{cursor:pointer}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid #1F3A8A;outline-offset:2px}
+</style>
+</head>
+<body>
+<div style="background: #1A1C24; color: #FFFFFF; font: 13px Inter, system-ui, sans-serif; text-align: center; padding: 8px 16px">Entwurf · Mockup für die neue Webseite der OLV Baselland – Inhalte sind Beispiele.</div>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1A1C24; background: #F6F6F8; min-width: 0">
+
+<!-- App-Kopfzeile -->
+<header style="background: #FFFFFF; border-bottom: 1px solid #E3E4E9">
+<div style="max-width: 1360px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #D6001C">
+<img src="img/logo-red.webp" alt="OLV Baselland" width="75" height="52" style="display: block; width: 75px; height: 52px">
+</a>
+<h1 style="margin: 0; flex: 1 1 200px; font-size: 20px; font-weight: 600; color: #D6001C; padding-left: 24px; border-left: 1px solid #E3E4E9">Redaktions-Studio</h1>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #3A3D47">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#FDE8EA" stroke="#F5B8C0" stroke-width="1"></circle><circle cx="16" cy="12" r="5" fill="none" stroke="#D6001C" stroke-width="1.6"></circle><path d="M6 27 C8 20 24 20 26 27" fill="none" stroke="#D6001C" stroke-width="1.6" stroke-linecap="round"></path></svg>
+<span><strong style="color: #1A1C24">Lea M.</strong> · Jugend-Reporterin</span>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1360px; margin: 0 auto; padding: 32px 24px 24px">
+<p style="margin: 0; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #1F3A8A">Mitgliederbereich</p>
+<h2 style="margin: 8px 0 0; font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; color: #D6001C">Beitrag erstellen</h2>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; max-width: 720px; color: #3A3D47">Einmal erfassen, auf mehreren Kanälen ausspielen. Das Kommunikationsteam gibt jeden Beitrag frei, bevor er erscheint.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 28px; align-items: flex-start">
+
+<!-- Linke Spalte -->
+<aside style="flex: 1 1 260px; max-width: 100%; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<section aria-labelledby="h-vorlagen" style="background: #FFFFFF; border: 1px solid #E3E4E9; border-radius: 20px; padding: 24px">
+<h3 id="h-vorlagen" style="margin: 0; font-size: 20px; color: #1A1C24">Vorlagen</h3>
+<p style="margin: 6px 0 14px; font-size: 14px; color: #5B5F6D">Wähle einen Ausgangspunkt für deinen Beitrag.</p>
+<div id="templates" style="display: flex; flex-direction: column; gap: 8px">
+
+</div>
+</section>
+
+<section aria-labelledby="h-plan" style="background: #FFFFFF; border: 1px solid #E3E4E9; border-radius: 20px; padding: 24px">
+<h3 id="h-plan" style="margin: 0; font-size: 20px; color: #1A1C24">Redaktionsplan</h3>
+<p style="margin: 6px 0 14px; font-size: 14px; color: #5B5F6D">Die nächsten vier Slots</p>
+<ul id="slots" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+
+</ul>
+</section>
+</aside>
+
+<!-- Mitte: Editor -->
+<section aria-labelledby="h-editor" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E4E9; border-radius: 20px; padding: 28px">
+<h3 id="h-editor" style="margin: 0; font-size: 22px; color: #1A1C24">Editor</h3>
+<p style="margin: 6px 0 20px; font-size: 14px; color: #5B5F6D">Vorlage: <strong class="tplName" style="color: #1A1C24"></strong></p>
+
+<label for="f-title" style="display: block; font-size: 13px; font-weight: 600; color: #3A3D47">Titel</label>
+<input id="f-title" type="text" placeholder="Worum geht es?" style="box-sizing: border-box; width: 100%; margin-top: 4px; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #C5C8D2; border-radius: 10px; background: #FFFFFF">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 18px">
+<label for="f-text" style="font-size: 13px; font-weight: 600; color: #3A3D47">Text</label>
+<span id="counter"></span>
+</div>
+<textarea id="f-text" rows="8" maxlength="2200" placeholder="Erzähl deine Geschichte …" style="box-sizing: border-box; width: 100%; margin-top: 4px; font: inherit; font-size: 16px; line-height: 1.5; padding: 12px 14px; border: 1px solid #C5C8D2; border-radius: 10px; background: #FFFFFF; resize: vertical"></textarea>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 18px; align-items: flex-start">
+<div style="flex: 0 1 200px; min-width: 160px">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #D6001C">Foto</p>
+<div class="pic-sprint" role="img" aria-label="Beitragsfoto: Sprint-OL in der Altstadt" style="width: 100%; aspect-ratio: 4 / 5; color: #3A3D47; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 14px; text-align: center"></div>
+</div>
+<div style="flex: 1 1 280px; min-width: 0">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #D6001C">Hashtag-Vorschläge</p>
+<div id="tags" style="display: flex; flex-wrap: wrap; gap: 8px">
+
+</div>
+<p style="margin: 8px 0 0; font-size: 13px; color: #5B5F6D">Gewählte Hashtags erscheinen unter dem Text in der Vorschau.</p>
+
+<label style="display: flex; gap: 12px; align-items: flex-start; margin-top: 22px; padding: 16px; background: #F6F6F8; border: 1px solid #E3E4E9; border-radius: 14px; font-size: 15px; line-height: 1.45; color: #1A1C24">
+<input id="consent" type="checkbox" style="flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #D6001C">
+<span>Alle abgebildeten Personen haben zugestimmt (bei Minderjährigen: Eltern)</span>
+</label>
+</div>
+</div>
+
+<fieldset style="margin: 24px 0 0; padding: 0; border: 0; min-width: 0">
+<legend style="padding: 0; font-size: 13px; font-weight: 600; color: #D6001C">Kanäle</legend>
+<div id="channels" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px">
+
+</div>
+</fieldset>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; align-items: flex-end">
+<label for="f-date" style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #3A3D47; flex: 1 1 160px">Geplante Veröffentlichung: Datum
+<input id="f-date" type="date" style="font: inherit; font-weight: 400; font-size: 16px; padding: 11px 14px; border: 1px solid #C5C8D2; border-radius: 10px; background: #FFFFFF">
+</label>
+<label for="f-time" style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #3A3D47; flex: 1 1 120px">Uhrzeit
+<input id="f-time" type="time" style="font: inherit; font-weight: 400; font-size: 16px; padding: 11px 14px; border: 1px solid #C5C8D2; border-radius: 10px; background: #FFFFFF">
+</label>
+<p style="margin: 0; flex: 2 1 200px; font-size: 14px; color: #5B5F6D">Geplant für: <strong id="planText" style="color: #1A1C24"></strong></p>
+</div>
+</section>
+
+<!-- Rechts: Vorschau -->
+<aside aria-labelledby="h-preview" style="flex: 1 1 320px; max-width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+<h3 id="h-preview" style="margin: 0; font-size: 20px; color: #1A1C24">Live-Vorschau</h3>
+<div style="display: flex; gap: 6px">
+<button type="button" id="igBtn">Instagram</button>
+<button type="button" id="webBtn">Webseite-News</button>
+</div>
+</div>
+
+<article id="previewIg" style="background: #FFFFFF; border: 1px solid #E3E4E9; border-radius: 20px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px">
+<span style="width: 34px; height: 34px; border-radius: 50%; border: 1px solid #E3E4E9; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none"><img src="img/mark-red.webp" alt="" style="width: 22px; height: 26px"></span>
+<span style="font-weight: 600; font-size: 14px; color: #1A1C24">olv_baselland</span>
+</div>
+<div class="pic-sprint" role="img" aria-label="Beitragsfoto" style="width: 100%; aspect-ratio: 4 / 5; color: #3A3D47; display: flex; align-items: center; justify-content: center; font-size: 14px"></div>
+<div style="padding: 14px 16px 18px; font-size: 14px; line-height: 1.5; color: #1A1C24">
+<p style="margin: 0"><strong>olv_baselland</strong> <span id="igTitle"></span></p>
+<p style="margin: 6px 0 0; color: #3A3D47"><span id="igBody"></span></p>
+<p style="margin: 8px 0 0; color: #1F3A8A; word-break: break-word"><span id="tagsText"></span></p>
+</div>
+</article>
+
+<article id="previewWeb" hidden style="background: #FFFFFF; border: 1px solid #E3E4E9; border-radius: 20px; overflow: hidden">
+<div class="pic-sprint" role="img" aria-label="Beitragsfoto" style="width: 100%; aspect-ratio: 16 / 10; color: #3A3D47; display: flex; align-items: center; justify-content: center; font-size: 14px"></div>
+<div style="padding: 20px 22px 24px">
+<p style="margin: 0; font-size: 13px; color: #5B5F6D"><span id="webDate"></span> · <span class="tplName"></span></p>
+<h3 style="margin: 6px 0 0; font-size: 22px; line-height: 1.2; color: #D6001C"><span id="webTitle"></span></h3>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #3A3D47"><span id="webBody"></span></p>
+<p style="margin: 12px 0 0; font-size: 14px; font-weight: 600; color: #D6001C">Weiterlesen →</p>
+</div>
+</article>
+
+<p style="margin: 0; font-size: 13px; color: #5B5F6D">Ausgespielt auf: <span id="channelSummary"></span></p>
+</aside>
+</div>
+
+<!-- Workflow-Leiste -->
+<section aria-labelledby="h-flow" style="margin-top: 28px; background: #FFFFFF; border: 1px solid #E3E4E9; border-radius: 20px; padding: 24px 28px">
+<h3 id="h-flow" style="margin: 0; font-size: 20px; color: #1A1C24">Freigabe-Ablauf</h3>
+<ol id="steps" style="margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px">
+
+</ol>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 22px; align-items: center">
+<button type="button" id="sendBtn" style="font: inherit; font-weight: 600; font-size: 16px; border: 0; padding: 14px 24px; border-radius: 12px"></button>
+<p id="hint" role="status" style="margin: 0; flex: 1 1 280px; font-size: 14px; line-height: 1.45; color: #5E4B00; background: #FFF6CC; border-radius: 10px; padding: 10px 14px"></p>
+<p id="statusMsg" hidden role="status" style="margin: 0; flex: 1 1 280px; font-size: 15px; line-height: 1.45; color: #D6001C; background: #FDE8EA; border-radius: 10px; padding: 12px 16px; font-weight: 500"></p>
+<button type="button" id="advanceBtn" hidden style="font: inherit; font-weight: 600; font-size: 14px; padding: 11px 16px; border-radius: 10px; border: 1px solid #C5C8D2; background: #FFFFFF; color: #1A1C24"></button>
+<button type="button" id="resetBtn" hidden style="font: inherit; font-weight: 600; font-size: 14px; padding: 11px 16px; border-radius: 10px; border: 0; background: #F1F1F4; color: #1A1C24">Neuen Entwurf beginnen</button>
+</div>
+<p style="margin: 14px 0 0; font-size: 13px; color: #5B5F6D">Die Schaltfläche für die nächste Stufe dient in diesem Mockup nur zur Demonstration; im Alltag setzt das Kommunikationsteam die Stufen.</p>
+</section>
+
+<!-- Meine Beiträge -->
+<section aria-labelledby="h-mine" style="margin-top: 24px; background: #FFFFFF; border: 1px solid #E3E4E9; border-radius: 20px; padding: 24px 28px">
+<h3 id="h-mine" style="margin: 0; font-size: 20px; color: #1A1C24">Meine Beiträge</h3>
+<ul id="myPosts" style="margin: 14px 0 0; padding: 0; list-style: none">
+
+</ul>
+</section>
+</main>
+</div>
+
+<script>
+/* ==========================================================================
+   Redaktions-Studio – Logik (reines JavaScript, ohne Build)
+   Aufbau: 1) Daten (Vorlagen, Hashtags, Kanäle ...)  2) Zustand
+           3) Anzeige aktualisieren  4) Klicks und Eingaben
+   ========================================================================== */
+
+// ---- 1) Daten ----
+// Vorlagen: beim Anklicken werden Titel und Text im Editor ersetzt
+var VORLAGEN = [
+  { id: 'result', label: 'Resultat / Medaille', hint: 'Platz, Strecke, Wettkampf', title: 'Silber über die Mitteldistanz', body: 'Am Wochenende bin ich im [Ort] gelaufen und habe [Platz] belegt. Die schwierigste Stelle war die Routenwahl zu Posten [Nr.]. Danke an alle, die mich unterstützt haben!' },
+  { id: 'training', label: 'Trainingsbericht', hint: 'Was wir geübt haben', title: 'Training im [Wald]: Postenarbeit', body: 'Am Mittwoch haben wir im [Wald] Postenarbeit geübt. Schwerpunkt: [Thema]. Mein wichtigster Tipp für alle Einsteiger: [Tipp].' },
+  { id: 'event', label: 'Event-Ankündigung', hint: 'Datum, Ort, Anmeldung', title: 'Kommt mit zum [Event]!', body: 'Am [TT.MM.] findet der [Event] in [Ort] statt. Treffpunkt ist um [Uhrzeit]. Anmeldung und Mitfahrt über die Mitfahrbörse des Vereins.' },
+  { id: 'three', label: '3 Fragen an …', hint: 'Kurzinterview', title: '3 Fragen an [Name]', body: '1. Wie bist du zum OL gekommen? [Antwort]\n2. Was ist dein Lieblingsgelände? [Antwort]\n3. Welchen Tipp gibst du Neulingen? [Antwort]' },
+  { id: 'route', label: 'Routenwahl-Analyse (Karte)', hint: 'Karte mit Routen erklären', title: 'Meine Routenwahl zu Posten [Nr.]', body: 'Zu Posten [Nr.] gab es zwei Varianten: [Variante A] und [Variante B]. Ich habe mich für [Variante] entschieden, weil [Grund]. Im Nachhinein [Fazit].' }
+];
+// Redaktionsplan (nur Anzeige)
+var SLOTS = [
+  { date: '[TT.MM.]', what: 'Resultat-Post (Instagram)', who: 'Zuständig: Kommunikationsteam' },
+  { date: '[TT.MM.]', what: 'Newsletter-Teaser', who: 'Zuständig: [Name], Newsletter' },
+  { date: '[TT.MM.]', what: 'Trainingsbericht Jugend', who: 'Zuständig: Lea M.' },
+  { date: '[TT.MM.]', what: 'Event-Ankündigung', who: 'Zuständig: [Name], Events' }
+];
+var HASHTAGS = ['#olvbaselland', '#orienteering', '#ol', '#baselland'];
+var KANAELE = [
+  { id: 'web', label: 'Webseite' },
+  { id: 'ig', label: 'Instagram' },
+  { id: 'nl', label: 'Newsletter' },
+  { id: 'wa', label: 'WhatsApp' }
+];
+var STUFEN = ['Entwurf', 'Zur Freigabe', 'Freigegeben', 'Veröffentlicht'];
+var BEITRAEGE = [
+  { title: 'Training im Wald: Postenarbeit', meta: 'Trainingsbericht · Webseite, Instagram', status: 'Entwurf', badgeStyle: 'font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #F1F1F4; color: #3A3D47' },
+  { title: '3 Fragen an unsere neue Jugendleiterin', meta: 'Interview · Newsletter, WhatsApp', status: 'Zur Freigabe', badgeStyle: 'font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #FFF6CC; color: #5E4B00' },
+  { title: 'Erster Posten gefunden!', meta: 'Resultat · Webseite, Instagram', status: 'Veröffentlicht', badgeStyle: 'font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #FDE8EA; color: #D6001C' }
+];
+var DEMO_LABELS = ['', 'Demo: Kommunikationsteam gibt frei', 'Demo: Veröffentlichung auslösen', ''];
+
+// ---- 2) Zustand ----
+var state = {
+  tpl: 'result',
+  tagSel: ['#olvbaselland', '#orienteering'],
+  chOn: { web: true, ig: true, nl: false, wa: false },
+  mode: 'ig',     // Vorschau: 'ig' oder 'web'
+  status: 0       // 0 Entwurf, 1 Zur Freigabe, 2 Freigegeben, 3 Veröffentlicht
+};
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function cut(s, n) { return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + ' … mehr' : s; }
+function setAll(cls, text) {
+  var els = document.getElementsByClassName(cls);
+  for (var i = 0; i < els.length; i++) els[i].textContent = text;
+}
+
+// ---- 3) Anzeige ----
+function render() {
+  var title = $('f-title').value, body = $('f-text').value, consent = $('consent').checked;
+  var pubDate = $('f-date').value, pubTime = $('f-time').value;
+
+  // Vorlagen
+  var tplName = '';
+  $('templates').innerHTML = VORLAGEN.map(function (t) {
+    var on = t.id === state.tpl;
+    if (on) tplName = t.label;
+    return '<button type="button" data-tpl="' + t.id + '" aria-pressed="' + on + '" style="text-align: left; font: inherit; width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid ' + (on ? '#D6001C' : '#E3E4E9') + '; background: ' + (on ? '#D6001C' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#1A1C24') + '">' +
+      '<span style="display: block; font-weight: 600; font-size: 15px">' + esc(t.label) + '</span>' +
+      '<span style="display: block; margin-top: 2px; font-size: 13px; opacity: 0.8">' + esc(t.hint) + '</span></button>';
+  }).join('');
+  setAll('tplName', tplName);
+
+  // Hashtags
+  $('tags').innerHTML = HASHTAGS.map(function (h) {
+    var on = state.tagSel.indexOf(h) >= 0;
+    return '<button type="button" data-tag="' + esc(h) + '" aria-pressed="' + on + '" style="font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid ' + (on ? '#D6001C' : '#C5C8D2') + '; background: ' + (on ? '#FDE8EA' : '#FFFFFF') + '; color: ' + (on ? '#D6001C' : '#1A1C24') + '">' + esc(h) + '</button>';
+  }).join('');
+  $('tagsText').textContent = state.tagSel.join(' ');
+
+  // Kanäle
+  var chNames = [];
+  $('channels').innerHTML = KANAELE.map(function (c) {
+    var on = !!state.chOn[c.id];
+    if (on) chNames.push(c.label);
+    return '<button type="button" data-ch="' + c.id + '" aria-pressed="' + on + '" style="font: inherit; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 12px; border: 1px solid ' + (on ? '#D6001C' : '#C5C8D2') + '; background: ' + (on ? '#D6001C' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#1A1C24') + '">' +
+      '<span style="font-weight: 600; font-size: 15px">' + esc(c.label) + '</span>' +
+      '<span style="font-size: 12px; font-weight: 600; opacity: 0.85">' + (on ? 'An' : 'Aus') + '</span></button>';
+  }).join('');
+  var channelSummary = chNames.length ? chNames.join(', ') : 'noch kein Kanal gewählt';
+  $('channelSummary').textContent = channelSummary;
+
+  // Zähler
+  $('counter').textContent = body.length + ' / 2200';
+  $('counter').style.cssText = 'font-size: 13px; font-weight: 600; color: ' + (body.length > 2000 ? '#1F3A8A' : '#5B5F6D');
+
+  // Planung
+  var planText = '[TT.MM.] [HH:MM]', webDate = '[TT.MM.JJJJ]';
+  if (pubDate) {
+    var dp = pubDate.split('-');
+    webDate = dp[2] + '.' + dp[1] + '.' + dp[0];
+    planText = webDate + ', ' + pubTime + ' Uhr';
+  }
+  $('planText').textContent = planText;
+
+  // Vorschau
+  var pillBase = 'font: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 999px; ';
+  var pillOn = 'border: 0; background: #D6001C; color: #FFFFFF', pillOff = 'border: 1px solid #C5C8D2; background: #FFFFFF; color: #1A1C24';
+  $('igBtn').setAttribute('aria-pressed', state.mode === 'ig');
+  $('webBtn').setAttribute('aria-pressed', state.mode === 'web');
+  $('igBtn').style.cssText = pillBase + (state.mode === 'ig' ? pillOn : pillOff);
+  $('webBtn').style.cssText = pillBase + (state.mode === 'web' ? pillOn : pillOff);
+  $('previewIg').hidden = state.mode !== 'ig';
+  $('previewWeb').hidden = state.mode !== 'web';
+  var shownTitle = title || 'Titel fehlt noch';
+  $('igTitle').textContent = shownTitle;
+  $('igBody').textContent = cut(body, 140);
+  $('webTitle').textContent = shownTitle;
+  $('webBody').textContent = cut(body, 240);
+  $('webDate').textContent = webDate;
+
+  // Freigabe-Ablauf
+  $('steps').innerHTML = STUFEN.map(function (l, i) {
+    var done = i < state.status, cur = i === state.status;
+    return '<li style="flex: 1 1 160px; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; border: 1px solid ' + (cur ? '#D6001C' : '#E3E4E9') + '; background: ' + (cur ? '#D6001C' : (done ? '#FDE8EA' : '#FFFFFF')) + '; color: ' + (cur ? '#FFFFFF' : (done ? '#D6001C' : '#5B5F6D')) + '">' +
+      '<span style="flex: none; width: 28px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: ' + (cur ? '#FFD200' : (done ? '#FFFFFF' : '#F1F1F4')) + '; color: ' + (cur ? '#1A1A1A' : '#D6001C') + '">' + (done ? '✓' : (i + 1)) + '</span>' +
+      '<span style="font-weight: 600; font-size: 15px">' + esc(l) + '</span></li>';
+  }).join('');
+
+  var canSend = state.status === 0 && consent && !!title;
+  var send = $('sendBtn');
+  send.textContent = state.status === 0 ? 'Zur Freigabe senden' : 'Zur Freigabe gesendet';
+  send.setAttribute('aria-disabled', canSend ? 'false' : 'true');
+  send.style.background = canSend ? '#FFD200' : '#E6E6EA';
+  send.style.color = canSend ? '#1A1A1A' : '#636776';
+  send.style.cursor = canSend ? 'pointer' : 'not-allowed';
+
+  var hint = $('hint');
+  hint.hidden = !(state.status === 0 && !canSend);
+  hint.textContent = !consent ? 'Bitte bestätige zuerst, dass alle abgebildeten Personen zugestimmt haben (bei Minderjährigen: Eltern).' : 'Bitte gib deinem Beitrag einen Titel.';
+
+  var msgs = [
+    '',
+    'Das Kommunikationsteam prüft deinen Beitrag.',
+    'Dein Beitrag ist freigegeben und wird zum geplanten Zeitpunkt veröffentlicht: ' + planText + '.',
+    'Dein Beitrag ist veröffentlicht auf: ' + channelSummary + '.'
+  ];
+  $('statusMsg').hidden = state.status === 0;
+  $('statusMsg').textContent = msgs[state.status];
+  $('advanceBtn').hidden = !(state.status === 1 || state.status === 2);
+  $('advanceBtn').textContent = DEMO_LABELS[state.status];
+  $('resetBtn').hidden = state.status !== 3;
+}
+
+// "Meine Beiträge" (statisch, nur einmal aufbauen)
+$('myPosts').innerHTML = BEITRAEGE.map(function (p) {
+  return '<li style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 14px 0; border-top: 1px solid #EEEEF2">' +
+    '<div style="flex: 1 1 260px; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 600; color: #1A1C24">' + esc(p.title) + '</p>' +
+    '<p style="margin: 3px 0 0; font-size: 13px; color: #5B5F6D">' + esc(p.meta) + '</p></div>' +
+    '<span style="' + p.badgeStyle + '">' + esc(p.status) + '</span></li>';
+}).join('');
+
+// Redaktionsplan (statisch)
+$('slots').innerHTML = SLOTS.map(function (s) {
+  return '<li style="display: flex; gap: 12px; align-items: center">' +
+    '<span style="flex: none; min-width: 64px; text-align: center; font-family: \'Space Grotesk\', sans-serif; font-weight: 700; font-size: 15px; color: #D6001C; background: #FDE8EA; border-radius: 10px; padding: 8px 6px">' + esc(s.date) + '</span>' +
+    '<span style="font-size: 14px; line-height: 1.4; color: #3A3D47"><strong style="display: block; color: #1A1C24; font-weight: 600">' + esc(s.what) + '</strong>' + esc(s.who) + '</span></li>';
+}).join('');
+
+// ---- 4) Klicks und Eingaben ----
+function setTemplate(id) {
+  var t = VORLAGEN.filter(function (v) { return v.id === id; })[0];
+  state.tpl = id;
+  $('f-title').value = t.title;
+  $('f-text').value = t.body;
+}
+document.addEventListener('click', function (e) {
+  var el;
+  if ((el = e.target.closest('[data-tpl]'))) { setTemplate(el.getAttribute('data-tpl')); }
+  else if ((el = e.target.closest('[data-tag]'))) {
+    var h = el.getAttribute('data-tag');
+    state.tagSel = state.tagSel.indexOf(h) >= 0 ? state.tagSel.filter(function (x) { return x !== h; }) : state.tagSel.concat([h]);
+  }
+  else if ((el = e.target.closest('[data-ch]'))) {
+    var id = el.getAttribute('data-ch');
+    state.chOn[id] = !state.chOn[id];
+  }
+  else if (e.target.closest('#igBtn')) { state.mode = 'ig'; }
+  else if (e.target.closest('#webBtn')) { state.mode = 'web'; }
+  else if (e.target.closest('#sendBtn')) {
+    // nur möglich mit Einverständnis, Titel und im Status "Entwurf"
+    if (state.status === 0 && $('consent').checked && $('f-title').value) state.status = 1;
+  }
+  else if (e.target.closest('#advanceBtn')) {
+    if (state.status >= 1 && state.status < 3) state.status++;
+  }
+  else if (e.target.closest('#resetBtn')) { state.status = 0; $('consent').checked = false; }
+  else return;
+  render();
+});
+['f-title', 'f-text', 'f-date', 'f-time'].forEach(function (id) {
+  $(id).addEventListener('input', render);
+  $(id).addEventListener('change', render);
+});
+$('consent').addEventListener('change', render);
+
+// Startwerte (Vorlage "Resultat / Medaille")
+setTemplate('result');
+$('f-time').value = '18:00';
+render();
+</script>
+</body>
+</html>
