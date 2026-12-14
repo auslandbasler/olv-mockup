@@ -1,0 +1,391 @@
+/* =====================================================================
+   olv.css – gemeinsame Gestaltung der OLV-Baselland-Webseite
+   ---------------------------------------------------------------------
+   Grundlage: DESIGN.md (verbindlich). Es gelten nur Werte aus den
+   Variablen unten. Fehlt etwas, wird es zuerst in DESIGN.md ergänzt
+   und dann hier als Variable aufgenommen.
+
+   Inhalt (zum Suchen einfach den Titel kopieren):
+     1. Variablen        7. Hinweis-Box
+     2. Grundlagen       8. Buttons
+     3. Skip-Link        9. Formulare
+     4. Entwurfs-Band   10. Badges
+     5. Header / Hero   11. Footer
+     6. Abschnitt/Karte 12. Hilfsklassen
+   ===================================================================== */
+
+
+/* 1. VARIABLEN (Namen aus DESIGN.md, Kapitel 10) ---------------------- */
+:root {
+  /* Farben */
+  --rot: #D6001C;        --rot-dunkel: #A30015;   --rot-hell: #FDE8EA;  --rot-hell-rand: #F5B8C0;
+  --navy: #1F3A8A;       --navy-dunkel: #13265A;  --navy-hell: #E8ECF6;
+  --gelb: #FFD200;       --gelb-hover: #F2C200;   --gelb-hell: #FFF6CC; --gelb-hell-text: #5E4B00;
+  --weiss: #FFFFFF;      --tinte: #1A1C24;        --text: #3A3D47;      --text-leise: #5B5F6D;
+  --grund: #F6F6F8;      --flaeche: #F1F1F4;      --platzhalter: #ECEDF1;
+  --linie: #E3E4E9;      --linie-formular: #858997;
+  --auf-rot-text: #FFF1F2; --auf-rot-kicker: #FFF0A8;
+  --footer-text: #FFE3E6;  --footer-leise: #B4BEDA; --footer-linie: #2B3F7A;
+  --deaktiviert: #E6E6EA;  --deaktiviert-text: #636776;
+  --zeilenlinie: #EEEEF2;  /* feine Trennlinie in Listen-Zeilen (DESIGN 5.5) */
+
+  /* Schriften */
+  --schrift-titel: 'Space Grotesk', system-ui, sans-serif;
+  --schrift-text: Inter, system-ui, sans-serif;
+  --h1-start: clamp(44px, 7vw, 76px);
+  --h1: clamp(38px, 5.5vw, 56px);
+  --h2: clamp(32px, 4.5vw, 48px);
+  --h3-gross: clamp(26px, 3vw, 32px);
+  --h3: clamp(22px, 2.2vw, 24px);
+  --lead: clamp(18px, 1.6vw, 20px);
+  --text-gr: 16px; --klein: 15px; --mini: 13px; --kicker: 14px;
+
+  /* Abstände */
+  --a1: 4px; --a2: 8px; --a3: 12px; --a4: 16px; --a5: 24px;
+  --a6: 32px; --a7: 48px; --a8: 72px; --a9: 96px;
+  --breite: 1240px; --textbreite: 680px;
+
+  /* Ecken und Schatten */
+  --r-klein: 10px; --r-mittel: 14px; --r-gross: 20px; --r-pille: 999px;
+  --schatten-box: 0 20px 50px rgba(0,0,0,.25);
+  --fokus: 3px solid #1F3A8A;        /* auf hellem Grund */
+  --fokus-dunkel: 3px solid #FFFFFF; /* auf Rot, Footer, dunklen Flächen */
+}
+
+
+/* 2. GRUNDLAGEN ------------------------------------------------------- */
+
+/* Ausgeblendete Teile verschwinden wirklich (Pflicht auf jeder Seite) */
+[hidden] { display: none !important; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Ganze Seite: Seitengrund, Inter, 16 px */
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--tinte);
+  font-family: var(--schrift-text);
+  font-size: var(--text-gr);
+  line-height: 1.55;
+}
+
+/* Titel: Space Grotesk, Gewicht 700. Grössen laufen stufenlos (clamp) */
+h1, h2, h3 { font-family: var(--schrift-titel); font-weight: 700; margin: 0; }
+h1 { font-size: var(--h1); line-height: 1.05; letter-spacing: -0.03em; }
+h2 { font-size: var(--h2); line-height: 1.08; letter-spacing: -0.02em; color: var(--rot); }
+h3 { font-size: var(--h3); line-height: 1.2; color: var(--navy); }
+p  { margin: 0; }
+
+/* Links: rot, beim Darüberfahren dunkelrot */
+a { color: var(--rot); }
+a:hover { color: var(--rot-dunkel); }
+
+/* Fokus (Tastatur): Navy auf hellem Grund … */
+:focus-visible { outline: var(--fokus); outline-offset: 2px; }
+/* … Weiss auf Rot, Footer und dunklen Flächen */
+.hero :focus-visible,
+.fuss :focus-visible,
+.band :focus-visible { outline: var(--fokus-dunkel); }
+
+/* Titel, die nach einem Wechsel den Fokus bekommen, brauchen keinen Rahmen */
+[tabindex="-1"]:focus { outline: none; }
+
+/* Animationen dezent und abschaltbar */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* Inhalt in der Mitte, maximal 1240 px breit, 24 px Rand */
+.innen { max-width: var(--breite); margin: 0 auto; padding-left: var(--a5); padding-right: var(--a5); }
+
+/* Normale Textzeilen nie breiter als ca. 680 px */
+.textbreite { max-width: var(--textbreite); }
+
+/* Fliesstext und Nebeninfo */
+.text { color: var(--text); font-size: var(--text-gr); line-height: 1.55; }
+.leise { color: var(--text-leise); font-size: var(--mini); line-height: 1.4; }
+
+
+/* 3. SKIP-LINK „Zum Inhalt springen“ ---------------------------------- */
+/* Unsichtbar, bis man mit Tab draufkommt. Muss das erste Element sein. */
+.skip-link {
+  position: absolute; left: var(--a2); top: -100px; z-index: 100;
+  background: var(--weiss); color: var(--rot); font-weight: 600; font-size: var(--klein);
+  padding: var(--a3) var(--a4); border-radius: var(--r-klein);
+}
+.skip-link:focus { top: var(--a2); }
+
+
+/* 4. ENTWURFS-BAND (nur solange es ein Mockup/eine Demo ist) ---------- */
+.band {
+  background: var(--tinte); color: var(--weiss);
+  font-size: var(--mini); line-height: 1.4; text-align: center;
+  padding: var(--a2) var(--a4);
+}
+.band a { color: var(--weiss); }
+
+
+/* 5. HEADER und HERO -------------------------------------------------- */
+
+/* Header: weiss, unten feine Linie */
+.kopf { background: var(--weiss); border-bottom: 1px solid var(--linie); }
+.kopf-innen {
+  max-width: var(--breite); margin: 0 auto; padding: 14px var(--a5);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--a3) var(--a5);
+}
+.kopf-logo { display: flex; align-items: center; }
+.kopf-logo img { display: block; width: 75px; height: 52px; }
+/* Mittelteil schiebt alles Weitere nach rechts */
+.kopf-mitte { flex: 1 1 auto; display: flex; align-items: center; gap: var(--a3); }
+.kopf-rechts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a3) var(--a4); font-size: var(--klein); }
+.kopf-name { font-weight: 600; color: var(--tinte); }
+
+/* Hero: roter Seitenkopf (Unterseiten-Variante: 72 px oben, 56 unten) */
+.hero { background: var(--rot); color: var(--weiss); position: relative; overflow: hidden; }
+/* Weisse Höhenlinien – rein dekorativ, 22 % Deckkraft */
+.hero::before {
+  content: ""; position: absolute; inset: 0; opacity: .22; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='1.4'%3E%3Cpath d='M820 40C980 0 1180 50 1260 160C1340 270 1290 360 1150 380C1010 400 860 360 790 300C720 220 700 80 820 40Z'/%3E%3Cpath d='M870 100C980 70 1130 110 1190 190C1250 260 1210 330 1110 345C1010 360 900 325 850 270C800 215 790 125 870 100Z'/%3E%3Cpath d='M920 160C990 140 1080 170 1110 215C1140 260 1120 300 1065 310C1010 320 950 295 925 255C900 215 880 175 920 160Z'/%3E%3Cpath d='M-40 300C120 250 300 340 460 300C620 260 700 340 860 380C1020 420 1200 380 1480 400'/%3E%3Cpath d='M-40 250C140 200 300 280 470 245C640 210 720 280 880 325C1040 370 1220 330 1480 350'/%3E%3Cpath d='M100 30C200 0 310 50 330 120C350 190 280 240 200 230C120 220 60 170 60 110C60 70 70 40 100 30Z'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat;
+}
+/* Weisse Bildmarke rechts angeschnitten, 13 % Deckkraft */
+.hero::after {
+  content: ""; position: absolute; right: -60px; bottom: -140px; width: 480px; height: 480px;
+  opacity: .13; pointer-events: none;
+  background: url("../img/mark-white.webp") center / contain no-repeat;
+}
+.hero-innen { position: relative; z-index: 1; max-width: var(--breite); margin: 0 auto; padding: var(--a8) var(--a5) 56px; }
+.hero-kicker {
+  margin: 0 0 var(--a4); font-weight: 600; font-size: var(--kicker);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--auf-rot-kicker);
+}
+.hero h1 { color: var(--weiss); }
+.hero-lead { margin-top: var(--a5); max-width: 600px; font-size: var(--lead); line-height: 1.5; color: var(--auf-rot-text); }
+
+
+/* 6. ABSCHNITT und KARTE ---------------------------------------------- */
+
+/* Abschnitt: Inhalt mit 72 px Luft nach oben */
+.abschnitt { max-width: var(--breite); margin: 0 auto; padding: var(--a8) var(--a5) 0; }
+
+/* Abschnittskopf: Kicker (navy) → H2 (rot) → optional Einleitung */
+.kicker {
+  margin: 0; font-weight: 600; font-size: var(--kicker);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--navy);
+}
+.abschnitt-kopf { margin-bottom: var(--a6); }
+.abschnitt-kopf h2 { margin-top: 10px; }
+.abschnitt-kopf .lead { margin-top: var(--a3); max-width: var(--textbreite); font-size: var(--lead); line-height: 1.5; color: var(--text); }
+
+/* Karte: weiss, feine Linie, 20 px Ecken, kein Schatten */
+.karte {
+  background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--r-gross);
+  padding: 28px; min-width: 0;
+}
+.karte h3 { margin-bottom: var(--a2); }
+.karte-gross h3 { font-size: var(--h3-gross); line-height: 1.15; }
+/* Ruhige Karte für „kommt bald“: grau statt weiss */
+.karte-ruhig { background: var(--flaeche); }
+
+/* News-Karte (wie auf der Startseite): Datum · Gruppe, Titel, Text */
+.karte-news { padding: 26px 28px; }
+.karte-news .karte-meta { font-size: var(--mini); color: var(--text-leise); }
+.karte-news h3 { margin: 6px 0 0; }
+.karte-news .karte-text { margin-top: var(--a2); font-size: var(--text-gr); line-height: 1.55; color: var(--text); }
+.karte-news .badges { margin-top: var(--a3); }
+
+/* Raster: Karten nebeneinander, stapeln sich auf dem Handy von selbst */
+.raster { display: grid; gap: var(--a5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
+/* Eine grosse Karte neben kleinen (Übersicht) */
+.raster-haupt { display: grid; gap: var(--a5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.raster-haupt > .karte-gross { grid-column: span 1; }
+@media (min-width: 900px) {
+  .raster-haupt { grid-template-columns: 3fr 2fr; }
+}
+.stapel { display: flex; flex-direction: column; gap: var(--a4); min-width: 0; }
+
+/* Listen-Zeile (zuletzt veröffentlicht): Infos links, Badge rechts */
+.liste { list-style: none; margin: 0; padding: 0; background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--r-gross); overflow: hidden; }
+.liste li {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--a2) var(--a4); padding: var(--a4) var(--a5); border-bottom: 1px solid var(--zeilenlinie);
+}
+.liste li:last-child { border-bottom: 0; }
+.liste-titel { font-weight: 600; color: var(--tinte); }
+.liste-meta { font-size: var(--mini); color: var(--text-leise); margin-top: var(--a1); }
+
+/* Schrittanzeige (1 – 2 – 3) */
+.schritte { list-style: none; margin: 0 0 var(--a6); padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--a2); max-width: var(--textbreite); }
+.schritte li { display: flex; flex-direction: column; align-items: center; gap: var(--a2); text-align: center; font-size: var(--mini); font-weight: 600; line-height: 1.4; color: var(--text-leise); }
+.schritt-nr {
+  width: 52px; height: 52px; border-radius: var(--r-mittel); display: grid; place-items: center;
+  font-family: var(--schrift-titel); font-size: var(--h3); font-weight: 700;
+  background: var(--flaeche); color: var(--text);
+}
+.schritte li[aria-current="step"] { color: var(--tinte); }
+.schritte li[aria-current="step"] .schritt-nr { background: var(--rot); color: var(--weiss); }
+.schritte li.erledigt .schritt-nr { background: var(--navy); color: var(--weiss); }
+
+/* Zwei Spalten (Felder | Vorschau) – auf dem Handy untereinander */
+.zwei-spalten { display: grid; gap: var(--a6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
+
+/* Vorschau-Titel in der News-Karte (Unterstufe von H3, gleicher Look) */
+.vorschau-titel { font-family: var(--schrift-titel); font-weight: 700; font-size: var(--h3); line-height: 1.2; color: var(--navy); margin: 6px 0 0; }
+.karte-news .badges + .vorschau-titel { margin-top: var(--a3); }
+/* Bild oben in der News-Karte, randlos, 16:10 (wie Bild-Karte in DESIGN.md 5.5) */
+.karte-news { overflow: hidden; }
+.karte-news .karte-bild { display: block; width: calc(100% + 56px); height: auto; margin: -26px -28px var(--a4); aspect-ratio: 16 / 10; object-fit: cover; background: var(--platzhalter); }
+/* Zusammenfassung als Liste „Begriff – Wert“ */
+.zusammenfassung { margin: var(--a4) 0 0; display: grid; grid-template-columns: minmax(90px, max-content) 1fr; gap: var(--a2) var(--a4); }
+.zusammenfassung dt { font-size: var(--mini); font-weight: 600; color: var(--text-leise); }
+.zusammenfassung dd { margin: 0; color: var(--tinte); min-width: 0; overflow-wrap: anywhere; }
+.karte-gross .hinweis-titel { font-size: var(--h3-gross); line-height: 1.15; }
+
+/* Prüfliste mit ✓ / ✗ (Symbol + Wort, nicht nur Farbe) */
+.pruefliste { list-style: none; margin: var(--a3) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--a2); font-size: var(--klein); }
+.pruefliste li { display: flex; gap: var(--a2); align-items: baseline; color: var(--text); }
+.pruefliste .zeichen { font-weight: 700; flex: none; width: 1.2em; }
+.pruefliste .ok .zeichen { color: var(--navy); }
+.pruefliste .offen .zeichen { color: var(--rot); }
+
+
+/* 7. HINWEIS-BOX ------------------------------------------------------ */
+/* Rot hell, ohne Rahmen. Für Hinweise und Erfolgsmeldungen. */
+.hinweis { background: var(--rot-hell); color: var(--tinte); border-radius: var(--r-gross); padding: var(--a5) 28px; }
+.hinweis-titel { font-family: var(--schrift-titel); font-size: 22px; font-weight: 700; line-height: 1.2; color: var(--rot); margin: 0; }
+.hinweis p { margin-top: var(--a2); font-size: var(--text-gr); line-height: 1.55; color: var(--text); }
+.hinweis .aktionen { margin-top: var(--a4); }
+/* Variante mit Rand (zum Beispiel Erfolg) */
+.hinweis-rand { border: 1px solid var(--rot-hell-rand); }
+
+
+/* 8. BUTTONS ---------------------------------------------------------- */
+/* Gemeinsame Basis. Mindesthöhe 44 px (Daumen). */
+.btn-haupt, .btn-primaer, .btn-umriss, .btn-ruhig {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--a2);
+  min-height: 44px; padding: var(--a3) var(--a5); border: 0; cursor: pointer;
+  font-family: var(--schrift-text); font-size: var(--klein); font-weight: 600; line-height: 1.2;
+  text-decoration: none; text-align: center;
+}
+/* HAUPT (gelb): die eine wichtigste Aktion pro Bildschirm – nur einmal! */
+.btn-haupt { background: var(--gelb); color: var(--tinte); border-radius: var(--r-pille); padding: var(--a4) 28px; }
+.btn-haupt:hover { background: var(--gelb-hover); color: var(--tinte); }
+/* PRIMÄR (rot): normale Aktionen */
+.btn-primaer { background: var(--rot); color: var(--weiss); border-radius: var(--r-klein); }
+.btn-primaer:hover { background: var(--rot-dunkel); color: var(--weiss); }
+/* UMRISS: Zweitaktion auf rotem Hintergrund */
+.btn-umriss { background: transparent; color: var(--weiss); border: 2px solid var(--weiss); border-radius: var(--r-pille); }
+.btn-umriss:hover { background: rgba(255,255,255,.12); color: var(--weiss); }
+/* RUHIG (grau): Nebenaktion wie „Zurück“ oder „Abmelden“ */
+.btn-ruhig { background: var(--flaeche); color: var(--tinte); border-radius: var(--r-klein); }
+.btn-ruhig:hover { background: var(--linie); color: var(--tinte); }
+/* LINK-BUTTON: sieht aus wie ein Textlink, ist aber ein Button */
+.btn-link {
+  background: none; border: 0; padding: var(--a2) 0; min-height: 44px; cursor: pointer;
+  font-family: var(--schrift-text); font-size: var(--klein); font-weight: 600;
+  color: var(--rot); text-decoration: underline;
+}
+.btn-link:hover { color: var(--rot-dunkel); }
+/* DEAKTIVIERT: grau, kein Mauszeiger-Wechsel */
+.btn-haupt:disabled, .btn-primaer:disabled, .btn-umriss:disabled, .btn-ruhig:disabled, .btn-link:disabled {
+  background: var(--deaktiviert); color: var(--deaktiviert-text); border-color: var(--deaktiviert); cursor: default; text-decoration: none;
+}
+/* Gruppe von Buttons nebeneinander */
+.aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a3); margin-top: var(--a5); }
+
+
+/* 9. FORMULARE -------------------------------------------------------- */
+.feld { margin-top: var(--a5); }
+.feld:first-child { margin-top: 0; }
+/* Beschriftung immer ÜBER dem Feld */
+.feld > label, .feld .label, .feld legend {
+  display: block; margin-bottom: var(--a2); padding: 0;
+  font-size: var(--mini); font-weight: 600; line-height: 1.4; color: var(--text);
+}
+fieldset.feld { border: 0; margin-left: 0; margin-right: 0; padding: 0; min-width: 0; }
+.eingabe, .auswahl, .textfeld {
+  display: block; width: 100%; background: var(--weiss); color: var(--tinte);
+  border: 1px solid var(--linie-formular); border-radius: var(--r-klein);
+  padding: var(--a3) 14px; font-family: var(--schrift-text); font-size: var(--text-gr); line-height: 1.55;
+}
+.textfeld { min-height: 200px; resize: vertical; }
+.textfeld-gross { min-height: 280px; }
+/* Fokus: Navy-Rahmen */
+.eingabe:focus-visible, .auswahl:focus-visible, .textfeld:focus-visible { outline: var(--fokus); outline-offset: 2px; border-color: var(--navy); }
+.feld-hilfe { margin-top: var(--a2); font-size: var(--mini); line-height: 1.4; color: var(--text-leise); }
+/* Zeichenzähler */
+.zaehler { text-align: right; }
+.zaehler.zu-lang { color: var(--rot); font-weight: 600; }
+/* Fehlermeldung unter dem Feld: rot, mit Symbol */
+.fehler { margin-top: var(--a2); font-size: var(--klein); font-weight: 600; color: var(--rot); }
+/* Auswahl-Kacheln (Radio-Buttons), z. B. Art des Beitrags */
+.wahl-gruppe { display: flex; flex-wrap: wrap; gap: var(--a3); }
+.wahl {
+  display: flex; align-items: center; gap: var(--a3); min-height: 44px; cursor: pointer;
+  padding: var(--a2) var(--a4); background: var(--weiss);
+  border: 1px solid var(--linie-formular); border-radius: var(--r-klein);
+  font-size: var(--klein); font-weight: 500; color: var(--tinte);
+}
+.feld .wahl { margin: 0; }
+.wahl input { width: 20px; height: 20px; margin: 0; accent-color: var(--rot); flex: none; }
+.wahl:has(input:checked) { border-color: var(--navy); background: var(--navy-hell); }
+.wahl:has(input:focus-visible) { outline: var(--fokus); outline-offset: 2px; }
+/* Checkbox-Variante für Zielgruppen */
+.wahl-check input { accent-color: var(--rot); }
+/* Bildauswahl: kleine Vorschaubilder mit Radio darunter */
+.bildwahl { display: grid; gap: var(--a3); grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.bildwahl label {
+  display: flex; flex-direction: column; gap: var(--a2); margin: 0; padding: var(--a2); cursor: pointer;
+  background: var(--weiss); border: 1px solid var(--linie-formular); border-radius: var(--r-klein);
+  font-size: var(--mini); font-weight: 600; color: var(--text);
+}
+.bildwahl img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--a2); background: var(--platzhalter); }
+.bildwahl input { width: 20px; height: 20px; margin: 0; accent-color: var(--rot); }
+.bildwahl .zeile { display: flex; align-items: center; gap: var(--a2); }
+.bildwahl label:has(input:checked) { border-color: var(--navy); background: var(--navy-hell); }
+.bildwahl label:has(input:focus-visible) { outline: var(--fokus); outline-offset: 2px; }
+
+
+/* 10. BADGES ---------------------------------------------------------- */
+.badges { display: flex; flex-wrap: wrap; gap: var(--a2); }
+.badge {
+  display: inline-block; padding: 6px var(--a3); border-radius: var(--r-pille);
+  font-size: var(--mini); font-weight: 600; line-height: 1.4;
+}
+.badge-rot  { background: var(--rot-hell);   color: var(--rot); }          /* Zielgruppe: Kids, Jugend, Erwachsene */
+.badge-gelb { background: var(--gelb-hell);  color: var(--gelb-hell-text); } /* Hinweis/Chance: Neu */
+.badge-navy { background: var(--navy-hell);  color: var(--navy); }         /* Status/Art: bald, Zur Freigabe */
+.badge-grau { background: var(--flaeche);    color: var(--text); }         /* neutral: Entwurf, Archiv */
+
+
+/* 11. FOOTER ---------------------------------------------------------- */
+.fuss { background: var(--navy-dunkel); color: var(--footer-text); margin-top: var(--a8); }
+.fuss-innen {
+  max-width: var(--breite); margin: 0 auto; padding: 64px var(--a5) var(--a6);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--a6);
+  font-size: var(--klein); line-height: 1.7;
+}
+.fuss img { display: block; width: 116px; height: 80px; }
+.fuss p { margin: var(--a2) 0 0; }
+.fuss .fuss-titel { margin: 0; font-weight: 600; color: var(--weiss); }
+.fuss a { display: block; color: var(--footer-text); }
+.fuss a:hover { color: var(--weiss); }
+.fuss-unten {
+  max-width: var(--breite); margin: 0 auto; padding: 20px var(--a5) var(--a6);
+  border-top: 1px solid var(--footer-linie); font-size: var(--mini); color: var(--footer-leise);
+}
+
+
+/* 12. HILFSKLASSEN ---------------------------------------------------- */
+/* Nur für Screenreader sichtbar (z. B. „erfüllt“ neben einem ✓) */
+.nur-vorlesen {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+/* Abstände nach oben */
+.abstand-a4 { margin-top: var(--a4); }
+.abstand-a5 { margin-top: var(--a5); }
+.abstand-a6 { margin-top: var(--a6); }
+.abstand-a7 { margin-top: var(--a7); }
+/* Mindestens 16 px Platz unten am Ende der Seite */
+.seitenende { padding-bottom: var(--a2); }
