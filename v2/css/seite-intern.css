@@ -1,0 +1,165 @@
+/* =====================================================================
+   seite-intern.css – Zusatzstile nur für intern.html (Variante B)
+   Wird nach site.css eingebunden. Alle Werte kommen aus den Variablen
+   in site.css (Abschnitt 1). Eigene Klassen beginnen mit „i-“.
+   ===================================================================== */
+
+/* Header als Werkzeug: Name, Abmelden, Zur Webseite */
+.i-kopf-aktionen { flex-wrap: wrap; justify-content: flex-end; gap: var(--a1) var(--a2); }
+.i-kopf-name { font-size: var(--klein); font-weight: 600; color: var(--tinte); }
+.i-abmelden {
+  min-height: 44px; padding: 0 var(--a4); border: 0; border-radius: var(--r-klein);
+  background: var(--flaeche); color: var(--tinte); cursor: pointer;
+  font: 600 var(--klein)/1 var(--schrift-text);
+}
+.i-abmelden:hover { background: var(--linie); }
+
+/* Karten im Werkzeug */
+.i-karte {
+  background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--r-gross);
+  padding: var(--a5);
+}
+.i-karte > * + * { margin-top: var(--a3); }
+.i-karte--gross.flaeche-rot { background: var(--rot); }
+.i-karte--gross { border: 0; padding: var(--a6); display: flex; flex-direction: column; gap: var(--a4); }
+.i-karte--gross > * + * { margin-top: 0; }
+.i-karte--gross h3 { font-size: var(--h3-gross); }
+.i-karte--gross p:not(.kicker) { max-width: 46ch; }
+.i-karte--gross .knopf-reihe { margin-top: auto; padding-top: var(--a3); }
+.i-karte--bald { background: var(--grund); border-style: dashed; border-color: var(--linie-formular); }
+
+.i-haupt { display: grid; gap: var(--a5); }
+.i-stapel { display: grid; gap: var(--a4); align-content: start; }
+@media (min-width: 900px) {
+  .i-haupt { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; }
+  .i-karte--gross { padding: var(--a7); }
+}
+
+/* Liste „Zuletzt veröffentlicht“ */
+.i-liste { list-style: none; background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--r-gross); overflow: hidden; }
+.i-liste li {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--a2) var(--a4); padding: var(--a4) var(--a5);
+}
+.i-liste li + li { border-top: 1px solid var(--zeilenlinie); }
+.i-liste-titel { font: 600 var(--text-gr)/1.35 var(--schrift-titel); color: var(--tinte); }
+.i-liste-meta { font-size: var(--mini); color: var(--text-leise); margin-top: var(--a1); }
+
+/* Wizard: Breite und Abstände */
+.i-werk > * + * { margin-top: var(--a6); }
+.i-werk .abschnitt-kopf { margin-bottom: var(--a5); }
+
+/* Schrittanzeige als kleine Postenlinie  ▲ – 1 – 2 – ◎ */
+.i-postenlinie {
+  list-style: none; display: flex; max-width: 640px; margin-left: 0;
+  --marke: 40px; --linie-y: 20px;
+}
+.i-p { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--a2); }
+/* Verbindungslinie von der vorigen Marke */
+.i-p + .i-p::before {
+  content: ""; position: absolute; top: calc(var(--linie-y) - var(--ol-strich) / 2);
+  right: 50%; width: 100%; height: var(--ol-strich); background: var(--linie-formular);
+}
+.i-p.erledigt::before, .i-p[aria-current="step"]::before { background: var(--rot); }
+.i-marke {
+  position: relative; z-index: 1; width: var(--marke); height: var(--marke); border-radius: 50%;
+  display: grid; place-items: center; background: var(--weiss);
+  border: var(--ol-strich) solid var(--linie-formular); color: var(--text-leise);
+  font: 700 18px/1 var(--schrift-titel);
+}
+.i-p--start .i-marke, .i-p--ziel .i-marke { border: 0; border-radius: 0; background: transparent; }
+.i-p--start .i-marke svg { width: 34px; height: 30px; }
+.i-p--ziel .i-marke svg { width: 40px; height: 40px; }
+.i-marke svg { overflow: visible; }
+.i-p--start .i-marke, .i-p--ziel.erledigt .i-marke, .i-p--ziel[aria-current="step"] .i-marke { color: var(--rot); }
+/* Der Hintergrund der Dreieck- und Zielmarke deckt die Linie nicht ab: Linie endet an der Marke */
+.i-p--start .i-marke, .i-p--ziel .i-marke { background: var(--grund); }
+.i-p.erledigt .i-marke { border-color: var(--rot); color: var(--rot); }
+.i-p[aria-current="step"] .i-marke { background: var(--rot); border-color: var(--rot); color: var(--weiss); }
+.i-p--ziel[aria-current="step"] .i-marke { background: var(--grund); color: var(--rot); }
+.i-p-text { font-size: var(--mini); line-height: 1.3; font-weight: 600; color: var(--text-leise); hyphens: auto; -webkit-hyphens: auto; max-width: 100%; }
+.i-p[aria-current="step"] .i-p-text { color: var(--tinte); }
+@media (min-width: 768px) {
+  .i-p-text { font-size: var(--klein); }
+}
+
+/* Lade- und Statusleiste (dauerhaft im DOM, leer = unsichtbar) */
+.i-lade:empty { display: none; }
+.i-lade {
+  display: flex; align-items: center; gap: var(--a3); max-width: var(--textbreite);
+  padding: var(--a3) var(--a4); border-radius: var(--r-mittel);
+  background: var(--navy-hell); color: var(--navy-dunkel); font-weight: 600; font-size: var(--klein);
+}
+.i-lade--laedt::before {
+  content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%;
+  border: 3px solid var(--navy); border-top-color: transparent;
+  animation: i-dreh 800ms linear infinite;
+}
+@keyframes i-dreh { to { transform: rotate(360deg); } }
+
+/* Formularteile */
+.i-werk .formular { max-width: var(--textbreite); }
+.feld textarea.i-gross { min-height: 260px; }
+.i-gruppe { display: flex; flex-wrap: wrap; gap: var(--a2); }
+.i-gruppe .auswahl, fieldset.feld .i-gruppe .auswahl + .auswahl {
+  margin-top: 0; align-items: center; min-height: 48px; padding: 0 var(--a4);
+  border: 1px solid var(--linie-formular); border-radius: var(--r-klein); background: var(--weiss);
+  font-size: var(--klein); font-weight: 500; color: var(--tinte);
+}
+.i-gruppe .auswahl input { margin: 0; }
+.i-gruppe .auswahl:has(input:checked) { background: var(--rot-hell); border-color: var(--rot); }
+.i-gruppe .auswahl:has(input:focus-visible) { outline: var(--fokus); outline-offset: 2px; }
+.i-link { background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--schrift-text); }
+.feld-hilfe.zu-lang { color: var(--rot); font-weight: 600; }
+
+/* Editor: Felder links, Vorschau rechts */
+.i-editor { display: grid; gap: var(--a7); }
+.i-felder { display: grid; gap: var(--a5); align-content: start; min-width: 0; }
+.i-vorschau { min-width: 0; display: grid; gap: var(--a4); align-content: start; }
+.i-vorschau .kicker { margin-bottom: calc(-1 * var(--a2)); }
+.i-vorschau .foto-karte:hover { border-color: var(--linie); }
+.i-vorschau .foto-karte:hover .foto-karte-bild img { transform: none; }
+.i-vorschau h4 {
+  font-size: var(--h3); line-height: 1.2; color: var(--navy); letter-spacing: -0.01em;
+}
+.i-vorschau .badges:empty { display: none; }
+.i-aktionen { margin-top: var(--a6); }
+.i-erfolg .i-aktionen { margin-top: var(--a4); }
+@media (min-width: 1024px) {
+  .i-editor { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--a8); }
+  .i-vorschau { position: sticky; top: calc(var(--kopf-hoehe) + var(--a4)); }
+}
+
+/* Bildwahl aus echten Fotos */
+.i-bildwahl { display: grid; gap: var(--a2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr)); }
+.i-bild { position: relative; display: block; cursor: pointer; }
+.i-bild input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
+.i-bild-rahmen {
+  display: block; border: 2px solid var(--linie); border-radius: var(--r-klein); overflow: hidden; background: var(--weiss);
+}
+.i-bild-rahmen img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.i-bild-name { display: block; padding: 6px 8px; font-size: var(--mini); line-height: 1.3; color: var(--text); font-weight: 500; }
+.i-bild input:checked + .i-bild-rahmen { border-color: var(--rot); box-shadow: 0 0 0 2px var(--rot); }
+.i-bild input:checked + .i-bild-rahmen .i-bild-name { color: var(--rot); font-weight: 700; }
+.i-bild input:focus-visible + .i-bild-rahmen { outline: var(--fokus); outline-offset: 3px; }
+
+/* Checkliste */
+.i-pruefliste { list-style: none; display: grid; gap: var(--a2); }
+.i-pruefliste li { display: flex; gap: var(--a2); align-items: flex-start; font-size: var(--klein); color: var(--text); }
+.i-pruefliste .icon { margin-top: 1px; }
+.i-pruefliste .ok .icon { color: var(--navy); }
+.i-pruefliste .offen { color: var(--rot); font-weight: 600; }
+.i-pruefliste .offen .icon { color: var(--rot); }
+
+/* Zusammenfassung (Schritt 3) */
+.i-zusammenfassung { display: grid; gap: var(--a1) var(--a4); margin: var(--a3) 0 0; }
+.i-zusammenfassung dt { font-size: var(--mini); font-weight: 600; color: var(--text-leise); margin-top: var(--a3); }
+.i-zusammenfassung dd { margin: 0; color: var(--tinte); }
+@media (min-width: 560px) {
+  .i-zusammenfassung { grid-template-columns: max-content minmax(0, 1fr); }
+  .i-zusammenfassung dt { margin-top: 0; }
+}
+
+/* Erfolgsmeldung */
+.i-erfolg { max-width: var(--textbreite); }
+.i-erfolg .hinweis-titel { margin-bottom: var(--a1); }

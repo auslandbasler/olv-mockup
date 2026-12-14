@@ -1,0 +1,89 @@
+/* =====================================================================
+   seite-mitfahren.css – Zusatzstile nur für mitfahren.html
+   Nutzt die Variablen aus site.css.
+   ===================================================================== */
+
+/* Umschalter „Ich suche / Ich biete“ – rot, nicht gelb */
+.modus { display: flex; flex-wrap: wrap; gap: var(--a2); padding: 6px; background: var(--flaeche); border-radius: var(--r-pille); width: fit-content; max-width: 100%; }
+.modus-knopf {
+  min-height: 48px; padding: 0 var(--a5); border: 2px solid transparent; border-radius: var(--r-pille);
+  background: transparent; color: var(--rot); cursor: pointer;
+  font: 600 var(--text-gr)/1.2 var(--schrift-text);
+  transition: background-color var(--bewegung), color var(--bewegung);
+}
+.modus-knopf:hover { background: var(--rot-hell); }
+.modus-knopf[aria-pressed="true"] { background: var(--rot); color: var(--weiss); }
+.modus-knopf:focus-visible { outline: var(--fokus); outline-offset: 2px; }
+@media (max-width: 479.98px) { .modus { border-radius: var(--r-gross); width: 100%; } .modus-knopf { width: 100%; } }
+
+/* Anlass-Auswahl */
+.anlass-wahl { border: 0; padding: 0; margin: var(--a6) 0 0; min-width: 0; }
+.anlass-legende { font: 600 var(--kicker)/1.4 var(--schrift-text); letter-spacing: .12em; text-transform: uppercase; color: var(--navy); margin-bottom: var(--a3); }
+.anlaesse { list-style: none; display: grid; gap: var(--a3); }
+@media (min-width: 640px) { .anlaesse { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .anlaesse { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.anlass {
+  position: relative; display: grid; gap: 4px; width: 100%; height: 100%; text-align: left; cursor: pointer;
+  padding: var(--a4) var(--a5); background: var(--weiss); color: var(--tinte);
+  border: 1px solid var(--linie-formular); border-radius: var(--r-gross);
+  font: 400 var(--klein)/1.4 var(--schrift-text);
+  transition: background-color var(--bewegung), border-color var(--bewegung);
+}
+.anlass:hover { border-color: var(--rot); }
+.anlass:focus-visible { outline: var(--fokus); outline-offset: 2px; }
+.anlass-datum { font-weight: 600; font-size: var(--mini); color: var(--navy); }
+.anlass-titel { font: 700 20px/1.2 var(--schrift-titel); color: var(--tinte); }
+.anlass-ort { color: var(--text-leise); }
+.anlass[aria-pressed="true"] { background: var(--rot); border-color: var(--rot); }
+.anlass[aria-pressed="true"] .anlass-datum { color: var(--auf-rot-kicker); }
+.anlass[aria-pressed="true"] .anlass-titel { color: var(--weiss); }
+.anlass[aria-pressed="true"] .anlass-ort { color: var(--auf-rot-text); }
+.anlass[aria-pressed="true"]:focus-visible { outline-color: var(--navy); }
+
+/* Ansichten */
+.ansicht { display: grid; gap: var(--a4); max-width: 860px; }
+.ansicht-titel { font: 700 var(--h3-gross)/1.15 var(--schrift-titel); color: var(--rot); }
+.ansicht-titel:focus { outline: none; }
+.ansicht-meta { color: var(--text); }
+.meldung:empty { display: none; }
+.meldung { margin-bottom: var(--a5); max-width: 860px; }
+
+/* Fahrten-Liste: Zeilen mit freien Plätzen als Punkte */
+.fahrten { list-style: none; display: grid; gap: var(--a3); }
+.fahrt {
+  display: grid; gap: var(--a4) var(--a5); padding: var(--a5);
+  background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--r-gross);
+}
+@media (min-width: 768px) { .fahrt { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(190px, auto); align-items: center; } }
+.fahrt--meine { border-color: var(--rot-hell-rand); background: var(--rot-hell); }
+.fahrt-person { display: flex; gap: var(--a3); align-items: center; }
+.initiale {
+  display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%;
+  border: var(--ol-strich) solid var(--rot); color: var(--rot); background: var(--weiss);
+  font: 700 20px/1 var(--schrift-titel);
+}
+.fahrt-name { font: 700 20px/1.2 var(--schrift-titel); color: var(--tinte); }
+.fahrt-meta { list-style: none; display: grid; gap: 6px; margin-top: var(--a3); font-size: var(--klein); }
+.fahrt-meta li { display: flex; gap: var(--a2); align-items: center; }
+.fahrt-meta .icon { color: var(--rot); }
+.fahrt-plaetze { display: grid; gap: var(--a2); font-size: var(--klein); font-weight: 600; color: var(--navy); }
+.punkte { display: flex; gap: 6px; flex-wrap: wrap; }
+.punkt { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--rot); box-sizing: border-box; }
+.punkt--frei { background: var(--rot); }
+.fahrt-aktion { display: grid; gap: var(--a2); justify-items: stretch; }
+.fahrt-aktion .knopf { width: 100%; }
+.fahrt-gefragt { display: grid; gap: var(--a2); font-size: var(--klein); font-weight: 600; color: var(--rot); }
+.fahrt-gefragt p { display: flex; gap: var(--a2); align-items: flex-start; }
+
+/* Leerer Zustand */
+.leer { display: grid; gap: var(--a3); padding: var(--a6) var(--a5); border: 2px dashed var(--linie-formular); border-radius: var(--r-gross); background: var(--weiss); justify-items: start; }
+.leer-titel { font: 700 var(--h3)/1.2 var(--schrift-titel); color: var(--rot); }
+
+/* Formular breiter als der Standard */
+.formular--fahrt { max-width: 760px; background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--r-gross); padding: var(--a5); }
+@media (min-width: 768px) { .formular--fahrt { padding: var(--a6); } }
+.feld-fehler[hidden] { display: none; }
+
+/* Lange Badges dürfen umbrechen (320 px) */
+.seitenkopf-raster > * { min-width: 0; }
+.badge { white-space: normal; }

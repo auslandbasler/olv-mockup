@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trainings – OLV Baselland</title>
+<meta name="description" content="Alle Trainings des OLV Baselland: Kids, Jugend und Erwachsene, im Wald und in der Halle. Mitmachen ohne Anmeldung beim Clubtraining.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/seite-trainings.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<div class="band">Variante B · Entwurf – Inhalte teils Beispiele. <a href="../index.html">Zur Variante A</a></div>
+
+<header class="kopf">
+  <div class="innen kopf-innen">
+    <a class="kopf-logo" href="index.html"><img src="img/logo-red.webp" alt="OLV Baselland – zur Startseite" width="560" height="387"></a>
+    <nav class="hauptnav" id="hauptnav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="neu-hier.html">Neu hier?</a></li>
+        <li><a href="trainings.html" aria-current="page">Trainings</a></li>
+        <li><a href="agenda.html">Agenda</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="mitfahren.html">Mitfahren</a></li>
+        <li><a href="verein.html">Verein</a></li>
+      </ul>
+    </nav>
+    <div class="kopf-aktionen">
+      <a class="kopf-login" href="intern.html"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#login"/></svg>Login</a>
+      <a class="knopf knopf--primaer" href="neu-hier.html#schnuppern">Gratis schnuppern</a>
+      <button class="menu-knopf" type="button" aria-expanded="false" aria-controls="hauptnav">
+        <svg class="icon icon-auf" aria-hidden="true"><use href="img/icons.svg#menu"/></svg>
+        <svg class="icon icon-zu" aria-hidden="true"><use href="img/icons.svg#schliessen"/></svg>
+        Menü
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+  <section class="seitenkopf seitenkopf--foto" aria-labelledby="titel">
+    <div class="innen lauf lauf--start">
+      <div class="seitenkopf-raster">
+        <div class="lauf-anker">
+          <span class="lauf-start" aria-hidden="true"><svg viewBox="0 0 46 40"><path d="M23 4 42 37H4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span>
+          <p class="kicker">Start · Trainings</p>
+          <h1 id="titel">Trainings für alle</h1>
+          <p class="lead">Im Sommer rennen wir durch den Wald, im Winter treffen wir uns in der Halle. Kids, Jugend und Erwachsene: Es hat für alle einen Platz. Das Clubtraining ist öffentlich. Du brauchst keine Anmeldung.</p>
+          <div class="knopf-reihe">
+            <a class="knopf knopf--primaer" href="#angebote">Training finden <svg class="icon icon-pfeil" aria-hidden="true"><use href="img/icons.svg#pfeil"/></svg></a>
+            <a class="knopf knopf--umriss" href="agenda.html">Alle Termine</a>
+          </div>
+        </div>
+        <div class="seitenkopf-foto rote-ecke">
+          <img src="img/foto/posten-winterwald.webp" alt="Läufer erreicht einen Posten im verschneiten Wald" width="1240" height="827">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--weiss" id="angebote" aria-labelledby="p1-titel">
+    <div class="innen lauf">
+      <header class="abschnitt-kopf">
+        <span class="posten-nr" aria-hidden="true">1</span>
+        <span class="posten-ort" aria-hidden="true">Trainings</span>
+        <div>
+          <p class="kicker">Posten 1 · Trainings</p>
+          <h2 id="p1-titel">Wähle dein Training</h2>
+          <p class="lead">Drei Angebote. Such dir das aus, das zu deinem Alter passt.</p>
+        </div>
+      </header>
+
+      <div class="filter" data-filter-ziel="angebote-liste" role="group" aria-label="Trainings nach Zielgruppe filtern">
+        <span class="filter-titel">Für wen?</span>
+        <button class="chip" type="button" data-filter="alle" aria-pressed="true">Alle</button>
+        <button class="chip" type="button" data-filter="kids" aria-pressed="false">Kids 6–10</button>
+        <button class="chip" type="button" data-filter="jugend" aria-pressed="false">Jugend ab ca. 10</button>
+        <button class="chip" type="button" data-filter="erwachsene" aria-pressed="false">Erwachsene</button>
+      </div>
+      <p class="filter-status" data-filter-status="angebote-liste" role="status" aria-live="polite">3 Einträge</p>
+
+      <div class="angebote" id="angebote-liste">
+
+        <article class="angebot" id="kids" data-kategorie="kids" data-einblenden>
+          <div class="angebot-bild rote-ecke">
+            <img src="img/foto/kind-am-posten.webp" alt="Junge Läuferin stempelt an einem orange-weissen Posten" width="1500" height="844" loading="lazy">
+          </div>
+          <div class="angebot-text">
+            <div class="badges"><span class="badge">Kids · 6–10 Jahre</span><span class="badge badge--navy">Mit Anmeldung</span></div>
+            <h3>Kindertraining</h3>
+            <p class="text">Spielerisch lernen, wie man mit der Karte durch den Wald findet. Auch ältere Neulinge sind willkommen.</p>
+            <dl class="angebot-daten">
+              <div><dt>Wann</dt><dd>Freitag, 17:00 bis ca. 18:00 Uhr. Von den Fasnachtsferien bis zu den Herbstferien.</dd></div>
+              <div><dt>Wo</dt><dd>Sammelpunkte in und um Sissach, Liestal und Gelterkinden. Der aktuelle Ort steht jeweils auf der Startseite der Vereinsseite.</dd></div>
+              <div><dt>Wichtig</dt><dd>Pro 2 Kinder ist eine erwachsene Person dabei. Mitnehmen: sportliche Kleidung und Schuhe mit gutem Profil.</dd></div>
+              <div><dt>Anmeldung</dt><dd>Über das <a href="#anmeldung-kids">Formular weiter unten</a>.</dd></div>
+              <div><dt>Leitung</dt><dd>Leiterteam Kindertraining. Fragen an <a href="mailto:nachwuchs@olv-baselland.ch">nachwuchs@olv-baselland.ch</a></dd></div>
+              <div><dt>Kosten</dt><dd><span class="platzhalter-text">[Kosten folgen]</span> <span class="badge badge--beispiel">Beispiel</span></dd></div>
+            </dl>
+            <div class="knopf-reihe"><a class="knopf knopf--primaer knopf--eckig" href="#anmeldung-kids">Kind anmelden</a></div>
+          </div>
+        </article>
+
+        <article class="angebot angebot--gedreht" id="jugend" data-kategorie="jugend" data-einblenden>
+          <div class="angebot-bild rote-ecke">
+            <img src="img/foto/laeuferin-karte-wald.webp" alt="Junge Läuferin im OLV-Dress liest im Wald ihre Karte" width="1500" height="844" loading="lazy">
+          </div>
+          <div class="angebot-text">
+            <div class="badges"><span class="badge">Jugend · ab ca. 10 Jahren</span><span class="badge badge--grau">Auskunft vorab</span></div>
+            <h3>Jugendtraining</h3>
+            <p class="text">Du sollst Freude am OL haben und sicher mit Karte und Kompass unterwegs sein. OL-Grundkenntnisse sind erwünscht, zum Beispiel aus dem Schüler-OL-Kurs.</p>
+            <dl class="angebot-daten">
+              <div><dt>Wann</dt><dd>Mittwoch, 18:00 bis 20:00 Uhr. Im Sommer parallel zum Clubtraining, im Winter in der Halle.</dd></div>
+              <div><dt>Wo</dt><dd>Sommer: verschiedene Wälder der Region. Winter: Halle Gymnasium Liestal. <a href="mitfahren.html">Mitfahrgelegenheit ab Liestal</a>.</dd></div>
+              <div><dt>Gruppen</dt><dd>Meist drei Stärkegruppen. So trainierst du auf deinem Niveau.</dd></div>
+              <div><dt>Ab 13 Jahren</dt><dd>Mit Ambitionen? Dann gibt es ein intensiveres Angebot als Vorbereitung auf den Nachwuchskader. Das machen wir zusammen mit der Nachwuchskaderleitung.</dd></div>
+              <div><dt>Anmeldung</dt><dd>Auskunft und Anmeldung bei Christoph Staufer, Nachwuchsförderung: <a href="mailto:nachwuchs@olv-baselland.ch">nachwuchs@olv-baselland.ch</a>. Die Versicherung ist Sache der Teilnehmenden.</dd></div>
+              <div><dt>Kosten</dt><dd><span class="platzhalter-text">[Kosten folgen]</span> <span class="badge badge--beispiel">Beispiel</span></dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="angebot" id="club" data-kategorie="erwachsene" data-einblenden>
+          <div class="angebot-bild rote-ecke">
+            <img src="img/foto/posten-stempeln-wald.webp" alt="Läufer stempelt mit dem Zeitmess-Chip am Posten im Wald" width="1000" height="1333" loading="lazy">
+          </div>
+          <div class="angebot-text">
+            <div class="badges"><span class="badge">Erwachsene und gemischte Gruppen</span><span class="badge badge--navy">Ohne Anmeldung</span></div>
+            <h3>Clubtraining</h3>
+            <p class="text">Jeden Mittwoch, das ganze Jahr. Alle Trainings sind öffentlich: Komm einfach vorbei. Lauf- und Kartentrainings gehören dazu.</p>
+            <dl class="angebot-daten">
+              <div><dt>Wann</dt><dd>Jeden Mittwoch, 18:00 bis 20:00 Uhr.</dd></div>
+              <div><dt>Wo im Sommer</dt><dd>In verschiedenen Wäldern im Baselbiet, zum Beispiel Rheinfelderberg, Grossholz, Bürenfluh, Blomd bei Bubendorf oder Galms. Der aktuelle Ort steht in der <a href="agenda.html">Agenda</a>.</dd></div>
+              <div><dt>Wo im Winter</dt><dd>Hallentraining in der Alten Turnhalle, Gymnasium Liestal.</dd></div>
+              <div><dt>Anmeldung</dt><dd>Nicht nötig. Schnuppern geht jederzeit, am besten nach kurzer Absprache mit der Hauptleitung.</dd></div>
+              <div><dt>Leitung</dt><dd>Ein Leiter*innenteam von etwa acht Personen. Viele haben eine J+S-Ausbildung (Jugend und Sport, das Sportförderprogramm des Bundes).</dd></div>
+              <div><dt>Kosten</dt><dd><span class="platzhalter-text">[Kosten folgen]</span> <span class="badge badge--beispiel">Beispiel</span></dd></div>
+            </dl>
+
+            <div class="winter-box" id="halle">
+              <p class="kicker">Im Winter · Halle</p>
+              <h4>So läuft ein Hallentraining</h4>
+              <ol class="winter-ablauf">
+                <li><b>18:00</b><span>Warm-up mit Laufschule. Das sind Übungen für einen sauberen Laufstil.</span></li>
+                <li><b>18:30</b><span>Kraft, Ausdauer und Koordination</span></li>
+                <li><b>19:30</b><span>Spiel zum Abschluss</span></li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="kurse" aria-labelledby="p2-titel">
+    <div class="innen lauf">
+      <header class="abschnitt-kopf">
+        <span class="posten-nr" aria-hidden="true">2</span>
+        <span class="posten-ort" aria-hidden="true">Kurse</span>
+        <div>
+          <p class="kicker">Posten 2 · Kurse</p>
+          <h2 id="p2-titel">Kurse zum Einsteigen</h2>
+          <p class="lead">Du willst die Grundlagen lernen? Diese Kurse helfen dir beim Start.</p>
+        </div>
+        <a class="link-pfeil" href="agenda.html">Kurse in der Agenda <svg class="icon" aria-hidden="true"><use href="img/icons.svg#pfeil"/></svg></a>
+      </header>
+
+      <div class="bento">
+        <article class="kachel b-gross" data-einblenden>
+          <img src="img/foto/kids-staffel-team.webp" alt="Kinder und Jugendliche im OLV-Dress mit Medaillen vor dem Vereinszelt" width="1500" height="847" loading="lazy">
+          <div class="kachel-schild">
+            <div class="badges"><span class="badge">Kinder und Jugend</span><span class="badge badge--navy">Osterferien</span></div>
+            <h3><a class="karten-link" href="agenda.html#schueler-ol-kurs">Schüler-OL-Kurs</a> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#pfeil"/></svg></h3>
+            <p class="text">Jedes Jahr in den Osterferien, mit Schlusslauf. Durchgeführt von ROLV Nordwestschweiz, dem regionalen OL-Verband. Anmeldung und Fragen: sok@rolv-nws.ch</p>
+          </div>
+        </article>
+        <article class="kachel kachel--rot b-hoch" data-einblenden data-verz="1">
+          <div>
+            <p class="kicker">Anfänger*innen</p>
+            <h3><a class="karten-link" href="news.html">Erwachsenenkurs</a></h3>
+            <p>Findet im Frühling statt. 2025 leitete ihn Profi Hägler. Für 2026 ist noch nichts ausgeschrieben.</p>
+          </div>
+          <p class="kachel-notiz"><span class="badge badge--gelb">Noch offen</span></p>
+        </article>
+        <article class="kachel kachel--navy b-hoch" data-einblenden data-verz="2">
+          <div>
+            <p class="kicker">OL-Wissen</p>
+            <h3><a class="karten-link" href="news.html">Crash-Kurse</a></h3>
+            <p>Kurze Abendkurse zu einem Thema. Der letzte war der Crashkurs OCAD App (Kartensoftware) am 15.06.2026 in Liestal. Im Moment ist kein Kurs geplant.</p>
+          </div>
+          <p class="kachel-notiz"><span class="badge badge--grau">Nichts geplant</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--weiss" id="wissen" aria-labelledby="p3-titel">
+    <div class="innen lauf">
+      <header class="abschnitt-kopf">
+        <span class="posten-nr" aria-hidden="true">3</span>
+        <span class="posten-ort" aria-hidden="true">Gut zu wissen</span>
+        <div>
+          <p class="kicker">Posten 3 · Gut zu wissen</p>
+          <h2 id="p3-titel">Bevor du losläufst</h2>
+        </div>
+      </header>
+
+      <div class="spalten spalten--breit-links">
+        <div class="stapel-gross">
+          <div class="hinweis hinweis--info" role="note">
+            <svg class="icon" aria-hidden="true"><use href="img/icons.svg#info"/></svg>
+            <div>
+              <p class="hinweis-titel">Pause in den Baselbieter Schulferien</p>
+              <p>In den Schulferien finden das Clubtraining, das Jugendtraining und das Kindertraining nicht statt. Die genauen Daten stehen in der <a href="agenda.html">Agenda</a>.</p>
+            </div>
+          </div>
+
+          <div class="akkordeon">
+            <details>
+              <summary>Was muss ich mitnehmen?</summary>
+              <div class="akkordeon-inhalt">
+                <p>Sportliche Kleidung und Schuhe mit gutem Profil. Im Winter für die Halle: Hallenschuhe.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Kann ich einfach mal schnuppern?</summary>
+              <div class="akkordeon-inhalt">
+                <p>Ja. Das Clubtraining ist öffentlich und braucht keine Anmeldung. Für Jugendliche geht Schnuppern jederzeit nach Absprache. Schreib an <a href="mailto:nachwuchs@olv-baselland.ch">nachwuchs@olv-baselland.ch</a>.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Wer ist versichert?</summary>
+              <div class="akkordeon-inhalt">
+                <p>Die Versicherung ist Sache der Teilnehmenden.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="stapel-gross">
+          <div class="box-aktion">
+            <svg class="icon" aria-hidden="true"><use href="img/icons.svg#kalender-plus"/></svg>
+            <h3>Termine im Handy</h3>
+            <p class="text">Abonniere die Trainings im Kalender deines Handys. So verpasst du keinen Mittwoch.</p>
+            <div class="knopf-reihe"><a class="knopf knopf--umriss knopf--eckig" href="#">Kalender abonnieren (Beispiel-Link)</a></div>
+          </div>
+          <div class="box-aktion">
+            <svg class="icon" aria-hidden="true"><use href="img/icons.svg#auto"/></svg>
+            <h3>Kein Auto? Fahr mit.</h3>
+            <p class="text">Fürs Jugendtraining gibt es eine Mitfahrgelegenheit ab Liestal. Auch zu Wettkämpfen findest du eine Mitfahrt.</p>
+            <div class="knopf-reihe"><a class="knopf knopf--umriss knopf--eckig" href="mitfahren.html">Zu Mitfahren</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="anmeldung-kids" aria-labelledby="p4-titel">
+    <div class="innen lauf">
+      <header class="abschnitt-kopf">
+        <span class="posten-nr" aria-hidden="true">4</span>
+        <span class="posten-ort" aria-hidden="true">Anmeldung</span>
+        <div>
+          <p class="kicker">Posten 4 · Anmeldung</p>
+          <h2 id="p4-titel">Kind zum Kindertraining anmelden</h2>
+          <p class="lead">Für das Kindertraining brauchen wir eine Anmeldung. <span class="badge badge--beispiel">Beispiel</span> Das Formular ist ein Entwurf und sendet noch nichts.</p>
+        </div>
+      </header>
+
+      <div class="spalten spalten--breit-links">
+        <div>
+          <form class="formular" id="kids-formular" action="#" method="post" novalidate>
+            <div class="formular-reihe">
+              <div class="feld">
+                <label for="kind-vorname">Vorname des Kindes</label>
+                <input id="kind-vorname" name="kind-vorname" autocomplete="off" required>
+              </div>
+              <div class="feld">
+                <label for="kind-jahrgang">Jahrgang des Kindes</label>
+                <input id="kind-jahrgang" name="kind-jahrgang" inputmode="numeric" autocomplete="off" required>
+              </div>
+            </div>
+            <div class="feld">
+              <label for="eltern-name">Name der erwachsenen Person</label>
+              <input id="eltern-name" name="eltern-name" autocomplete="name" required>
+            </div>
+            <div class="formular-reihe">
+              <div class="feld">
+                <label for="eltern-email">E-Mail</label>
+                <input id="eltern-email" name="eltern-email" type="email" autocomplete="email" required aria-describedby="eltern-email-fehler">
+                <p class="feld-fehler" id="eltern-email-fehler" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#warnung"/></svg>Bitte gib eine gültige E-Mail an.</p>
+              </div>
+              <div class="feld">
+                <label for="eltern-telefon">Telefon <span class="feld-hilfe">(freiwillig)</span></label>
+                <input id="eltern-telefon" name="eltern-telefon" type="tel" autocomplete="tel">
+              </div>
+            </div>
+            <div class="feld">
+              <label for="bemerkung">Bemerkung <span class="feld-hilfe">(freiwillig)</span></label>
+              <textarea id="bemerkung" name="bemerkung"></textarea>
+            </div>
+            <label class="auswahl"><input type="checkbox" name="begleitung" required> Ich weiss: Pro 2 Kinder ist eine erwachsene Person beim Training dabei.</label>
+            <p class="formular-datenschutz">Wir brauchen deine Angaben nur für die Anmeldung. Mehr in der <a href="verein.html#datenschutz">Datenschutzerklärung</a>.</p>
+            <div class="knopf-reihe"><button class="knopf knopf--primaer knopf--eckig" type="submit">Anmeldung abschicken</button></div>
+            <div class="hinweis hinweis--erfolg" id="kids-erfolg" role="status" hidden>
+              <svg class="icon" aria-hidden="true"><use href="img/icons.svg#haken"/></svg>
+              <div>
+                <p class="hinweis-titel">Danke!</p>
+                <p>Das war nur ein Test. Es wurde nichts gesendet.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <aside class="stapel">
+          <div class="person">
+            <div class="person-bild"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#person"/></svg></div>
+            <div>
+              <p class="person-name">Nachwuchsförderung</p>
+              <p class="person-funktion">Fragen zu Kids und Jugend</p>
+            </div>
+            <ul class="person-kontakt">
+              <li><a href="mailto:nachwuchs@olv-baselland.ch"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#mail"/></svg>nachwuchs@olv-baselland.ch</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="ziel" aria-labelledby="ziel-titel">
+    <div class="innen lauf lauf--ende">
+      <span class="lauf-ziel" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="26" cy="26" r="15" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
+      <p class="kicker">Ziel</p>
+      <h2 class="ziel-titel" id="ziel-titel">Bereit für deinen <span class="rot">ersten Posten?</span></h2>
+      <p class="lead">Komm an einem Mittwoch vorbei. Wir freuen uns auf dich.</p>
+      <div class="knopf-reihe"><a class="knopf knopf--haupt knopf--gross" href="neu-hier.html#schnuppern">Gratis schnuppern</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="fuss">
+  <div class="innen">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <img src="img/logo-white.webp" alt="OLV Baselland" width="560" height="387" loading="lazy">
+        <p class="fuss-leitsatz">Orientierungslauf mit Freude und Begeisterung im Wald und in der Stadt.</p>
+      </div>
+      <nav aria-labelledby="fuss-mitmachen">
+        <h2 id="fuss-mitmachen">Mitmachen</h2>
+        <ul>
+          <li><a href="neu-hier.html">Neu hier?</a></li>
+          <li><a href="trainings.html">Trainings</a></li>
+          <li><a href="agenda.html">Agenda</a></li>
+          <li><a href="mitfahren.html">Mitfahren</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="fuss-verein">
+        <h2 id="fuss-verein">Verein</h2>
+        <ul>
+          <li><a href="verein.html">Über uns</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="verein.html#mitglied">Mitglied werden</a></li>
+          <li><a href="verein.html#kontakt">Vorstand</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="fuss-mitglieder">
+        <h2 id="fuss-mitglieder">Für Mitglieder</h2>
+        <ul>
+          <li><a href="intern.html">Login intern</a></li>
+          <li><a href="#kalender-abo" id="kalender-abo"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#kalender-plus"/></svg>Kalender-Abo (Beispiel)</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 id="fuss-kontakt">Kontakt</h2>
+        <ul aria-labelledby="fuss-kontakt">
+          <li><a href="mailto:info@olv-baselland.ch"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#mail"/></svg>info@olv-baselland.ch</a></li>
+          <li><a href="#"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#instagram"/></svg>Instagram (Beispiel)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fuss-unten">
+      <p>© <span data-jahr>2026</span> OLV Baselland</p>
+      <ul>
+        <li><a href="verein.html#datenschutz">Datenschutz</a></li>
+        <li><a href="verein.html#impressum">Impressum</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="handy-leiste">
+  <a class="knopf knopf--haupt" href="neu-hier.html#schnuppern">Gratis schnuppern <svg class="icon icon-pfeil" aria-hidden="true"><use href="img/icons.svg#pfeil"/></svg></a>
+</div>
+
+<script src="js/site.js" defer></script>
+<script src="js/trainings.js" defer></script>
+</body>
+</html>

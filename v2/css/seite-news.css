@@ -1,0 +1,60 @@
+/* seite-news.css – nur für news.html und news-artikel.html.
+   Ergänzt site.css, ändert nichts daran. */
+
+/* News-Liste: Raster. Der Aufmacher geht über die ganze Breite. */
+.news-liste { display: grid; gap: var(--a5); margin-top: var(--a5); }
+@media (min-width: 640px)  { .news-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .news-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.news-liste > .news-aufmacher { grid-column: 1 / -1; }
+
+.news-liste .badges { margin-bottom: 0; }
+.bild-oben { object-position: center top; }
+.bildlegende { font-size: var(--mini); color: var(--text-leise); margin-top: auto; }
+
+/* Aufmacher: Foto gross links, Text rechts */
+@media (min-width: 900px) {
+  .news-aufmacher { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .news-aufmacher .foto-karte-bild { aspect-ratio: auto; min-height: 460px; }
+  .news-aufmacher .foto-karte-text { justify-content: center; padding: var(--a7); }
+  .news-aufmacher h3 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; }
+  .news-aufmacher .text { font-size: var(--text-gr); }
+}
+.news-aufmacher .foto-karte-bild { aspect-ratio: 3 / 2; }
+@media (min-width: 900px) { .news-aufmacher .foto-karte-bild { aspect-ratio: auto; } }
+.news-aufmacher .bild-oben { object-position: center 22%; }
+
+/* Karte ohne Foto: ruhiger Streifen oben */
+.foto-karte--text { border-top: 4px solid var(--rot); }
+.foto-karte--text .foto-karte-text { padding-top: var(--a5); }
+
+/* Kanäle: Nichts verpassen */
+.kanaele { list-style: none; display: grid; gap: var(--a3); margin-top: var(--a5); }
+@media (min-width: 768px) { .kanaele { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kanal {
+  display: flex; align-items: center; gap: var(--a4); flex-wrap: wrap;
+  padding: var(--a4) var(--a5); background: var(--weiss);
+  border: 1px solid var(--linie); border-radius: var(--r-gross); text-decoration: none; color: inherit;
+  transition: border-color var(--bewegung), transform var(--bewegung);
+}
+.kanal:hover { border-color: var(--rot); transform: translateX(4px); }
+.kanal > .icon { width: 28px; height: 28px; color: var(--rot); flex: none; }
+.kanal-text { display: flex; flex-direction: column; flex: 1; min-width: 180px; }
+.kanal-titel { font: 700 20px/1.25 var(--schrift-titel); color: var(--tinte); }
+.kanal-satz { font-size: var(--klein); color: var(--text); }
+
+/* Artikel */
+.artikel-titel { font-size: var(--h1); line-height: 1.08; max-width: 22ch; }
+.artikel-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a2) var(--a4); margin-top: var(--a4); font-size: var(--mini); font-weight: 600; color: var(--text-leise); }
+.artikel-meta .icon { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }
+.artikel-bild { margin: 0 0 var(--a7); }
+.artikel-bild img { width: 100%; max-width: 1000px; border-radius: var(--r-gross); }
+.artikel-bild figcaption { margin-top: var(--a2); font-size: var(--mini); color: var(--text-leise); max-width: var(--textbreite); }
+.artikel-text > p:first-child { font-size: var(--lead); color: var(--tinte); }
+
+.teilen { margin-top: var(--a7); padding-top: var(--a5); border-top: 1px solid var(--linie); max-width: var(--textbreite); }
+.teilen-titel { font: 700 20px/1.25 var(--schrift-titel); color: var(--tinte); margin-bottom: var(--a3); }
+.teilen-status { margin-top: var(--a3); font-size: var(--klein); color: var(--text); min-height: 1.5em; }
+.zurueck { margin-top: var(--a6); }
+
+/* Hochformat-Foto im Aufmacher: füllt die Fläche, kein Wachsen in die Höhe */
+.news-aufmacher .foto-karte-bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

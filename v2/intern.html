@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Interner Bereich (Demo) – OLV Baselland</title>
+<meta name="description" content="Interner Redaktionsbereich des OLV Baselland: Beiträge für die Webseite erstellen. Demo.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/seite-intern.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<div class="band">Demo · Interner Bereich – nichts wird wirklich veröffentlicht.</div>
+
+<!-- Header als Werkzeug-Variante: keine Hauptnavigation, dafür Benutzer und Abmelden -->
+<header class="kopf">
+  <div class="innen kopf-innen">
+    <a class="kopf-logo" href="index.html"><img src="img/logo-red.webp" alt="OLV Baselland – zur Startseite" width="560" height="387"></a>
+    <span class="badge badge--navy">Intern</span>
+    <div class="kopf-aktionen i-kopf-aktionen">
+      <span class="i-kopf-name" id="kopf-name" hidden></span>
+      <button type="button" class="i-abmelden" id="btn-abmelden" hidden>Abmelden</button>
+      <a class="kopf-login" href="index.html">Zur Webseite<svg class="icon" aria-hidden="true"><use href="img/icons.svg#pfeil"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+
+<!-- ============ Ansicht A: Anmelden ============ -->
+<section id="ansicht-login" aria-labelledby="h-login">
+  <div class="seitenkopf">
+    <div class="innen lauf lauf--start">
+      <div class="lauf-anker">
+        <span class="lauf-start" aria-hidden="true"><svg viewBox="0 0 46 40"><path d="M23 4 42 37H4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span>
+        <p class="kicker">Start · Intern</p>
+        <h1 id="h-login" tabindex="-1">Mitgliederbereich</h1>
+        <p class="lead">Hier erstellst du Beiträge für die Webseite – ohne Technik-Wissen. Melde dich mit deiner Vereins-E-Mail an.</p>
+      </div>
+    </div>
+  </div>
+  <div class="abschnitt">
+    <div class="innen lauf">
+      <header class="abschnitt-kopf abschnitt-kopf--schmal">
+        <span class="posten-nr" aria-hidden="true">1</span>
+        <span class="posten-ort" aria-hidden="true">Anmelden</span>
+        <div>
+          <p class="kicker">Posten 1 · Anmelden</p>
+          <h2 id="h-login-form">Anmelden</h2>
+        </div>
+      </header>
+      <div class="spalten spalten--breit-links">
+        <form class="i-karte formular" id="form-login" novalidate aria-labelledby="h-login-form">
+          <div class="feld" id="feld-mail">
+            <label for="login-mail">E-Mail</label>
+            <input type="email" id="login-mail" name="email" autocomplete="username" inputmode="email" aria-describedby="login-fehler-mail">
+            <p class="feld-fehler" id="login-fehler-mail" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#warnung"/></svg><span></span></p>
+          </div>
+          <div class="feld" id="feld-pw">
+            <label for="login-pw">Passwort</label>
+            <input type="password" id="login-pw" name="passwort" autocomplete="current-password" aria-describedby="login-fehler-pw">
+            <p class="feld-fehler" id="login-fehler-pw" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#warnung"/></svg><span></span></p>
+          </div>
+          <div class="knopf-reihe"><button type="submit" class="knopf knopf--primaer knopf--eckig">Anmelden</button></div>
+        </form>
+        <aside class="hinweis hinweis--info" aria-labelledby="h-demo-hinweis">
+          <svg class="icon" aria-hidden="true"><use href="img/icons.svg#info"/></svg>
+          <div>
+            <p class="hinweis-titel" id="h-demo-hinweis">Demo: beliebiges Passwort</p>
+            <p>Trag irgendeine E-Mail und irgendein Passwort ein – es wird nichts geprüft. Im echten Betrieb läuft die Anmeldung über den Vereinsserver.</p>
+            <p>Deine Eingaben bleiben in dieser Demo auf deinem Gerät. Mehr dazu in der <a href="verein.html#datenschutz">Datenschutzerklärung</a>.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Ansicht B: Übersicht ============ -->
+<section id="ansicht-uebersicht" aria-labelledby="h-uebersicht" hidden>
+  <div class="seitenkopf">
+    <div class="innen lauf lauf--start">
+      <div class="lauf-anker">
+        <span class="lauf-start" aria-hidden="true"><svg viewBox="0 0 46 40"><path d="M23 4 42 37H4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span>
+        <p class="kicker">Start · Intern</p>
+        <h1 id="h-uebersicht" tabindex="-1">Deine Übersicht</h1>
+        <p class="lead">Was möchtest du heute tun?</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="abschnitt">
+    <div class="innen lauf">
+      <header class="abschnitt-kopf">
+        <span class="posten-nr" aria-hidden="true">1</span>
+        <span class="posten-ort" aria-hidden="true">Redaktion</span>
+        <div>
+          <p class="kicker">Posten 1 · Redaktion</p>
+          <h2 id="h-aufgaben">Deine Aufgaben</h2>
+        </div>
+      </header>
+      <div class="i-haupt">
+        <article class="i-karte i-karte--gross flaeche-rot">
+          <p class="kicker">Redaktion</p>
+          <h3>Neuen Beitrag erstellen</h3>
+          <p>Füge deinen Text ein, so wie er ist. Wir bereiten ihn auf, du prüfst ihn kurz, und dann geht er auf die Startseite. Dauert etwa drei Minuten.</p>
+          <div class="knopf-reihe">
+            <button type="button" class="knopf knopf--haupt knopf--gross" id="btn-neuer-beitrag">Beitrag erstellen <svg class="icon icon-pfeil" aria-hidden="true"><use href="img/icons.svg#pfeil"/></svg></button>
+          </div>
+        </article>
+        <div class="i-stapel">
+          <article class="i-karte i-karte--bald">
+            <div class="badges"><span class="badge badge--navy">bald</span></div>
+            <h3>Termin erfassen</h3>
+            <p class="text">Kommt später. Bis dahin: Termin als Beitrag mit der Art «Termin» erstellen.</p>
+          </article>
+          <article class="i-karte i-karte--bald">
+            <div class="badges"><span class="badge badge--navy">bald</span></div>
+            <h3>Mitfahrt anbieten</h3>
+            <p class="text">Kommt später. Heute läuft das noch über die Mitfahrbörse.</p>
+          </article>
+          <article class="i-karte i-karte--bald">
+            <div class="badges"><span class="badge badge--navy">bald</span></div>
+            <h3>Dokumente &amp; Helferlisten</h3>
+            <p class="text">Kommt später. Hier liegen dann Listen und Unterlagen für Mitglieder.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="abschnitt abschnitt--weiss">
+    <div class="innen lauf">
+      <header class="abschnitt-kopf">
+        <span class="posten-nr" aria-hidden="true">2</span>
+        <span class="posten-ort" aria-hidden="true">Verlauf</span>
+        <div>
+          <p class="kicker">Posten 2 · Redaktion</p>
+          <h2 id="h-zuletzt" tabindex="-1">Zuletzt veröffentlicht</h2>
+        </div>
+      </header>
+      <ul class="i-liste" id="liste-beitraege" aria-labelledby="h-zuletzt"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Ansicht C: Beitrag erstellen ============ -->
+<section id="ansicht-beitrag" aria-labelledby="h-beitrag" hidden>
+  <div class="seitenkopf">
+    <div class="innen">
+      <p class="kicker">Intern · Redaktion</p>
+      <h1 id="h-beitrag" tabindex="-1">Beitrag erstellen</h1>
+      <p class="lead">In drei Schritten: Text einfügen, prüfen, veröffentlichen.</p>
+    </div>
+  </div>
+
+  <div class="abschnitt">
+    <div class="innen i-werk">
+
+      <!-- Schrittanzeige als kleine Postenlinie: Start ▲ – 1 – 2 – Ziel ◎ -->
+      <ol class="i-postenlinie" aria-label="Fortschritt">
+        <li class="i-p i-p--start erledigt">
+          <span class="i-marke" aria-hidden="true"><svg viewBox="0 0 46 40"><path d="M23 4 42 37H4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span>
+          <span class="i-p-text">Start</span>
+        </li>
+        <li class="i-p" id="schritt-nr-1" aria-current="step">
+          <span class="i-marke" aria-hidden="true">1</span>
+          <span class="i-p-text">Text einfügen</span>
+        </li>
+        <li class="i-p" id="schritt-nr-2">
+          <span class="i-marke" aria-hidden="true">2</span>
+          <span class="i-p-text">Prüfen</span>
+        </li>
+        <li class="i-p i-p--ziel" id="schritt-nr-3">
+          <span class="i-marke" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="26" cy="26" r="15" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
+          <span class="i-p-text">Veröffentlichen <span class="sr-only">(Ziel)</span></span>
+        </li>
+      </ol>
+
+      <!-- Dauerhaft vorhandene Statusmeldung (Laden, Fertig) -->
+      <div class="i-lade" id="lade-status" role="status"></div>
+
+      <!-- Schritt 1 -->
+      <div id="schritt-1">
+        <div class="abschnitt-kopf abschnitt-kopf--schmal">
+          <div>
+            <p class="kicker">Schritt 1 von 3</p>
+            <h2 id="h-schritt-1" tabindex="-1">Text einfügen</h2>
+          </div>
+        </div>
+        <div class="formular">
+          <fieldset class="feld">
+            <legend>Art des Beitrags</legend>
+            <div class="i-gruppe">
+              <label class="auswahl"><input type="radio" name="art" value="News" checked> News</label>
+              <label class="auswahl"><input type="radio" name="art" value="Resultate"> Resultate</label>
+              <label class="auswahl"><input type="radio" name="art" value="Trainingsausfall"> Trainingsausfall</label>
+              <label class="auswahl"><input type="radio" name="art" value="Termin"> Termin</label>
+            </div>
+          </fieldset>
+          <div class="feld" id="feld-rohtext">
+            <label for="rohtext">Füge deinen Text ein – so roh, wie er ist (zum Beispiel aus einer E-Mail oder WhatsApp).</label>
+            <textarea class="i-gross" id="rohtext" aria-describedby="rohtext-fehler rohtext-hilfe"></textarea>
+            <p class="feld-fehler" id="rohtext-fehler" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#warnung"/></svg><span></span></p>
+            <p class="feld-hilfe" id="rohtext-hilfe">Dein Text wird in dieser Demo nur in deinem Browser bearbeitet und nirgends hingeschickt.</p>
+            <div class="knopf-reihe"><button type="button" class="link-pfeil i-link" id="btn-beispiel">Beispieltext einfügen</button></div>
+          </div>
+          <div class="knopf-reihe">
+            <button type="button" class="knopf knopf--primaer knopf--eckig" id="btn-aufbereiten">Aufbereiten</button>
+            <button type="button" class="knopf knopf--ruhig" id="btn-zur-uebersicht-1">Abbrechen</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schritt 2 -->
+      <div id="schritt-2" hidden>
+        <div class="abschnitt-kopf abschnitt-kopf--schmal">
+          <div>
+            <p class="kicker">Schritt 2 von 3</p>
+            <h2 id="h-schritt-2" tabindex="-1">Prüfen</h2>
+          </div>
+        </div>
+        <div class="knopf-reihe" id="lade-aktionen" hidden>
+          <button type="button" class="knopf knopf--ruhig" id="btn-lade-abbrechen">Abbrechen</button>
+        </div>
+
+        <div id="editor" hidden>
+          <div class="i-editor">
+            <div class="i-felder">
+              <div class="feld">
+                <label for="f-titel">Titel (höchstens 70 Zeichen)</label>
+                <input type="text" id="f-titel" aria-describedby="z-titel">
+                <p class="feld-hilfe" id="z-titel"></p>
+              </div>
+              <div class="feld">
+                <label for="f-datum">Datum (Pflicht)</label>
+                <input type="date" id="f-datum" aria-describedby="h-datum">
+                <p class="feld-hilfe" id="h-datum"></p>
+              </div>
+              <div class="feld">
+                <label for="f-kurz">Kurztext für die Startseite (höchstens 160 Zeichen)</label>
+                <textarea id="f-kurz" rows="3" aria-describedby="z-kurz"></textarea>
+                <p class="feld-hilfe" id="z-kurz"></p>
+              </div>
+              <div class="feld">
+                <label for="f-text">Haupttext</label>
+                <textarea id="f-text"></textarea>
+              </div>
+              <fieldset class="feld">
+                <legend>Für wen ist der Beitrag? (Zielgruppen)</legend>
+                <div class="i-gruppe">
+                  <label class="auswahl"><input type="checkbox" name="zielgruppe" value="Kids"> Kids</label>
+                  <label class="auswahl"><input type="checkbox" name="zielgruppe" value="Jugend"> Jugend</label>
+                  <label class="auswahl"><input type="checkbox" name="zielgruppe" value="Erwachsene"> Erwachsene</label>
+                </div>
+                <p class="feld-hilfe">Vorschlag nach Stichworten im Text – ändere ihn, wenn er nicht passt.</p>
+              </fieldset>
+              <fieldset class="feld">
+                <legend>Foto</legend>
+                <div class="i-bildwahl" id="bildwahl"></div>
+                <p class="feld-hilfe">Echte Vereinsfotos. Vor dem Livegang wird geklärt, wer abgebildet sein darf.</p>
+              </fieldset>
+              <div class="feld">
+                <label for="f-alt">Alt-Text zum Foto (Pflicht)</label>
+                <input type="text" id="f-alt" aria-describedby="h-alt">
+                <p class="feld-hilfe" id="h-alt">Beschreibe in einem Satz, was auf dem Foto zu sehen ist – für Menschen, die es nicht sehen können. Der Vorschlag passt zum gewählten Foto.</p>
+              </div>
+            </div>
+
+            <aside class="i-vorschau" aria-labelledby="h-vorschau">
+              <p class="kicker">Vorschau</p>
+              <h3 id="h-vorschau">So erscheint es auf der Startseite</h3>
+              <article class="foto-karte">
+                <div class="foto-karte-bild rote-ecke">
+                  <img id="v-bild" src="img/foto/posten-stempeln-wald.webp" alt="" width="1000" height="1333">
+                </div>
+                <div class="foto-karte-text">
+                  <p class="datumzeile" id="v-meta"></p>
+                  <div class="badges" id="v-badges"></div>
+                  <h4 id="v-titel"></h4>
+                  <p class="text" id="v-kurz"></p>
+                  <span class="link-pfeil" aria-hidden="true">Weiterlesen <svg class="icon"><use href="img/icons.svg#pfeil"/></svg></span>
+                </div>
+              </article>
+              <p class="leise" id="v-bild-unter"></p>
+
+              <h3>Checkliste</h3>
+              <ul class="i-pruefliste" id="pruefliste"></ul>
+            </aside>
+          </div>
+
+          <div class="knopf-reihe i-aktionen">
+            <button type="button" class="knopf knopf--ruhig" id="btn-zurueck-1">Zurück</button>
+            <button type="button" class="knopf knopf--primaer knopf--eckig" id="btn-weiter-3">Weiter zur Freigabe</button>
+          </div>
+          <p class="feld-hilfe" id="weiter-hilfe" role="status"></p>
+        </div>
+      </div>
+
+      <!-- Schritt 3 -->
+      <div id="schritt-3" hidden>
+        <div class="abschnitt-kopf abschnitt-kopf--schmal">
+          <div>
+            <p class="kicker">Schritt 3 von 3 · Ziel</p>
+            <h2 id="h-schritt-3" tabindex="-1">Veröffentlichen</h2>
+          </div>
+        </div>
+        <div id="veroeffentlichen-form" class="formular">
+          <div class="i-karte">
+            <h3>Zusammenfassung</h3>
+            <dl class="i-zusammenfassung" id="zusammenfassung"></dl>
+          </div>
+          <fieldset class="feld">
+            <legend>Wie soll es weitergehen?</legend>
+            <div class="i-gruppe">
+              <label class="auswahl"><input type="radio" name="modus" value="sofort" checked> Sofort veröffentlichen</label>
+              <label class="auswahl"><input type="radio" name="modus" value="freigabe"> Zur Freigabe an den Vorstand</label>
+            </div>
+          </fieldset>
+          <div class="knopf-reihe">
+            <button type="button" class="knopf knopf--ruhig" id="btn-zurueck-2">Zurück</button>
+            <button type="button" class="knopf knopf--haupt knopf--gross" id="btn-veroeffentlichen">Veröffentlichen</button>
+          </div>
+        </div>
+        <div role="status" id="erfolg-status" class="i-erfolg">
+          <div class="hinweis hinweis--erfolg" id="erfolg-box" hidden>
+            <svg class="icon" aria-hidden="true"><use href="img/icons.svg#haken"/></svg>
+            <div>
+              <h3 class="hinweis-titel" id="erfolg-titel" tabindex="-1"></h3>
+              <p id="erfolg-text"></p>
+              <div class="knopf-reihe i-aktionen">
+                <button type="button" class="knopf knopf--primaer knopf--eckig" id="btn-noch-einer">Noch einen Beitrag</button>
+                <button type="button" class="knopf knopf--ruhig" id="btn-zur-uebersicht-3">Zur Übersicht</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="fuss">
+  <div class="innen">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <img src="img/logo-white.webp" alt="OLV Baselland" width="560" height="387" loading="lazy">
+        <p class="fuss-leitsatz">Orientierungslauf mit Freude und Begeisterung im Wald und in der Stadt.</p>
+      </div>
+      <nav aria-labelledby="fuss-mitmachen">
+        <h2 id="fuss-mitmachen">Mitmachen</h2>
+        <ul>
+          <li><a href="neu-hier.html">Neu hier?</a></li>
+          <li><a href="trainings.html">Trainings</a></li>
+          <li><a href="agenda.html">Agenda</a></li>
+          <li><a href="mitfahren.html">Mitfahren</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="fuss-verein">
+        <h2 id="fuss-verein">Verein</h2>
+        <ul>
+          <li><a href="verein.html">Über uns</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="verein.html#mitglied">Mitglied werden</a></li>
+          <li><a href="verein.html#kontakt">Vorstand</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="fuss-mitglieder">
+        <h2 id="fuss-mitglieder">Für Mitglieder</h2>
+        <ul>
+          <li><a href="intern.html" aria-current="page">Login intern</a></li>
+          <li><a href="#kalender-abo" id="kalender-abo"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#kalender-plus"/></svg>Kalender-Abo (Beispiel)</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 id="fuss-kontakt">Kontakt</h2>
+        <ul aria-labelledby="fuss-kontakt">
+          <li><a href="mailto:info@olv-baselland.ch"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#mail"/></svg>info@olv-baselland.ch</a></li>
+          <li><a href="#"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#instagram"/></svg>Instagram (Beispiel)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fuss-unten">
+      <p>© <span data-jahr>2026</span> OLV Baselland</p>
+      <ul>
+        <li><a href="verein.html#datenschutz">Datenschutz</a></li>
+        <li><a href="verein.html#impressum">Impressum</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js" defer></script>
+<script src="js/intern.js" defer></script>
+</body>
+</html>

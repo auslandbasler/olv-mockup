@@ -1,0 +1,72 @@
+/* seite-neu-hier.css – Zusatzstile nur für neu-hier.html (Variante B) */
+
+/* Einstiegs-Karten (Kinder / Jugend / Erwachsene): weisse Karte mit Rotkante */
+.nh-einstieg { display: grid; gap: var(--a5); }
+@media (min-width: 900px) { .nh-einstieg { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.nh-karte {
+  background: var(--weiss); border: 1px solid var(--linie); border-top: 4px solid var(--rot);
+  border-radius: var(--r-gross); padding: var(--a5); display: grid; gap: var(--a3); align-content: start;
+  scroll-margin-top: calc(var(--kopf-hoehe) + var(--a5));
+}
+.nh-karte .text { font-size: var(--klein); }
+.nh-karte .badges { margin-top: var(--a1); }
+
+/* Weg: Kennzeile und Symbole */
+.nh-weg .kicker { margin-top: var(--a1); }
+.nh-weg .weg-marke svg { width: 34px; height: 34px; }
+@media (min-width: 900px) and (max-width: 1199px) {
+  .nh-weg { --weg-anzahl: 3; row-gap: var(--a7); }
+  .nh-weg > li::after { display: none; }
+}
+
+/* Ausrüstung: Liste mit Haken */
+.nh-ausruestung { list-style: none; display: grid; gap: var(--a3); }
+.nh-ausruestung li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--a3); align-items: start;
+  background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--r-mittel); padding: var(--a4);
+}
+.nh-ausruestung .icon { width: 24px; height: 24px; color: var(--rot); margin-top: 2px; }
+.nh-ausruestung strong { display: block; color: var(--tinte); }
+.nh-ausruestung p { font-size: var(--klein); color: var(--text); margin-top: var(--a1); }
+
+/* Ablauf erster Wettkampf: nummerierte Liste */
+.nh-ablauf { list-style: none; counter-reset: ablauf; display: grid; gap: var(--a4); margin-top: var(--a5); }
+.nh-ablauf li { counter-increment: ablauf; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--a3); align-items: start; }
+.nh-ablauf li::before {
+  content: counter(ablauf); width: 40px; height: 40px; border-radius: 50%; border: var(--ol-strich) solid var(--rot);
+  display: grid; place-items: center; font: 700 18px/1 var(--schrift-titel); color: var(--rot); background: var(--weiss);
+}
+.nh-ablauf h3 { font-size: 20px; }
+.nh-ablauf p { color: var(--text); font-size: var(--klein); margin-top: var(--a1); }
+.nh-ideebox { margin-top: var(--a5); }
+
+/* Glossar: Definitionsliste in zwei Spalten */
+.glossar { display: grid; gap: 0; border-top: 1px solid var(--linie); }
+.glossar div { padding: var(--a4) 0; border-bottom: 1px solid var(--linie); display: grid; gap: var(--a1); }
+.glossar dt { font: 700 20px/1.3 var(--schrift-titel); color: var(--tinte); }
+.glossar dd { color: var(--text); font-size: var(--klein); max-width: 56ch; }
+@media (min-width: 900px) {
+  .glossar { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--a7); }
+}
+
+/* Eltern: Beitragszahlen */
+.nh-beitraege { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--a3); margin-top: var(--a3); }
+.nh-beitraege li { background: var(--rot-hell); border-radius: var(--r-mittel); padding: var(--a3) var(--a4); display: grid; gap: 2px; }
+.nh-beitraege b { font: 700 28px/1.1 var(--schrift-titel); color: var(--rot); }
+.nh-beitraege span { font-size: var(--mini); color: var(--text); }
+.nh-eltern-liste { display: grid; gap: var(--a5); }
+@media (min-width: 900px) { .nh-eltern-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Formular */
+.nh-formular-wrap { display: grid; gap: var(--a6); align-items: start; }
+@media (min-width: 900px) { .nh-formular-wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--a7); } }
+.nh-formular-box { background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--r-gross); padding: var(--a5); }
+@media (min-width: 640px) { .nh-formular-box { padding: var(--a6); } }
+.nh-formular-box .formular { max-width: none; }
+.nh-status:empty { display: none; }
+.nh-status { margin-bottom: var(--a5); }
+.nh-status .badge { margin-top: var(--a2); }
+.pflicht { color: var(--rot); }
+.nh-kontaktliste { list-style: none; margin-top: var(--a4); display: grid; gap: var(--a2); }
+.nh-kontaktliste a { display: inline-flex; gap: var(--a2); align-items: center; font-weight: 600; }
+.nh-kontaktliste .icon { width: 18px; height: 18px; }

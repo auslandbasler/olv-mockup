@@ -1,0 +1,35 @@
+/* seite-agenda.css – nur für agenda.html (Ergänzung zu site.css) */
+
+/* Hervorheber: Foto gross, rotes Textfeld überlappt */
+.billy { display: grid; gap: 0; border-radius: var(--r-gross); overflow: hidden; }
+.billy-bild { position: relative; aspect-ratio: 16 / 9; background: var(--platzhalter); }
+.billy-bild img { width: 100%; height: 100%; object-fit: cover; }
+.billy-text { display: grid; gap: var(--a4); align-content: center; padding: var(--a5); border-radius: 0; }
+.billy-text h3 { color: var(--weiss); font-size: var(--h3-gross); line-height: 1.15; }
+.billy-text p { color: var(--auf-rot-text); }
+@media (min-width: 900px) {
+  .billy { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .billy-bild { aspect-ratio: auto; min-height: 420px; }
+  .billy-text { padding: var(--a7) var(--a6); }
+}
+
+/* Termin-Liste */
+.agenda-hinweis { margin: var(--a5) 0; }
+#termin-liste { margin-top: var(--a5); }
+.termin { scroll-margin-top: calc(var(--kopf-hoehe) + var(--a5)); }
+.termin-aktion { position: relative; z-index: 3; width: fit-content; }
+.termin .leise { color: var(--text-leise); font-size: var(--klein); }
+.datum--offen .datum-tag { font-size: 17px; }
+.datum--offen .datum-monat { font-size: 11px; }
+
+/* Archiv */
+.akkordeon-inhalt--breit { max-width: none; display: grid; gap: var(--a4); }
+.archiv-jahr { font: 700 var(--h3)/1.2 var(--schrift-titel); color: var(--rot); }
+.archiv { list-style: none; border-top: 1px solid var(--linie); }
+.archiv li { display: grid; gap: 2px var(--a4); padding: var(--a3) 0; border-bottom: 1px solid var(--zeilenlinie); }
+.archiv-datum { font: 700 var(--klein)/1.4 var(--schrift-titel); color: var(--tinte); font-variant-numeric: tabular-nums; }
+.archiv-titel { font-weight: 600; color: var(--tinte); }
+.archiv-ort { color: var(--text-leise); font-size: var(--klein); }
+@media (min-width: 768px) {
+  .archiv li { grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1.2fr); align-items: baseline; }
+}

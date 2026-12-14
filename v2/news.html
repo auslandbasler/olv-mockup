@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News – OLV Baselland</title>
+<meta name="description" content="Erfolge, Kurse und Neuigkeiten vom OLV Baselland: die neuesten News im Überblick.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/seite-news.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<div class="band">Variante B · Entwurf – Inhalte teils Beispiele. <a href="../index.html">Zur Variante A</a></div>
+
+<header class="kopf">
+  <div class="innen kopf-innen">
+    <a class="kopf-logo" href="index.html"><img src="img/logo-red.webp" alt="OLV Baselland – zur Startseite" width="560" height="387"></a>
+    <nav class="hauptnav" id="hauptnav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="neu-hier.html">Neu hier?</a></li>
+        <li><a href="trainings.html">Trainings</a></li>
+        <li><a href="agenda.html">Agenda</a></li>
+        <li><a href="news.html" aria-current="page">News</a></li>
+        <li><a href="mitfahren.html">Mitfahren</a></li>
+        <li><a href="verein.html">Verein</a></li>
+      </ul>
+    </nav>
+    <div class="kopf-aktionen">
+      <a class="kopf-login" href="intern.html"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#login"/></svg>Login</a>
+      <a class="knopf knopf--primaer" href="neu-hier.html#schnuppern">Gratis schnuppern</a>
+      <button class="menu-knopf" type="button" aria-expanded="false" aria-controls="hauptnav">
+        <svg class="icon icon-auf" aria-hidden="true"><use href="img/icons.svg#menu"/></svg>
+        <svg class="icon icon-zu" aria-hidden="true"><use href="img/icons.svg#schliessen"/></svg>
+        Menü
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+
+  <section class="seitenkopf" aria-labelledby="titel">
+    <div class="innen lauf lauf--start">
+      <div class="lauf-anker">
+        <span class="lauf-start" aria-hidden="true"><svg viewBox="0 0 46 40"><path d="M23 4 42 37H4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span>
+        <p class="kicker">Start · News</p>
+        <h1 id="titel">Was bei uns läuft</h1>
+        <p class="lead">Erfolge, Kurse und Neuigkeiten aus dem Verein. Die neuesten Beiträge stehen oben.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--weiss" aria-labelledby="p1-titel">
+    <div class="innen lauf">
+      <header class="abschnitt-kopf">
+        <span class="posten-nr" aria-hidden="true">1</span>
+        <span class="posten-ort" aria-hidden="true">Aktuell</span>
+        <div>
+          <p class="kicker">Posten 1 · Aktuell</p>
+          <h2 id="p1-titel">Die neuesten Beiträge</h2>
+        </div>
+      </header>
+
+      <div class="filter" data-filter-ziel="news-liste" role="group" aria-label="News nach Thema filtern">
+        <span class="filter-titel">Zeigen:</span>
+        <button class="chip" type="button" data-filter="alle" aria-pressed="true">Alle</button>
+        <button class="chip" type="button" data-filter="erfolge" aria-pressed="false">Erfolge</button>
+        <button class="chip" type="button" data-filter="kurse" aria-pressed="false">Kurse</button>
+        <button class="chip" type="button" data-filter="verein" aria-pressed="false">Verein</button>
+        <button class="chip" type="button" data-filter="jugend" aria-pressed="false">Jugend</button>
+      </div>
+      <p class="filter-status" data-filter-status="news-liste" role="status"></p>
+
+      <div class="news-liste" id="news-liste">
+
+        <article class="foto-karte news-aufmacher" id="news-wm-gold" data-kategorie="erfolge" data-einblenden>
+          <div class="foto-karte-bild rote-ecke">
+            <img class="bild-oben" src="img/foto/sprint-wm-2024.webp" alt="Läufer im Schweizer Dress sprintet mit Karte durch eine Altstadt" width="1362" height="2048">
+          </div>
+          <div class="foto-karte-text">
+            <div class="badges"><span class="badge badge--navy">Erfolge</span></div>
+            <p class="datumzeile"><time datetime="2026-09-28">28. September 2026</time></p>
+            <h3><a class="karten-link" href="news.html#news-wm-gold">WM-Gold in der Sprintstaffel</a></h3>
+            <p class="text">Tino Polsini ist Weltmeister. An der OL-WM 2026 in Genua gewann er mit der Schweizer Sprintstaffel den ersten Platz. Bei einer Sprintstaffel rennt ein Team im Wechsel durch eine Stadt, jede Person läuft kurz und schnell.</p>
+            <p class="bildlegende">Foto: Sprint-WM 2024, nicht vom Rennen in Genua.</p>
+          </div>
+        </article>
+
+        <article class="foto-karte" data-kategorie="erfolge" data-einblenden>
+          <div class="foto-karte-bild">
+            <img src="img/foto/podest-sprintstaffel-sm.webp" alt="Teams auf dem Podest an der Sprintstaffel-Schweizermeisterschaft in Zug" width="1500" height="1125" loading="lazy">
+          </div>
+          <div class="foto-karte-text">
+            <div class="badges"><span class="badge badge--navy">Erfolge</span></div>
+            <p class="datumzeile"><time datetime="2026-09-28">28. September 2026</time></p>
+            <h3><a class="karten-link" href="news-artikel.html">Silber an der EM 2026</a></h3>
+            <p class="text">Sofie Bachmann lief an der EM in Litauen in der ersten Schweizer Frauenstaffel. Das Team wurde Zweite.</p>
+            <p class="bildlegende">Symbolbild: Podest an der Sprintstaffel-SM in Zug.</p>
+          </div>
+        </article>
+
+        <article class="foto-karte foto-karte--text" id="news-ocad" data-kategorie="kurse" data-einblenden data-verz="1">
+          <div class="foto-karte-text">
+            <div class="badges"><span class="badge badge--gelb">Kurse</span></div>
+            <p class="datumzeile"><time datetime="2026-05-20">20. Mai 2026</time></p>
+            <h3><a class="karten-link" href="news.html#news-ocad">Crashkurs OCAD App</a></h3>
+            <p class="text">Ein Abend, 90 Minuten: Du lernst mit der Software OCAD, wie man OL-Karten und Bahnen macht. Der Kurs war am 15. Juni 2026 in Liestal. Er bereitet den nationalen OL 2028 am Limperg vor.</p>
+          </div>
+        </article>
+
+        <article class="foto-karte" id="news-eyoc" data-kategorie="erfolge jugend" data-einblenden data-verz="2">
+          <div class="foto-karte-bild">
+            <img src="img/foto/siegerehrung-jugend.webp" alt="Junge Athletinnen und Athleten mit Medaillen und Blumen bei der Siegerehrung" width="1000" height="667" loading="lazy">
+          </div>
+          <div class="foto-karte-text">
+            <div class="badges"><span class="badge badge--navy">Erfolge</span><span class="badge">Jugend</span></div>
+            <p class="datumzeile"><time datetime="2025-08-06">6. August 2025</time></p>
+            <h3><a class="karten-link" href="news.html#news-eyoc">Grosse Erfolge an der EYOC 2025</a></h3>
+            <p class="text">Drei Mitglieder liefen an der Jugend-EM in Tschechien. Linus Pusterla holte mit der Staffel Silber.</p>
+          </div>
+        </article>
+
+        <article class="foto-karte" id="news-staffeln" data-kategorie="erfolge jugend" data-einblenden>
+          <div class="foto-karte-bild">
+            <img src="img/foto/kids-staffel-team.webp" alt="Kinder und Jugendliche im OLV-Dress mit Medaillen vor dem Vereinszelt" width="1500" height="847" loading="lazy">
+          </div>
+          <div class="foto-karte-text">
+            <div class="badges"><span class="badge badge--navy">Erfolge</span><span class="badge">Jugend</span></div>
+            <p class="datumzeile"><time datetime="2025-07-01">1. Juli 2025</time></p>
+            <h3><a class="karten-link" href="news.html#news-staffeln">Podestplätze an der 5er- und Kids-Staffel</a></h3>
+            <p class="text">Die Kids-Staffel wurde Dritte, die 5er-Staffel im Emmental Zweite.</p>
+          </div>
+        </article>
+
+        <article class="foto-karte foto-karte--text" id="news-bahnlegung" data-kategorie="kurse" data-einblenden data-verz="1">
+          <div class="foto-karte-text">
+            <div class="badges"><span class="badge badge--gelb">Kurse</span></div>
+            <p class="datumzeile"><time datetime="2025-07-13">13. Juli 2025</time></p>
+            <h3><a class="karten-link" href="news.html#news-bahnlegung">Bahnlegung: Crashkurs mit Sandro Brogli</a></h3>
+            <p class="text"><span class="platzhalter-text">[Teaser folgt]</span> Im Beitrag geht es um das Legen von OL-Bahnen.</p>
+          </div>
+        </article>
+
+        <article class="foto-karte foto-karte--text" id="news-eyoc-vorschau" data-kategorie="jugend" data-einblenden data-verz="2">
+          <div class="foto-karte-text">
+            <div class="badges"><span class="badge">Jugend</span></div>
+            <p class="datumzeile"><time datetime="2025-06-11">11. Juni 2025</time></p>
+            <h3><a class="karten-link" href="news.html#news-eyoc-vorschau">OLV-Läuferinnen und -Läufer an der EYOC 2025</a></h3>
+            <p class="text">Mitglieder des Vereins reisen zur Jugend-EM nach Tschechien. Wie es dort lief, steht im Beitrag vom 6. August.</p>
+          </div>
+        </article>
+
+        <article class="foto-karte foto-karte--text" id="news-erwachsenenkurs" data-kategorie="kurse" data-einblenden>
+          <div class="foto-karte-text">
+            <div class="badges"><span class="badge badge--gelb">Kurse</span></div>
+            <p class="datumzeile"><time datetime="2025-03-27">27. März 2025</time></p>
+            <h3><a class="karten-link" href="news.html#news-erwachsenenkurs">OL-Erwachsenenkurs 2025</a></h3>
+            <p class="text">Ein Frühjahrskurs für Anfängerinnen und Anfänger. Die Leitung hatte Profi Hägler.</p>
+          </div>
+        </article>
+
+        <article class="foto-karte foto-karte--text" id="news-ol-kurs" data-kategorie="kurse jugend" data-einblenden data-verz="1">
+          <div class="foto-karte-text">
+            <div class="badges"><span class="badge badge--gelb">Kurse</span><span class="badge">Jugend</span></div>
+            <p class="datumzeile"><time datetime="2025-02-13">13. Februar 2025</time></p>
+            <h3><a class="karten-link" href="news.html#news-ol-kurs">OL-Kurs 2025 für Jahrgang 2009–2016</a></h3>
+            <p class="text">Der Schüler-OL-Kurs lief vom 22. bis 25. April 2025. Er wird von der Region Nordwestschweiz organisiert.</p>
+          </div>
+        </article>
+
+        <article class="foto-karte" id="news-baum" data-kategorie="verein" data-einblenden data-verz="2">
+          <div class="foto-karte-bild">
+            <img src="img/foto/baumpflanzung.webp" alt="Vereinsmitglieder pflanzen im Abendlicht einen Baum am Wasser" width="1000" height="1333" loading="lazy">
+          </div>
+          <div class="foto-karte-text">
+            <div class="badges"><span class="badge badge--grau">Verein</span><span class="badge badge--beispiel">Beispiel</span></div>
+            <p class="datumzeile"><span class="platzhalter-text">[Datum]</span></p>
+            <h3><a class="karten-link" href="news.html#news-baum">Wir pflanzen einen Baum</a></h3>
+            <p class="text">Beispiel für einen Vereinsbeitrag. Hier steht später ein kurzer Anriss, [Platzhalter].</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="nichts-verpassen" aria-labelledby="p2-titel">
+    <div class="innen lauf">
+      <header class="abschnitt-kopf">
+        <span class="posten-nr" aria-hidden="true">2</span>
+        <span class="posten-ort" aria-hidden="true">Abo</span>
+        <div>
+          <p class="kicker">Posten 2 · Abo</p>
+          <h2 id="p2-titel">Nichts verpassen</h2>
+          <p class="lead">Such dir den Weg aus, der zu dir passt. Die Links hier sind noch Beispiele.</p>
+        </div>
+      </header>
+
+      <ul class="kanaele">
+        <li data-einblenden>
+          <a class="kanal" href="#nichts-verpassen">
+            <svg class="icon" aria-hidden="true"><use href="img/icons.svg#info"/></svg>
+            <span class="kanal-text"><span class="kanal-titel">RSS-Feed</span><span class="kanal-satz">Neue Beiträge landen in deinem Feed-Reader.</span></span>
+            <span class="badge badge--beispiel">Beispiel</span>
+          </a>
+        </li>
+        <li data-einblenden data-verz="1">
+          <a class="kanal" href="#nichts-verpassen">
+            <svg class="icon" aria-hidden="true"><use href="img/icons.svg#telefon"/></svg>
+            <span class="kanal-text"><span class="kanal-titel">WhatsApp-Kanal</span><span class="kanal-satz">Kurze Nachrichten direkt aufs Handy.</span></span>
+            <span class="badge badge--beispiel">Beispiel</span>
+          </a>
+        </li>
+        <li data-einblenden data-verz="2">
+          <a class="kanal" href="#nichts-verpassen">
+            <svg class="icon" aria-hidden="true"><use href="img/icons.svg#kalender-plus"/></svg>
+            <span class="kanal-text"><span class="kanal-titel">Kalender-Abo</span><span class="kanal-satz">Alle Termine in deinem Kalender.</span></span>
+            <span class="badge badge--beispiel">Beispiel</span>
+          </a>
+        </li>
+        <li data-einblenden data-verz="3">
+          <a class="kanal" href="#nichts-verpassen">
+            <svg class="icon" aria-hidden="true"><use href="img/icons.svg#instagram"/></svg>
+            <span class="kanal-text"><span class="kanal-titel">Instagram</span><span class="kanal-satz">Bilder von Läufen und Trainings.</span></span>
+            <span class="badge badge--beispiel">Beispiel</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ziel" aria-labelledby="ziel-titel">
+    <div class="innen lauf lauf--ende">
+      <span class="lauf-ziel" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="26" cy="26" r="15" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
+      <p class="kicker">Ziel</p>
+      <h2 class="ziel-titel" id="ziel-titel">Willst du selbst <span class="rot">auf die Karte?</span></h2>
+      <p class="lead">Jeden Mittwoch trainieren wir. Alle Trainings sind öffentlich, du musst dich nicht anmelden.</p>
+      <div class="knopf-reihe"><a class="knopf knopf--haupt knopf--gross" href="neu-hier.html#schnuppern">Gratis schnuppern</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="fuss">
+  <div class="innen">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <img src="img/logo-white.webp" alt="OLV Baselland" width="560" height="387" loading="lazy">
+        <p class="fuss-leitsatz">Orientierungslauf mit Freude und Begeisterung im Wald und in der Stadt.</p>
+      </div>
+      <nav aria-labelledby="fuss-mitmachen">
+        <h2 id="fuss-mitmachen">Mitmachen</h2>
+        <ul>
+          <li><a href="neu-hier.html">Neu hier?</a></li>
+          <li><a href="trainings.html">Trainings</a></li>
+          <li><a href="agenda.html">Agenda</a></li>
+          <li><a href="mitfahren.html">Mitfahren</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="fuss-verein">
+        <h2 id="fuss-verein">Verein</h2>
+        <ul>
+          <li><a href="verein.html">Über uns</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="verein.html#mitglied">Mitglied werden</a></li>
+          <li><a href="verein.html#kontakt">Vorstand</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="fuss-mitglieder">
+        <h2 id="fuss-mitglieder">Für Mitglieder</h2>
+        <ul>
+          <li><a href="intern.html">Login intern</a></li>
+          <li><a href="#kalender-abo" id="kalender-abo"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#kalender-plus"/></svg>Kalender-Abo (Beispiel)</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 id="fuss-kontakt">Kontakt</h2>
+        <ul aria-labelledby="fuss-kontakt">
+          <li><a href="mailto:info@olv-baselland.ch"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#mail"/></svg>info@olv-baselland.ch</a></li>
+          <li><a href="#"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#instagram"/></svg>Instagram (Beispiel)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fuss-unten">
+      <p>© <span data-jahr>2026</span> OLV Baselland</p>
+      <ul>
+        <li><a href="verein.html#datenschutz">Datenschutz</a></li>
+        <li><a href="verein.html#impressum">Impressum</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="handy-leiste">
+  <a class="knopf knopf--haupt" href="neu-hier.html#schnuppern">Gratis schnuppern <svg class="icon icon-pfeil" aria-hidden="true"><use href="img/icons.svg#pfeil"/></svg></a>
+</div>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>

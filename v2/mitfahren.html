@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitfahren – OLV Baselland</title>
+<meta name="description" content="Mitfahrbörse des OLV Baselland: Plätze suchen oder anbieten für Trainings und Wettkämpfe.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/seite-mitfahren.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<div class="band">Variante B · Entwurf – Inhalte teils Beispiele. <a href="../index.html">Zur Variante A</a></div>
+
+<header class="kopf">
+  <div class="innen kopf-innen">
+    <a class="kopf-logo" href="index.html"><img src="img/logo-red.webp" alt="OLV Baselland – zur Startseite" width="560" height="387"></a>
+    <nav class="hauptnav" id="hauptnav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="neu-hier.html">Neu hier?</a></li>
+        <li><a href="trainings.html">Trainings</a></li>
+        <li><a href="agenda.html">Agenda</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="mitfahren.html" aria-current="page">Mitfahren</a></li>
+        <li><a href="verein.html">Verein</a></li>
+      </ul>
+    </nav>
+    <div class="kopf-aktionen">
+      <a class="kopf-login" href="intern.html"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#login"/></svg>Login</a>
+      <a class="knopf knopf--primaer" href="neu-hier.html#schnuppern">Gratis schnuppern</a>
+      <button class="menu-knopf" type="button" aria-expanded="false" aria-controls="hauptnav">
+        <svg class="icon icon-auf" aria-hidden="true"><use href="img/icons.svg#menu"/></svg>
+        <svg class="icon icon-zu" aria-hidden="true"><use href="img/icons.svg#schliessen"/></svg>
+        Menü
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+
+  <section class="seitenkopf seitenkopf--foto" aria-labelledby="titel">
+    <div class="innen lauf lauf--start">
+      <div class="seitenkopf-raster">
+        <div class="lauf-anker">
+          <span class="lauf-start" aria-hidden="true"><svg viewBox="0 0 46 40"><path d="M23 4 42 37H4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span>
+          <p class="kicker">Start · Mitfahren</p>
+          <h1 id="titel">Gemeinsam an den Start</h1>
+          <p class="lead">Wer zusammen fährt, spart Auto, Geld und Nerven. Besonders, wenn du noch kein Auto hast: So kommst du zum Training und an jeden Wettkampf.</p>
+          <div class="badges mt-a5"><span class="badge badge--beispiel">Demo – Daten bleiben in deinem Browser</span></div>
+        </div>
+        <div class="seitenkopf-foto rote-ecke">
+          <img src="img/foto/zieleinlauf-laeuferinnen.webp" alt="Zwei Läuferinnen mit Karte laufen nebeneinander ins Ziel" width="1500" height="1000">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--weiss" aria-labelledby="p1-titel">
+    <div class="innen lauf">
+      <header class="abschnitt-kopf">
+        <span class="posten-nr" aria-hidden="true">1</span>
+        <span class="posten-ort" aria-hidden="true">Anlass</span>
+        <div>
+          <p class="kicker">Posten 1 · Anlass</p>
+          <h2 id="p1-titel">Wohin soll es gehen?</h2>
+          <p class="lead">Sag zuerst, was du brauchst. Dann wähle den Anlass.</p>
+        </div>
+      </header>
+
+      <div class="modus" role="group" aria-label="Was möchtest du tun?">
+        <button class="modus-knopf" type="button" id="modus-suche" aria-pressed="true">Ich suche eine Mitfahrt</button>
+        <button class="modus-knopf" type="button" id="modus-biete" aria-pressed="false">Ich biete Plätze an</button>
+      </div>
+
+      <noscript><div class="hinweis hinweis--info mt-a5"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#info"/></svg><div><p class="hinweis-titel">JavaScript nötig</p><p>Die Demo der Mitfahrbörse braucht JavaScript. Schreib uns sonst an <a href="mailto:info@olv-baselland.ch">info@olv-baselland.ch</a>.</p></div></div></noscript>
+
+      <fieldset class="anlass-wahl">
+        <legend class="anlass-legende">Anlass wählen</legend>
+        <ul class="anlaesse" id="anlass-liste"></ul>
+      </fieldset>
+      <p class="leise mt-a4">Datum und Ort sind nur beim Hallentraining in Liestal fix. Alles andere ist ein Beispiel [Platzhalter] und kommt aus der Agenda.</p>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="p2-titel">
+    <div class="innen lauf">
+      <header class="abschnitt-kopf">
+        <span class="posten-nr" aria-hidden="true">2</span>
+        <span class="posten-ort" aria-hidden="true">Fahrt</span>
+        <div>
+          <p class="kicker">Posten 2 · <span id="p2-kicker">Fahrten</span></p>
+          <h2 id="p2-titel">Fahrten und Plätze</h2>
+        </div>
+      </header>
+
+      <!-- Dauerhaft vorhandene Statusbox: Bildschirmleser lesen jede Änderung vor -->
+      <div class="meldung" id="meldung" role="status"></div>
+      <p class="sr-only" id="ansage" role="status"></p>
+
+      <div id="ansicht-suche" class="ansicht">
+        <h3 class="ansicht-titel" id="suche-titel" tabindex="-1">Fahrten</h3>
+        <p class="ansicht-meta" id="suche-meta"></p>
+        <ul class="fahrten" id="fahrten-liste" aria-labelledby="suche-titel"></ul>
+        <div class="leer" id="leer" hidden>
+          <p class="leer-titel">Noch fährt niemand.</p>
+          <p>Biete selbst Plätze an. Andere fragen dich dann an.</p>
+          <div class="knopf-reihe"><button class="knopf knopf--haupt" type="button" id="zum-anbieten">Selbst Plätze anbieten</button></div>
+        </div>
+        <p class="leise mt-a4">Beispieldaten. Nur Vorname und Initial sind sichtbar, nie Telefonnummer oder E-Mail.</p>
+      </div>
+
+      <div id="ansicht-biete" class="ansicht" hidden>
+        <h3 class="ansicht-titel" id="biete-titel" tabindex="-1">Fahrt anbieten</h3>
+        <p class="ansicht-meta" id="biete-meta"></p>
+        <div class="hinweis hinweis--info">
+          <svg class="icon" aria-hidden="true"><use href="img/icons.svg#info"/></svg>
+          <div>
+            <p class="hinweis-titel">Für Jugendliche nur mit Einverständnis der Eltern</p>
+            <p>Unter 18? Dann frag zuerst deine Eltern. Eine Fahrt ist erst verbindlich, wenn sie zugestimmt haben.</p>
+          </div>
+        </div>
+        <form class="formular formular--fahrt" id="fahrt-formular" novalidate>
+          <div class="formular-reihe">
+            <div class="feld">
+              <label for="f-vorname">Vorname</label>
+              <input id="f-vorname" name="vorname" autocomplete="given-name" required aria-describedby="f-vorname-fehler">
+              <p class="feld-fehler" id="f-vorname-fehler" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#warnung"/></svg><span></span></p>
+            </div>
+            <div class="feld">
+              <label for="f-initial">Initial Nachname <span class="feld-hilfe">(ein Buchstabe)</span></label>
+              <input id="f-initial" name="initial" maxlength="1" autocomplete="off" required aria-describedby="f-initial-fehler">
+              <p class="feld-fehler" id="f-initial-fehler" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#warnung"/></svg><span></span></p>
+            </div>
+          </div>
+          <div class="formular-reihe">
+            <div class="feld">
+              <label for="f-ort">Abfahrtsort</label>
+              <select id="f-ort" name="ort" required aria-describedby="f-ort-fehler">
+                <option value="">Bitte wählen</option>
+                <option>Bahnhof Liestal</option>
+                <option>Bahnhof Sissach</option>
+                <option>Bahnhof Gelterkinden</option>
+                <option>Bahnhof Muttenz</option>
+                <option>Basel SBB</option>
+              </select>
+              <p class="feld-fehler" id="f-ort-fehler" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#warnung"/></svg><span></span></p>
+            </div>
+            <div class="feld">
+              <label for="f-zeit">Abfahrtszeit</label>
+              <input id="f-zeit" name="zeit" type="time" required aria-describedby="f-zeit-fehler">
+              <p class="feld-fehler" id="f-zeit-fehler" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#warnung"/></svg><span></span></p>
+            </div>
+          </div>
+          <div class="formular-reihe">
+            <div class="feld">
+              <label for="f-plaetze">Freie Plätze</label>
+              <select id="f-plaetze" name="plaetze" required aria-describedby="f-plaetze-fehler">
+                <option value="">Bitte wählen</option>
+                <option value="1">1 Platz</option>
+                <option value="2">2 Plätze</option>
+                <option value="3">3 Plätze</option>
+                <option value="4">4 Plätze</option>
+              </select>
+              <p class="feld-fehler" id="f-plaetze-fehler" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#warnung"/></svg><span></span></p>
+            </div>
+            <fieldset class="feld">
+              <legend>Rückfahrt</legend>
+              <label class="auswahl"><input type="radio" name="rueck" value="ja" checked> Ja, gleicher Weg zurück</label>
+              <label class="auswahl"><input type="radio" name="rueck" value="nein"> Nein, nur Hinfahrt</label>
+            </fieldset>
+          </div>
+          <div class="feld">
+            <label class="auswahl"><input type="checkbox" id="f-zustimmung" name="zustimmung" required aria-describedby="f-zustimmung-fehler"> Ich bin einverstanden, dass mein Vorname und mein Initial angezeigt werden.</label>
+            <p class="feld-fehler" id="f-zustimmung-fehler" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#warnung"/></svg><span></span></p>
+          </div>
+          <p class="formular-datenschutz">Demo: Deine Angaben bleiben in deinem Browser und gehen nirgendwohin. Mehr in der <a href="verein.html#datenschutz">Datenschutzerklärung</a>.</p>
+          <div class="knopf-reihe"><button class="knopf knopf--haupt knopf--eckig" type="submit">Fahrt veröffentlichen</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt abschnitt--weiss" aria-labelledby="p3-titel">
+    <div class="innen lauf">
+      <header class="abschnitt-kopf">
+        <span class="posten-nr" aria-hidden="true">3</span>
+        <span class="posten-ort" aria-hidden="true">Regeln</span>
+        <div>
+          <p class="kicker">Posten 3 · So funktioniert's</p>
+          <h2 id="p3-titel">Drei Regeln fürs Mitfahren</h2>
+        </div>
+      </header>
+      <ol class="weg weg--versetzt">
+        <li><span class="weg-marke" aria-hidden="true">1</span><h3>Wenig Daten</h3><p>Öffentlich siehst du nur Vorname und Initial. Telefon und E-Mail sehen nur eingeloggte Mitglieder.</p></li>
+        <li><span class="weg-marke" aria-hidden="true">2</span><h3>Eltern sagen Ja</h3><p>Für Jugendliche nur mit Einverständnis der Eltern. Erst dann ist die Fahrt verbindlich.</p></li>
+        <li><span class="weg-marke weg-marke--ziel" aria-hidden="true"></span><h3>Fairer Beitrag</h3><p>Den Benzinbeitrag macht ihr direkt untereinander ab. Richtwert: <span class="platzhalter-text">[CHF pro km]</span>, folgt vom Vorstand.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ziel" aria-labelledby="ziel-titel">
+    <div class="innen lauf lauf--ende">
+      <span class="lauf-ziel" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="26" cy="26" r="15" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
+      <p class="kicker">Ziel</p>
+      <h2 class="ziel-titel" id="ziel-titel">Angekommen? <span class="rot">Bis zum nächsten Posten.</span></h2>
+      <p class="lead">Schau, was als Nächstes läuft, oder frag uns direkt.</p>
+      <div class="knopf-reihe">
+        <a class="knopf knopf--primaer knopf--gross" href="agenda.html">Zur Agenda</a>
+        <a class="knopf knopf--umriss knopf--gross" href="verein.html#kontakt">Kontakt</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="fuss">
+  <div class="innen">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <img src="img/logo-white.webp" alt="OLV Baselland" width="560" height="387" loading="lazy">
+        <p class="fuss-leitsatz">Orientierungslauf mit Freude und Begeisterung im Wald und in der Stadt.</p>
+      </div>
+      <nav aria-labelledby="fuss-mitmachen">
+        <h2 id="fuss-mitmachen">Mitmachen</h2>
+        <ul>
+          <li><a href="neu-hier.html">Neu hier?</a></li>
+          <li><a href="trainings.html">Trainings</a></li>
+          <li><a href="agenda.html">Agenda</a></li>
+          <li><a href="mitfahren.html">Mitfahren</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="fuss-verein">
+        <h2 id="fuss-verein">Verein</h2>
+        <ul>
+          <li><a href="verein.html">Über uns</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="verein.html#mitglied">Mitglied werden</a></li>
+          <li><a href="verein.html#kontakt">Vorstand</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="fuss-mitglieder">
+        <h2 id="fuss-mitglieder">Für Mitglieder</h2>
+        <ul>
+          <li><a href="intern.html">Login intern</a></li>
+          <li><a href="#kalender-abo" id="kalender-abo"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#kalender-plus"/></svg>Kalender-Abo (Beispiel)</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 id="fuss-kontakt">Kontakt</h2>
+        <ul aria-labelledby="fuss-kontakt">
+          <li><a href="mailto:info@olv-baselland.ch"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#mail"/></svg>info@olv-baselland.ch</a></li>
+          <li><a href="#"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#instagram"/></svg>Instagram (Beispiel)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fuss-unten">
+      <p>© <span data-jahr>2026</span> OLV Baselland</p>
+      <ul>
+        <li><a href="verein.html#datenschutz">Datenschutz</a></li>
+        <li><a href="verein.html#impressum">Impressum</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="handy-leiste">
+  <a class="knopf knopf--haupt" href="neu-hier.html#schnuppern">Gratis schnuppern <svg class="icon icon-pfeil" aria-hidden="true"><use href="img/icons.svg#pfeil"/></svg></a>
+</div>
+
+<script src="js/site.js" defer></script>
+<script src="js/mitfahren.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+/* seite-trainings.css – nur für trainings.html (Ergänzung zu site.css) */
+
+/* Angebote: grosse Foto-Karte mit Datenliste, abwechselnd links/rechts */
+.angebote { display: grid; gap: var(--a7); margin-top: var(--a5); }
+.angebot { display: grid; gap: var(--a5); align-items: start; scroll-margin-top: calc(var(--kopf-hoehe, 64px) + var(--a5)); }
+@media (min-width: 900px) {
+  .angebot { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--a7); }
+  .angebot--gedreht { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .angebot--gedreht .angebot-bild { order: 2; }
+  .angebot-bild { position: sticky; top: calc(var(--kopf-hoehe, 64px) + var(--a5)); }
+}
+.angebot-bild { border-radius: var(--r-gross); overflow: hidden; aspect-ratio: 4 / 3; background: var(--platzhalter); }
+.angebot-bild img { width: 100%; height: 100%; object-fit: cover; }
+.angebot-text { display: grid; gap: var(--a4); min-width: 0; }
+.angebot-text h3 { font-size: var(--h3-gross); line-height: 1.15; }
+
+/* Datenliste: Begriff links, Inhalt rechts */
+.angebot-daten { display: grid; border-top: 1px solid var(--linie); }
+.angebot-daten > div { display: grid; gap: 2px var(--a4); padding: var(--a3) 0; border-bottom: 1px solid var(--zeilenlinie); }
+.angebot-daten dt { font: 700 var(--mini)/1.4 var(--schrift-text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--rot); }
+.angebot-daten dd { color: var(--text); font-size: var(--klein); min-width: 0; }
+@media (min-width: 640px) {
+  .angebot-daten > div { grid-template-columns: 120px minmax(0, 1fr); }
+}
+
+/* Winter-Ablauf */
+.winter-box { background: var(--navy-hell); border-radius: var(--r-gross); padding: var(--a5); display: grid; gap: var(--a3); scroll-margin-top: calc(var(--kopf-hoehe, 64px) + var(--a5)); }
+.winter-box h4 { font: 700 var(--h3)/1.2 var(--schrift-titel); color: var(--tinte); }
+.winter-ablauf { list-style: none; display: grid; gap: var(--a3); }
+.winter-ablauf li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--a3); align-items: baseline; color: var(--text); font-size: var(--klein); }
+.winter-ablauf b { font: 700 20px/1 var(--schrift-titel); color: var(--navy); }
+
+/* Kurse: Navy-Kachel und Notiz unten */
+.kachel--navy { display: flex; flex-direction: column; justify-content: space-between; gap: var(--a4); padding: var(--a5); background: var(--navy-dunkel); color: var(--weiss); }
+.kachel--navy h3 { color: var(--weiss); }
+.kachel--navy .kicker { color: var(--auf-rot-kicker); }
+.kachel--navy p { color: var(--footer-text); font-size: var(--klein); }
+.kachel--navy .karten-link:focus-visible::after { outline: var(--fokus-dunkel); }
+.kachel--navy :focus-visible { outline: var(--fokus-dunkel); }
+.kachel--rot p { font-size: var(--klein); }
+
+/* Aktions-Boxen (Kalender, Mitfahren) */
+.box-aktion { background: var(--grund); border: 1px solid var(--linie); border-radius: var(--r-gross); padding: var(--a5); display: grid; gap: var(--a3); justify-items: start; }
+.box-aktion > .icon { width: 28px; height: 28px; color: var(--rot); }

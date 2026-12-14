@@ -1,0 +1,1062 @@
+/* =====================================================================
+   site.css – Variante B der OLV-Baselland-Webseite
+   ---------------------------------------------------------------------
+   Idee: „Die Webseite ist ein OL-Lauf.“
+   Wie auf einer OL-Karte führt eine feine rote Linie vom Start (Dreieck)
+   über nummerierte Posten (Kreise) bis ins Ziel (Doppelkreis).
+
+   Grundlage: DESIGN.md (verbindlich). Farben, Schriften, Abstände und
+   Ecken kommen nur aus den Variablen in Abschnitt 1.
+   Anleitung mit HTML-Beispielen: v2/BAUKASTEN.md
+
+   Inhalt (zum Suchen den Titel kopieren):
+      1. VARIABLEN               14. BENTO-RASTER
+      2. GRUNDLAGEN              15. FOTO-KARTE und FOTO-KACHEL
+      3. LAYOUT-HELFER           16. WEGWEISER (Ich bin …)
+      4. SKIP-LINK               17. SCHRITTE (Weg mit Posten)
+      5. ENTWURFS-BAND           18. TERMIN-LISTE
+      6. HEADER und HANDY-MENÜ   19. FILTER-CHIPS
+      7. BUTTONS                 20. AKKORDEON
+      8. BADGES                  21. FORMULARE
+      9. POSTENLINIE (OL-Lauf)   22. HINWEIS-BOX
+     10. ABSCHNITT und -KOPF     23. ANSPRECHPERSON
+     11. START-HERO              24. ZITAT
+     12. SEITENKOPF Unterseiten  25. ZIEL (Abschluss vor dem Footer)
+     13. ROTE FLÄCHE             26. FOOTER
+                                 27. HANDY-LEISTE „Gratis schnuppern“
+                                 28. EINBLENDEN beim Scrollen
+                                 29. HILFSKLASSEN
+   ===================================================================== */
+
+
+/* 1. VARIABLEN --------------------------------------------------------
+   Namen und Werte aus DESIGN.md, Kapitel 10. Neu in Variante B sind nur
+   die mit „NEU“ markierten Werte. */
+:root {
+  /* Farben */
+  --rot: #D6001C;        --rot-dunkel: #A30015;   --rot-hell: #FDE8EA;  --rot-hell-rand: #F5B8C0;
+  --navy: #1F3A8A;       --navy-dunkel: #13265A;  --navy-hell: #E8ECF6;
+  --gelb: #FFD200;       --gelb-hover: #F2C200;   --gelb-hell: #FFF6CC; --gelb-hell-text: #5E4B00;
+  --weiss: #FFFFFF;      --tinte: #1A1C24;        --text: #3A3D47;      --text-leise: #5B5F6D;
+  --grund: #F6F6F8;      --flaeche: #F1F1F4;      --platzhalter: #ECEDF1;
+  --linie: #E3E4E9;      --linie-formular: #858997;
+  --auf-rot-text: #FFF1F2; --auf-rot-kicker: #FFF0A8;
+  --footer-text: #FFE3E6;  --footer-leise: #B4BEDA; --footer-linie: #2B3F7A;
+  --deaktiviert: #E6E6EA;  --deaktiviert-text: #636776;
+  --zeilenlinie: #EEEEF2;  /* Trennlinie in Listen-Zeilen (DESIGN 5.5) */
+
+  /* Schriften */
+  --schrift-titel: 'Space Grotesk', system-ui, sans-serif;
+  --schrift-text: Inter, system-ui, sans-serif;
+  --h1-start: clamp(44px, 7vw, 76px);
+  --h1-hero: clamp(48px, 8.4vw, 96px); /* NEU: grosser Titel nur im Start-Hero (Variante B) */
+  --h1: clamp(38px, 5.5vw, 56px);
+  --h2: clamp(32px, 4.5vw, 48px);
+  --h3-gross: clamp(26px, 3vw, 32px);
+  --h3: clamp(22px, 2.2vw, 24px);
+  --lead: clamp(18px, 1.6vw, 20px);
+  --text-gr: 16px; --klein: 15px; --mini: 13px; --kicker: 14px;
+
+  /* Abstände */
+  --a1: 4px; --a2: 8px; --a3: 12px; --a4: 16px; --a5: 24px;
+  --a6: 32px; --a7: 48px; --a8: 72px; --a9: 96px;
+  --breite: 1240px; --textbreite: 680px;
+
+  /* Ecken und Schatten */
+  --r-klein: 10px; --r-mittel: 14px; --r-gross: 20px; --r-pille: 999px;
+  --schatten-box: 0 20px 50px rgba(0,0,0,.25);
+  --fokus: 3px solid #1F3A8A;        /* auf hellem Grund */
+  --fokus-dunkel: 3px solid #FFFFFF; /* auf Rot, Footer, dunklen Flächen */
+
+  /* NEU: Postenlinie (OL-Bahn). Auf dem Handy schmaler, siehe Abschnitt 9 */
+  --ol-strich: 3px;       /* Strichstärke der roten Linie und der Kreise */
+  --lauf-x: 14px;         /* Abstand der Linie vom linken Rand des Inhalts */
+  --lauf-einzug: 40px;    /* so weit rückt der Inhalt neben der Linie ein */
+  --posten-gr: 30px;      /* Durchmesser der Postenkreise */
+  --rand: 20px;           /* Seitenrand links/rechts (Handy), ab 768 px 24 px */
+  --kopf-hoehe: 68px;     /* Höhe des Headers, für Sprungziele (#anker) */
+  --bewegung: 260ms cubic-bezier(.2,.7,.2,1); /* NEU: Tempo für Hover/Einblenden */
+}
+
+/* Sehr schmale Handys (bis 359 px): etwas weniger Rand */
+@media (max-width: 359.98px) {
+  :root { --rand: 16px; --lauf-einzug: 34px; --lauf-x: 12px; --posten-gr: 26px; }
+}
+@media (min-width: 768px) {
+  :root { --rand: 24px; --lauf-x: 22px; --lauf-einzug: 72px; --posten-gr: 44px; --kopf-hoehe: 76px; }
+}
+@media (min-width: 1024px) {
+  :root { --lauf-einzug: 96px; }
+}
+
+
+/* 2. GRUNDLAGEN ------------------------------------------------------- */
+
+/* Ausgeblendete Teile verschwinden wirklich (Pflicht auf jeder Seite) */
+[hidden] { display: none !important; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--kopf-hoehe) + var(--a4)); /* Sprungziele nicht unter dem Header */
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--tinte);
+  font-family: var(--schrift-text);
+  font-size: var(--text-gr);
+  line-height: 1.55;
+  overflow-x: clip;           /* nie seitlich scrollen, auch nicht durch Deko */
+  text-rendering: optimizeLegibility;
+}
+
+/* Titel: Space Grotesk, 700. Grössen laufen stufenlos mit (clamp). */
+h1, h2, h3, h4 { font-family: var(--schrift-titel); font-weight: 700; margin: 0; text-wrap: balance; }
+h1 { font-size: var(--h1); line-height: 1.05; letter-spacing: -0.03em; color: var(--tinte); }
+h2 { font-size: var(--h2); line-height: 1.08; letter-spacing: -0.02em; color: var(--rot); }
+h3 { font-size: var(--h3); line-height: 1.2; color: var(--navy); letter-spacing: -0.01em; }
+h4 { font-size: var(--text-gr); line-height: 1.3; color: var(--tinte); }
+p  { margin: 0; text-wrap: pretty; }
+/* Lange deutsche Wörter („Nachwuchsförderung“) dürfen umbrechen statt überlaufen */
+h1, h2, h3, h4, p, li, dd, a { overflow-wrap: break-word; }
+h3, h4, .person-funktion, .kachel-schild, .termin-info { hyphens: auto; -webkit-hyphens: auto; }
+ul, ol { margin: 0; padding: 0; }
+
+/* Bilder: nie breiter als der Platz. height:auto übersteuert das
+   height-Attribut im HTML (das nur fürs Platzreservieren da ist). */
+img, svg { display: block; max-width: 100%; }
+img { height: auto; background: var(--platzhalter); }
+
+/* Links: rot, beim Darüberfahren dunkelrot */
+a { color: var(--rot); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--rot-dunkel); text-decoration-thickness: 2px; }
+
+/* Fokus (Tastatur): Navy auf hellem Grund … */
+:focus-visible { outline: var(--fokus); outline-offset: 2px; }
+/* … Weiss auf Rot, im Footer und auf dunklen Flächen */
+.flaeche-rot :focus-visible,
+.fuss :focus-visible,
+.band :focus-visible,
+.kachel--rot :focus-visible { outline: var(--fokus-dunkel); }
+
+/* Titel, die per Skript den Fokus bekommen, brauchen keinen Rahmen */
+[tabindex="-1"]:focus { outline: none; }
+
+/* Inline-Icons (Lucide-Stil): Grösse über die Schrift, Farbe = Textfarbe */
+.icon {
+  width: 1.25em; height: 1.25em; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.75;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Animationen dezent und abschaltbar */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+/* 3. LAYOUT-HELFER ---------------------------------------------------- */
+
+/* Inhalt in der Mitte, maximal 1240 px breit, mit Seitenrand */
+.innen {
+  width: 100%; max-width: calc(var(--breite) + 2 * var(--rand));
+  margin: 0 auto; padding-left: var(--rand); padding-right: var(--rand);
+}
+
+/* Textzeilen nie breiter als ca. 680 px */
+.textbreite { max-width: var(--textbreite); }
+
+/* Fliesstext, Einleitung, Nebeninfo, Kicker */
+.text  { color: var(--text); }
+.lead  { font-size: var(--lead); line-height: 1.5; color: var(--text); max-width: var(--textbreite); }
+.leise { color: var(--text-leise); font-size: var(--mini); line-height: 1.4; }
+.kicker {
+  font-family: var(--schrift-text); font-size: var(--kicker); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); line-height: 1.3;
+}
+/* Fliesstext-Block mit automatischen Abständen (für Artikel, Unterseiten) */
+.fliesstext { color: var(--text); max-width: var(--textbreite); }
+.fliesstext > * + * { margin-top: var(--a4); }
+.fliesstext h2 { margin-top: var(--a7); font-size: var(--h3-gross); }
+.fliesstext h3 { margin-top: var(--a6); }
+.fliesstext ul, .fliesstext ol { padding-left: 1.3em; }
+.fliesstext li + li { margin-top: var(--a2); }
+
+/* Abstände zwischen Elementen (statt Inline-Styles) */
+.stapel > * + * { margin-top: var(--a4); }
+.stapel-gross > * + * { margin-top: var(--a5); }
+.mt-0 { margin-top: 0 !important; }
+.mt-a5 { margin-top: var(--a5); }
+.mt-a7 { margin-top: var(--a7); }
+
+/* Einfaches Raster: Karten mit Mindestbreite, stapelt sich von selbst */
+.raster {
+  display: grid; gap: var(--a5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+/* Zwei Spalten ab Tablet: --breit-links = links breiter (7:5) */
+.spalten { display: grid; gap: var(--a7) var(--a6); }
+@media (min-width: 900px) {
+  .spalten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spalten--breit-links { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .spalten--breit-rechts { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+
+/* Nur für Screenreader sichtbar */
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+
+/* 4. SKIP-LINK „Zum Inhalt springen“ ----------------------------------
+   Unsichtbar, bis man mit Tab draufkommt. Muss das erste Element sein. */
+.skip-link {
+  position: absolute; left: var(--a2); top: -200px; z-index: 200;
+  background: var(--weiss); color: var(--rot); font-weight: 600; font-size: var(--klein);
+  padding: var(--a3) var(--a4); border-radius: var(--r-klein);
+  box-shadow: 0 0 0 1px var(--linie);
+}
+.skip-link:focus { top: var(--a2); }
+
+
+/* 5. ENTWURFS-BAND (nur solange es ein Entwurf ist) ------------------- */
+.band {
+  background: var(--tinte); color: var(--weiss);
+  font-size: var(--mini); line-height: 1.4; text-align: center;
+  padding: var(--a2) var(--a4);
+}
+.band a { color: var(--weiss); font-weight: 600; }
+.band a:hover { color: var(--weiss); }
+
+
+/* 6. HEADER und HANDY-MENÜ --------------------------------------------
+   Weiss, bleibt beim Scrollen oben kleben. Unter 1024 px wird die
+   Navigation hinter dem Burger-Button versteckt – aber nur, wenn
+   JavaScript läuft (Klasse .js auf <html>). Ohne JS ist sie sichtbar. */
+.kopf {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--weiss); border-bottom: 1px solid var(--linie);
+}
+.kopf-innen {
+  display: flex; align-items: center; gap: var(--a3) var(--a5);
+  min-height: var(--kopf-hoehe); flex-wrap: wrap;
+  padding-top: var(--a2); padding-bottom: var(--a2);
+}
+.kopf-logo { display: flex; align-items: center; flex: none; border-radius: 6px; }
+.kopf-logo img { width: 66px; height: auto; background: none; }
+@media (min-width: 768px) { .kopf-logo img { width: 75px; } }
+
+/* Hauptnavigation */
+.hauptnav { flex: 1 1 auto; }
+.hauptnav ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--a1) var(--a2); }
+.hauptnav a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 0 var(--a3); border-radius: var(--r-klein);
+  color: var(--tinte); font-size: var(--klein); font-weight: 500; text-decoration: none;
+  position: relative; transition: color var(--bewegung), background-color var(--bewegung);
+}
+.hauptnav a:hover { color: var(--rot); background: var(--rot-hell); }
+/* Aktuelle Seite: fett, rot, 3 px Linie unten */
+.hauptnav a[aria-current="page"] { color: var(--rot); font-weight: 700; }
+.hauptnav a[aria-current="page"]::after {
+  content: ""; position: absolute; left: var(--a3); right: var(--a3); bottom: 4px;
+  height: 3px; border-radius: 2px; background: var(--rot);
+}
+
+/* Rechte Seite: Login + Button */
+.kopf-aktionen { display: flex; align-items: center; gap: var(--a2); margin-left: auto; }
+.kopf-login {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--a3);
+  color: var(--tinte); font-size: var(--klein); font-weight: 500; text-decoration: none;
+  border-radius: var(--r-klein);
+}
+.kopf-login:hover { color: var(--rot); }
+
+/* Burger-Button (nur unter 1024 px und nur mit JS) */
+.menu-knopf {
+  display: none; align-items: center; gap: var(--a2);
+  min-height: 44px; min-width: 44px; padding: 0 var(--a3);
+  background: var(--flaeche); color: var(--tinte); border: 0; border-radius: var(--r-pille);
+  font: 600 var(--klein)/1 var(--schrift-text); cursor: pointer;
+}
+.menu-knopf:hover { background: var(--linie); }
+.menu-knopf .icon-zu { display: none; }
+.menu-knopf[aria-expanded="true"] .icon-auf { display: none; }
+.menu-knopf[aria-expanded="true"] .icon-zu { display: block; }
+
+@media (max-width: 1023.98px) {
+  /* Ohne JS: Navigation einfach als Zeile unter dem Logo */
+  .hauptnav { order: 3; flex-basis: 100%; }
+  .kopf-aktionen .knopf { display: none; }        /* Header-Button: dafür gibt es die Handy-Leiste */
+
+  .js .menu-knopf { display: inline-flex; }
+  .js .hauptnav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--weiss); border-bottom: 1px solid var(--linie);
+    padding: var(--a3) var(--rand) var(--a5);
+    max-height: calc(100vh - var(--kopf-hoehe)); overflow-y: auto;
+  }
+  .js .kopf--offen .hauptnav { display: block; }
+  .js .hauptnav ul { flex-direction: column; gap: 0; }
+  .js .hauptnav li + li { border-top: 1px solid var(--zeilenlinie); }
+  .js .hauptnav a {
+    display: flex; min-height: 56px; padding: 0 var(--a2); border-radius: 0;
+    font-family: var(--schrift-titel); font-size: 22px; font-weight: 600;
+  }
+  .js .hauptnav a[aria-current="page"]::after { left: var(--a2); right: auto; width: 32px; bottom: 10px; }
+  .js .hauptnav .nav-extra { display: block; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .kopf-aktionen .knopf { display: inline-flex; }  /* Tablet: Button wieder im Header */
+}
+@media (min-width: 1024px) {
+  .hauptnav ul { justify-content: center; }
+  .hauptnav .nav-extra { display: none; }
+}
+/* Zusatz-Link nur im Handy-Menü (z. B. Login) */
+.nav-extra { display: none; }
+
+
+/* 7. BUTTONS ----------------------------------------------------------
+   .knopf + eine Variante:
+   --haupt   Gelb. NUR die eine wichtigste Aktion pro Bildschirm.
+   --primaer Rot. Normale Aktionen.
+   --umriss  Rand ohne Füllung. Rot auf hell, weiss auf roter Fläche.
+   --ruhig   Grau. Nebenaktionen („Im Kalender“, „Abbrechen“).
+   .link-pfeil  Textlink mit Pfeil, der beim Darüberfahren mitläuft. */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--a2);
+  min-height: 48px; padding: 12px 24px;
+  border: 2px solid transparent; border-radius: var(--r-pille);
+  font: 600 var(--klein)/1.2 var(--schrift-text); text-decoration: none; text-align: center;
+  cursor: pointer; transition: background-color var(--bewegung), color var(--bewegung), border-color var(--bewegung), transform var(--bewegung);
+}
+.knopf:hover { text-decoration: none; }
+.knopf:active { transform: translateY(1px); }
+.knopf .icon { transition: transform var(--bewegung); }
+.knopf:hover .icon-pfeil { transform: translateX(3px); }
+.knopf--gross { min-height: 56px; padding: 16px 28px; font-size: var(--text-gr); }
+
+.knopf--haupt { background: var(--gelb); color: var(--tinte); }
+.knopf--haupt:hover { background: var(--gelb-hover); color: var(--tinte); }
+
+.knopf--primaer { background: var(--rot); color: var(--weiss); }
+.knopf--primaer:hover { background: var(--rot-dunkel); color: var(--weiss); }
+
+.knopf--umriss { background: transparent; color: var(--rot); border-color: currentColor; }
+.knopf--umriss:hover { background: var(--rot-hell); color: var(--rot-dunkel); }
+.flaeche-rot .knopf--umriss,
+.kachel--rot .knopf--umriss { color: var(--weiss); }
+.flaeche-rot .knopf--umriss:hover,
+.kachel--rot .knopf--umriss:hover { background: var(--weiss); color: var(--rot); border-color: var(--weiss); }
+
+.knopf--ruhig { background: var(--flaeche); color: var(--tinte); border-radius: var(--r-klein); }
+.knopf--ruhig:hover { background: var(--linie); color: var(--tinte); }
+
+/* In Karten und Formularen etwas eckiger (DESIGN 5.6) */
+.knopf--eckig { border-radius: var(--r-klein); }
+
+.knopf:disabled, .knopf[aria-disabled="true"] {
+  background: var(--deaktiviert); color: var(--deaktiviert-text); border-color: transparent; cursor: default; transform: none;
+}
+
+/* Gruppe von Buttons */
+.knopf-reihe { display: flex; flex-wrap: wrap; gap: var(--a3); align-items: center; }
+
+/* Textlink mit Pfeil („Alle Termine →“) */
+.link-pfeil {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  font-weight: 600; font-size: var(--klein); text-decoration: none; color: var(--rot);
+}
+.link-pfeil .icon { transition: transform var(--bewegung); }
+.link-pfeil:hover { color: var(--rot-dunkel); text-decoration: underline; }
+.link-pfeil:hover .icon { transform: translateX(4px); }
+
+
+/* 8. BADGES (kleine Etiketten) ----------------------------------------
+   Höchstens drei pro Karte. Varianten: rot (Zielgruppe), gelb (Chance),
+   navy (Art/Status), grau (neutral), beispiel (Inhalt ist ein Beispiel). */
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border-radius: var(--r-pille);
+  font: 600 var(--mini)/1.35 var(--schrift-text); white-space: nowrap;
+  background: var(--rot-hell); color: var(--rot);
+}
+.badge--gelb  { background: var(--gelb-hell); color: var(--gelb-hell-text); }
+.badge--navy  { background: var(--navy-hell); color: var(--navy); }
+.badge--grau  { background: var(--flaeche); color: var(--text); }
+/* „Beispiel“: gestrichelter Rand, damit es nach Platzhalter aussieht */
+.badge--beispiel {
+  background: var(--weiss); color: var(--text-leise);
+  box-shadow: inset 0 0 0 1px var(--linie-formular);
+}
+.badge--beispiel::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--linie-formular); }
+/* Platzhalter-Text im Fliesstext: [Name], [Datum folgt] */
+.platzhalter-text { color: var(--text-leise); font-style: normal; background: var(--flaeche); padding: 0 4px; border-radius: 4px; }
+
+
+/* 9. POSTENLINIE (der OL-Lauf durch die Seite) ------------------------
+   .lauf auf einem .innen-Container zieht links eine rote Linie und rückt
+   den Inhalt ein. Mehrere .lauf-Abschnitte hintereinander ergeben eine
+   durchgehende Bahn.
+   - .lauf--start: hier beginnt die Bahn. Das Start-Dreieck (.lauf-start)
+                   steht im Textblock direkt vor dem Kicker (Textblock braucht
+                   .lauf-anker); die Linie läuft von dort nach unten.
+   - .lauf--ende:  Linie endet beim Ziel (.lauf-ziel)
+   - .posten-nr:   nummerierter Postenkreis vor einem Abschnittstitel
+   Alle Marken sind Deko: aria-hidden="true". */
+.lauf { position: relative; padding-left: calc(var(--rand) + var(--lauf-einzug)); }
+.lauf::before {
+  content: ""; position: absolute; top: 0; bottom: 0;
+  left: calc(var(--rand) + var(--lauf-x) - var(--ol-strich) / 2);
+  width: var(--ol-strich); background: var(--rot); pointer-events: none;
+}
+.lauf--start { overflow: hidden; }
+.lauf--start::before { display: none; }       /* Linie kommt hier vom Dreieck */
+.lauf--ende::before  { bottom: auto; height: var(--lauf-ende-y, 56px); }
+.lauf-anker { position: relative; }
+
+/* Start-Dreieck ▲ – mit Linie nach unten bis ans Ende des Abschnitts */
+.lauf-start {
+  position: absolute; top: -12px;
+  left: calc(-1 * var(--lauf-einzug) + var(--lauf-x) - 17px);
+  width: 34px; height: 30px; color: var(--rot);
+}
+.lauf-start::after {
+  content: ""; position: absolute; top: calc(100% + 4px); left: calc(50% - var(--ol-strich) / 2);
+  width: var(--ol-strich); height: 400vh; background: var(--rot);
+}
+/* Ziel-Doppelkreis ◎ */
+.lauf-ziel {
+  position: absolute; top: calc(var(--lauf-ende-y, 56px) - 2px);
+  left: calc(var(--rand) + var(--lauf-x) - 20px);
+  width: 40px; height: 40px; color: var(--rot);
+}
+@media (min-width: 768px) {
+  .lauf-start { width: 46px; height: 40px; top: -16px; left: calc(-1 * var(--lauf-einzug) + var(--lauf-x) - 23px); }
+  .lauf-ziel  { width: 52px; height: 52px; left: calc(var(--rand) + var(--lauf-x) - 26px); }
+}
+.lauf-start svg, .lauf-ziel svg { width: 100%; height: 100%; overflow: visible; }
+
+/* Postenkreis mit Nummer. Sitzt links auf der Linie, auf Höhe des Kickers. */
+.posten-nr {
+  position: absolute; top: -6px;
+  left: calc(-1 * var(--lauf-einzug) + var(--lauf-x) - var(--posten-gr) / 2);
+  width: var(--posten-gr); height: var(--posten-gr); border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--abschnitt-grund, var(--grund));     /* deckt die Linie ab */
+  border: var(--ol-strich) solid var(--rot); color: var(--rot);
+  font: 700 14px/1 var(--schrift-titel);
+}
+@media (min-width: 768px) { .posten-nr { font-size: 18px; top: -12px; } }
+
+/* Postenbeschreibung neben dem Kreis (wie auf der OL-Karte), nur Desktop */
+.posten-ort { display: none; }
+@media (min-width: 1200px) {
+  .posten-ort {
+    display: block; position: absolute; top: 40px;
+    left: calc(-1 * var(--lauf-einzug) + var(--lauf-x) + var(--posten-gr) / 2 - 8px);
+    transform: rotate(-90deg) translateX(-100%); transform-origin: left top;
+    font: 600 12px/1 var(--schrift-text); letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--text-leise); white-space: nowrap;
+  }
+}
+
+
+/* 10. ABSCHNITT und ABSCHNITTSKOPF ------------------------------------
+   .abschnitt = ein Block der Seite. Hintergrund: Standard Seitengrund,
+   .abschnitt--weiss = weiss. Der Kopf ist immer gleich:
+   Kicker (Navy) → H2 (Rot) → optional Einleitung → optional Link rechts. */
+.abschnitt { --abschnitt-grund: var(--grund); background: var(--abschnitt-grund); }
+.abschnitt--weiss { --abschnitt-grund: var(--weiss); }
+.abschnitt > .innen { padding-top: var(--a8); padding-bottom: var(--a8); }
+@media (min-width: 1024px) {
+  .abschnitt > .innen { padding-top: var(--a9); padding-bottom: var(--a9); }
+}
+.abschnitt--eng > .innen { padding-top: var(--a7); padding-bottom: var(--a7); }
+
+.abschnitt-kopf {
+  position: relative; display: flex; flex-wrap: wrap; align-items: flex-end;
+  justify-content: space-between; gap: var(--a4) var(--a6); margin-bottom: var(--a7);
+}
+.abschnitt-kopf > div { max-width: var(--textbreite); }
+.abschnitt-kopf .kicker { margin-bottom: var(--a3); }
+.abschnitt-kopf .lead { margin-top: var(--a4); }
+.abschnitt-kopf--schmal { margin-bottom: var(--a5); }
+
+
+/* 11. START-HERO (nur Startseite) -------------------------------------
+   Heller Grund mit Höhenlinien, riesiger Titel links, rechts ein Foto im
+   Postenkreis (rund, mit rotem Ring) und die Box „Nächstes Training“. */
+.hero {
+  --abschnitt-grund: var(--weiss);
+  position: relative; background: var(--weiss); overflow: hidden;
+}
+/* Höhenlinien als feine Textur (Deko) */
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("../img/hoehenlinien.svg") no-repeat right -220px top -60px / 980px auto;
+}
+.hero > .innen { position: relative; z-index: 1; padding-top: var(--a8); padding-bottom: var(--a8); }
+.hero-raster { display: grid; gap: var(--a7); align-items: center; }
+.hero-text .kicker { margin-bottom: var(--a4); }
+.hero h1 {
+  font-size: var(--h1-hero); line-height: 0.98; letter-spacing: -0.04em;
+}
+.hero h1 .rot { color: var(--rot); }
+.hero .lead { margin-top: var(--a5); max-width: 560px; }
+.hero .knopf-reihe { margin-top: var(--a6); }
+
+/* Foto im Postenkreis: rund, weisser Abstand, roter Ring wie auf der Karte */
+.hero-bild { position: relative; justify-self: center; width: min(100%, 520px); }
+.postenkreis-foto {
+  position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  box-shadow: 0 0 0 10px var(--weiss), 0 0 0 calc(10px + var(--ol-strich) + 1px) var(--rot);
+}
+.postenkreis-foto img { width: 100%; height: 100%; object-fit: cover; }
+.hero-bild .postenkreis-foto img { object-position: 44% 40%; }
+/* Postennummer neben dem Kreis, wie auf der OL-Karte */
+.postenkreis-nr {
+  position: absolute; top: 2%; right: 4%;
+  font: 700 clamp(28px, 4vw, 44px)/1 var(--schrift-titel); color: var(--rot);
+}
+
+/* Box „Nächstes Training“ – einzige Box mit Schatten (DESIGN 4) */
+.training-box {
+  position: relative; z-index: 2;
+  background: var(--weiss); border-radius: var(--r-gross); box-shadow: var(--schatten-box);
+  padding: var(--a5); margin: calc(-1 * var(--a7)) auto 0; max-width: 340px;
+}
+.training-box .leise { font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.training-box-zeit {
+  margin-top: var(--a2); font: 700 26px/1.15 var(--schrift-titel); color: var(--tinte);
+}
+.training-box-ort { margin-top: var(--a2); color: var(--text); font-size: var(--klein); }
+.training-box .badges { margin-top: var(--a3); }
+.training-box .link-pfeil { margin-top: var(--a1); }
+.puls { /* kleiner roter Punkt „live“ vor dem Datum */
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--rot);
+  margin-right: 6px; vertical-align: middle;
+}
+
+@media (min-width: 900px) {
+  .hero > .innen { padding-top: var(--a9); padding-bottom: var(--a9); }
+  .hero-raster { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--a6); }
+  /* 900–1199 px: Foto noch klein, Box bleibt darunter und überlappt nur den Rand */
+  .training-box { margin-top: calc(-1 * var(--a4)); }
+}
+@media (min-width: 1200px) {
+  .training-box { position: absolute; left: -18%; bottom: -4%; margin: 0; width: 300px; }
+}
+
+
+/* 12. SEITENKOPF für Unterseiten --------------------------------------
+   Niedriger als der Start-Hero, heller Grund mit Höhenlinien, Kicker mit
+   Start-Dreieck. Optional rechts ein Foto (.seitenkopf--foto). */
+.seitenkopf {
+  --abschnitt-grund: var(--weiss);
+  position: relative; background: var(--weiss); overflow: hidden; border-bottom: 1px solid var(--linie);
+}
+.seitenkopf::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("../img/hoehenlinien.svg") no-repeat right -260px top -120px / 860px auto;
+}
+.seitenkopf > .innen { position: relative; z-index: 1; padding-top: var(--a8); padding-bottom: var(--a7); }
+.seitenkopf .kicker { margin-bottom: var(--a3); }
+.seitenkopf .lead { margin-top: var(--a4); }
+.seitenkopf .knopf-reihe { margin-top: var(--a5); }
+.seitenkopf-raster { display: grid; gap: var(--a6); align-items: center; }
+.seitenkopf-foto { border-radius: var(--r-gross); overflow: hidden; aspect-ratio: 3 / 2; position: relative; }
+.seitenkopf-foto img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) {
+  .seitenkopf--foto .seitenkopf-raster { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+}
+/* Brotkrumen-Navigation („Start / Trainings“) */
+.brotkrumen { font-size: var(--mini); color: var(--text-leise); margin-bottom: var(--a4); }
+.brotkrumen ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.brotkrumen li + li::before { content: "/"; margin-right: 6px; color: var(--linie-formular); }
+.brotkrumen a { color: var(--text-leise); }
+
+
+/* 13. ROTE FLÄCHE -----------------------------------------------------
+   Für einen kräftigen Block (Teaser, Aufruf). Text weiss, Kicker hellgelb.
+   Auf Rot: nur Weiss oder die hellen Töne. Kein Gelb-Button hier drauf
+   ausser es ist die einzige gelbe Aktion im Bildschirm. */
+.flaeche-rot { background: var(--rot); color: var(--weiss); }
+.flaeche-rot h2, .flaeche-rot h3 { color: var(--weiss); }
+.flaeche-rot .kicker { color: var(--auf-rot-kicker); }
+.flaeche-rot p, .flaeche-rot .lead { color: var(--auf-rot-text); }
+.flaeche-rot a:not(.knopf) { color: var(--weiss); }
+
+
+/* 14. BENTO-RASTER ----------------------------------------------------
+   Kacheln unterschiedlicher Grösse. Handy: untereinander. Ab 768 px:
+   4 Spalten; Grösse pro Kachel mit .b-gross (2×2), .b-breit (2×1),
+   .b-hoch (1×2), ohne Klasse 1×1. */
+.bento { display: grid; gap: var(--a4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 240px; gap: var(--a5); }
+  .bento .b-gross { grid-column: span 2; grid-row: span 2; }
+  .bento .b-breit { grid-column: span 2; }
+  .bento .b-hoch  { grid-row: span 2; }
+}
+@media (min-width: 1100px) {
+  .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 250px; }
+}
+
+
+/* 15. FOTO-KARTE und FOTO-KACHEL --------------------------------------
+   .foto-karte  = klassische Karte: Bild oben (16:10), Text darunter.
+   .kachel      = Bento-Kachel: Foto füllt alles, Text in weissem Schild unten.
+   .kachel--rot = Kachel ohne Foto, rote Fläche mit Höhenlinien.
+   Die ganze Karte ist klickbar: Link im Titel mit Klasse .karten-link. */
+.foto-karte {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--r-gross); overflow: hidden;
+  transition: border-color var(--bewegung), transform var(--bewegung);
+}
+.foto-karte:hover { border-color: var(--rot-hell-rand); }
+.foto-karte-bild { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--platzhalter); }
+.foto-karte-bild img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(.2,.7,.2,1); }
+.foto-karte:hover .foto-karte-bild img { transform: scale(1.04); }
+.foto-karte-text { padding: var(--a5); display: flex; flex-direction: column; gap: var(--a3); flex: 1; }
+@media (min-width: 768px) { .foto-karte-text { padding: 28px; } }
+.foto-karte-text .text { font-size: var(--klein); }
+.foto-karte-text .link-pfeil { margin-top: auto; }
+
+/* Rote Ecke: kleines rotes Dreieck oben links im Bild (Deko) */
+.rote-ecke { position: relative; }
+.rote-ecke::before {
+  content: ""; position: absolute; top: 0; left: 0; z-index: 1; width: 56px; height: 56px;
+  background: var(--rot); clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+/* Ganze Karte klickbar, ohne verschachtelte Links */
+.karten-link { color: inherit; text-decoration: none; }
+.karten-link::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.karten-link:hover { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; }
+.karten-link:focus-visible { outline: none; }
+.karten-link:focus-visible::after { outline: var(--fokus); outline-offset: 3px; border-radius: var(--r-gross); }
+
+/* Bento-Kachel mit Foto.
+   Handy: Foto oben (16:10), Schild schiebt sich von unten etwas darüber.
+   Ab 768 px: Foto füllt die ganze Kachel, Schild sitzt unten links. */
+.kachel {
+  position: relative; overflow: hidden; border-radius: var(--r-gross);
+  isolation: isolate;   /* eigene Ebene: Foto liegt hinten (z-index -1), Schild davor */
+}
+.kachel > img {
+  position: relative; z-index: -1; width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+  border-radius: var(--r-gross);
+  transition: transform 700ms cubic-bezier(.2,.7,.2,1);
+}
+.kachel:hover > img { transform: scale(1.04); }
+.kachel-schild {
+  background: var(--weiss); border-radius: var(--r-mittel); border: 1px solid var(--linie);
+  padding: var(--a4); margin: -44px var(--a2) 0; max-width: 100%;
+  display: flex; flex-direction: column; gap: 6px;
+}
+@media (min-width: 768px) {
+  .kachel { display: flex; align-items: flex-end; padding: var(--a4); background: var(--platzhalter); }
+  .kachel > img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; border-radius: 0; }
+  .kachel-schild { margin: 0; border: 0; max-width: min(420px, 100%); min-width: 0; padding: var(--a4) var(--a5); }
+}
+.kachel-schild h3 { display: flex; align-items: center; justify-content: space-between; gap: var(--a3); }
+.kachel-schild h3 .icon { color: var(--rot); transition: transform var(--bewegung); }
+.kachel:hover .kachel-schild h3 .icon { transform: translateX(4px); }
+.kachel-schild .text { font-size: var(--klein); }
+.kachel-zeit { font: 600 var(--klein)/1.4 var(--schrift-text); color: var(--tinte); }
+
+/* Kachel ohne Foto, rote Fläche */
+.kachel--rot { display: flex; background: var(--rot); color: var(--weiss); padding: var(--a5); align-items: stretch; flex-direction: column; justify-content: space-between; gap: var(--a4); }
+.kachel--rot::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("../img/hoehenlinien-hell.svg") no-repeat center / 700px auto;
+}
+.kachel--rot h3 { color: var(--weiss); }
+.kachel--rot .kicker { color: var(--auf-rot-kicker); }
+.kachel--rot p, .kachel--rot li { color: var(--auf-rot-text); }
+.kachel--rot .karten-link:focus-visible::after { outline: var(--fokus-dunkel); }
+/* Kleiner Ablaufplan (Uhrzeit + Was) */
+.ablauf { list-style: none; display: grid; gap: 6px; font-size: var(--klein); }
+.ablauf li { display: grid; grid-template-columns: 52px 1fr; gap: var(--a2); }
+.ablauf b { font-family: var(--schrift-titel); color: var(--weiss); }
+
+
+/* Aufmacher-Raster (News): eine grosse Karte links, zwei kleine rechts */
+.aufmacher-raster { display: grid; gap: var(--a5); }
+@media (min-width: 900px) {
+  .aufmacher-raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .aufmacher-raster > :first-child { grid-row: span 2; }
+}
+.foto-karte--gross .foto-karte-bild { aspect-ratio: 3 / 2; }
+.foto-karte--gross h3 { font-size: var(--h3-gross); line-height: 1.15; }
+/* Querformat-Karte: Bild links, Text rechts (ab 560 px) */
+@media (min-width: 560px) {
+  .foto-karte--quer { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .foto-karte--quer .foto-karte-bild { aspect-ratio: auto; min-height: 100%; }
+}
+.datumzeile { font-size: var(--mini); font-weight: 600; color: var(--text-leise); letter-spacing: 0.02em; }
+
+/* Teaser auf roter Fläche (z. B. Mitfahren): Text links, Foto im Postenkreis rechts */
+.teaser {
+  position: relative; overflow: hidden; border-radius: var(--r-gross);
+  padding: var(--a6) var(--a5); display: grid; gap: var(--a4); align-content: start;
+  isolation: isolate;
+}
+.teaser::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("../img/hoehenlinien-hell.svg") no-repeat right -140px top -80px / 640px auto;
+}
+.teaser h3 { font-size: var(--h3-gross); }
+.teaser .postenkreis-foto { width: 140px; justify-self: start; margin: var(--a2) 0 var(--a2) 10px; }
+@media (min-width: 768px) {
+  .teaser { padding: var(--a7) var(--a6); grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--a6); }
+  .teaser > * { grid-column: 1; }
+  .teaser .postenkreis-foto { width: 168px; grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0 10px; }
+}
+.flaeche-rot .postenkreis-foto { box-shadow: 0 0 0 6px var(--rot), 0 0 0 calc(6px + var(--ol-strich)) var(--weiss); }
+
+
+/* 16. WEGWEISER „Ich bin …“ -------------------------------------------
+   Grosse, typografische Liste von Einstiegen. Jede Zeile ist ein Link.
+   Links der Abschnittskopf (bleibt auf dem Desktop stehen), rechts die Liste. */
+.wegweiser-raster { display: grid; gap: var(--a6); }
+@media (min-width: 1024px) {
+  .wegweiser-raster { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--a7); align-items: start; }
+  .wegweiser-raster .abschnitt-kopf { position: sticky; top: calc(var(--kopf-hoehe) + var(--a6)); margin-bottom: 0; }
+}
+.wegweiser { list-style: none; border-top: 1px solid var(--linie); }
+.wegweiser li { border-bottom: 1px solid var(--linie); }
+.wegweiser a {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--a2) var(--a5); align-items: center;
+  padding: var(--a5) var(--a2); color: var(--tinte); text-decoration: none; border-radius: var(--r-mittel);
+  transition: background-color var(--bewegung), padding var(--bewegung);
+}
+.wegweiser-titel {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--a1) var(--a3);
+  font: 700 clamp(28px, 4vw, 44px)/1.05 var(--schrift-titel); letter-spacing: -0.02em;
+}
+.wegweiser-titel small { font: 600 var(--mini)/1.3 var(--schrift-text); letter-spacing: 0; color: var(--navy); background: var(--navy-hell); padding: 4px 10px; border-radius: var(--r-pille); }
+.wegweiser-satz { grid-column: 1; color: var(--text); font-size: var(--klein); max-width: 520px; }
+.wegweiser-pfeil {
+  grid-column: 2; grid-row: 1 / span 2;
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  border: 2px solid var(--rot); color: var(--rot);
+  transition: background-color var(--bewegung), color var(--bewegung), transform var(--bewegung);
+}
+.wegweiser a:hover { background: var(--weiss); padding-left: var(--a4); }
+.wegweiser a:hover .wegweiser-titel { color: var(--rot); }
+.wegweiser a:hover .wegweiser-pfeil { background: var(--rot); color: var(--weiss); transform: translateX(4px); }
+@media (min-width: 768px) {
+  .wegweiser a { padding: var(--a6) var(--a3); }
+  .wegweiser-pfeil { width: 56px; height: 56px; }
+}
+
+
+/* 17. SCHRITTE – ein Weg mit Posten (ol.weg) ---------------------------
+   Nummerierte Schritte, verbunden durch eine rote Linie. Handy: senkrecht,
+   ab 900 px waagrecht. Der letzte Schritt ist das Ziel (Doppelkreis). */
+.weg { list-style: none; display: grid; gap: var(--a6); counter-reset: weg; }
+.weg--4 { --weg-anzahl: 4; }   /* 4 Schritte nebeneinander */
+.weg--5 { --weg-anzahl: 5; }   /* 5 Schritte nebeneinander */
+.weg > li { position: relative; padding-left: 76px; counter-increment: weg; }
+.weg-marke {
+  position: absolute; left: 0; top: 0; width: 56px; height: 56px; border-radius: 50%;
+  border: var(--ol-strich) solid var(--rot); background: var(--abschnitt-grund, var(--grund));
+  display: grid; place-items: center; color: var(--rot); font: 700 22px/1 var(--schrift-titel);
+}
+.weg-marke svg { width: 30px; height: 30px; }
+/* Ziel: zweiter Kreis innen */
+.weg-marke--ziel { box-shadow: inset 0 0 0 6px var(--abschnitt-grund, var(--grund)), inset 0 0 0 9px var(--rot); }
+/* Verbindungslinie zum nächsten Posten */
+.weg > li:not(:last-child)::after {
+  content: ""; position: absolute; left: calc(28px - var(--ol-strich) / 2); top: 64px; bottom: calc(-1 * var(--a6) + 8px);
+  width: var(--ol-strich); background: var(--rot);
+}
+.weg h3 { margin-top: var(--a2); }
+.weg p { margin-top: var(--a2); color: var(--text); }
+.weg .badges { margin-top: var(--a3); }
+@media (min-width: 900px) {
+  .weg { grid-template-columns: repeat(var(--weg-anzahl, 3), minmax(0, 1fr)); gap: var(--a6); }
+  .weg > li { padding-left: 0; padding-top: 96px; }
+  .weg-marke { width: 72px; height: 72px; font-size: 28px; }
+  .weg-marke--ziel { box-shadow: inset 0 0 0 8px var(--abschnitt-grund, var(--grund)), inset 0 0 0 11px var(--rot); }
+  .weg > li:not(:last-child)::after {
+    left: 82px; right: calc(-1 * var(--a6) + 10px); top: calc(36px - var(--ol-strich) / 2); bottom: auto;
+    width: auto; height: var(--ol-strich);
+  }
+  /* versetzt, damit es wie ein Weg aussieht und nicht wie drei Karten */
+  .weg--versetzt > li:nth-child(2) { margin-top: var(--a7); }
+  .weg--versetzt > li:nth-child(3) { margin-top: var(--a9); }
+  .weg--versetzt > li:nth-child(1)::after { transform-origin: left center; transform: rotate(7deg); width: auto; }
+  .weg--versetzt > li:nth-child(2)::after { transform-origin: left center; transform: rotate(7deg); }
+}
+
+
+/* 18. TERMIN-LISTE ----------------------------------------------------
+   Liste in weisser Karte. Je Zeile: Datumsblock | Infos | Pfeil.
+   Datumsblock: Tag gross, Monat klein. Ohne festes Datum: .datum--offen. */
+.termine { list-style: none; background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--r-gross); overflow: hidden; }
+.termin { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--a3); padding: var(--a5) var(--a4); align-items: start; transition: background-color var(--bewegung); }
+.termin + .termin { border-top: 1px solid var(--zeilenlinie); }
+.termin:hover { background: var(--grund); }
+@media (min-width: 768px) {
+  .termin { grid-template-columns: 76px minmax(0, 1fr) auto; gap: var(--a5); padding: var(--a5) 28px; align-items: center; }
+}
+.datum {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  aspect-ratio: 1; border-radius: var(--r-mittel); background: var(--rot-hell); color: var(--rot);
+  text-align: center; line-height: 1;
+}
+.datum-tag { font: 700 28px/1 var(--schrift-titel); letter-spacing: -0.02em; }
+.datum-monat { margin-top: 4px; font: 600 var(--mini)/1 var(--schrift-text); text-transform: uppercase; letter-spacing: 0.06em; color: var(--rot-dunkel); }
+@media (min-width: 768px) { .datum-tag { font-size: 34px; } }
+/* Datum steht noch nicht fest */
+.datum--offen { background: var(--weiss); box-shadow: inset 0 0 0 2px var(--rot-hell-rand); }
+.datum--offen .datum-tag { font-size: 20px; }
+.termin-info { display: grid; gap: 6px; min-width: 0; }
+.termin-info h3 { font-size: 20px; line-height: 1.25; }
+@media (min-width: 768px) { .termin-info h3 { font-size: var(--h3); } }
+.termin-meta { display: flex; flex-wrap: wrap; gap: 4px var(--a4); color: var(--text); font-size: var(--klein); }
+.termin-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.termin-meta .icon { color: var(--text-leise); width: 18px; height: 18px; }
+/* Meldeschluss: kleiner Hinweis mit Uhr */
+.meldeschluss { display: flex; align-items: flex-start; gap: 6px; font-size: var(--mini); font-weight: 600; color: var(--rot-dunkel); }
+.meldeschluss .icon { width: 16px; height: 16px; margin-top: 1px; }
+.termin-pfeil { display: none; color: var(--rot); }
+@media (min-width: 768px) {
+  .termin-pfeil { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--rot-hell-rand); transition: background-color var(--bewegung), color var(--bewegung), border-color var(--bewegung); }
+  .termin:hover .termin-pfeil { background: var(--rot); border-color: var(--rot); color: var(--weiss); }
+}
+
+
+/* 19. FILTER-CHIPS ----------------------------------------------------
+   Buttons mit aria-pressed. site.js filtert alle Elemente mit
+   data-kategorie in der Liste, die in data-filter-ziel steht. */
+.filter { display: flex; flex-wrap: wrap; gap: var(--a2); align-items: center; }
+.filter-titel { font-size: var(--mini); font-weight: 600; color: var(--text); margin-right: var(--a1); }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--a4);
+  border: 1px solid var(--linie-formular); border-radius: var(--r-pille); background: var(--weiss);
+  color: var(--tinte); font: 500 var(--klein)/1 var(--schrift-text); cursor: pointer;
+  transition: background-color var(--bewegung), color var(--bewegung), border-color var(--bewegung);
+}
+.chip:hover { border-color: var(--rot); color: var(--rot); }
+.chip[aria-pressed="true"] { background: var(--rot); border-color: var(--rot); color: var(--weiss); font-weight: 600; }
+.chip[aria-pressed="true"]::before {
+  content: ""; width: 10px; height: 6px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg) translate(1px, -2px);
+}
+.filter-status { font-size: var(--mini); color: var(--text-leise); margin-top: var(--a3); }
+
+
+/* 20. AKKORDEON (details/summary) -------------------------------------
+   Funktioniert ohne JavaScript. Für FAQ und „Was muss ich mitnehmen?“. */
+.akkordeon { border-top: 1px solid var(--linie); }
+.akkordeon details { border-bottom: 1px solid var(--linie); }
+.akkordeon summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--a4);
+  min-height: 64px; padding: var(--a4) var(--a1); cursor: pointer; list-style: none;
+  font: 600 clamp(18px, 1.8vw, 20px)/1.3 var(--schrift-titel); color: var(--tinte);
+}
+.akkordeon summary::-webkit-details-marker { display: none; }
+.akkordeon summary:hover { color: var(--rot); }
+.akkordeon summary::after {
+  content: ""; flex: none; width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--rot);
+  background:
+    linear-gradient(var(--rot), var(--rot)) center / 12px 2px no-repeat,
+    linear-gradient(var(--rot), var(--rot)) center / 2px 12px no-repeat;
+  transition: transform var(--bewegung);
+}
+.akkordeon details[open] summary::after { transform: rotate(45deg); }
+.akkordeon-inhalt { padding: 0 var(--a1) var(--a5); color: var(--text); max-width: var(--textbreite); }
+.akkordeon-inhalt > * + * { margin-top: var(--a3); }
+
+
+/* 21. FORMULARE -------------------------------------------------------
+   Beschriftung über dem Feld. Rahmen #858997 (genug Kontrast).
+   Fehler: .feld--fehler + .feld-fehler (Text). Erfolg: .hinweis--erfolg. */
+.formular { display: grid; gap: var(--a5); max-width: var(--textbreite); }
+.formular-reihe { display: grid; gap: var(--a5); }
+@media (min-width: 640px) { .formular-reihe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.feld { display: grid; gap: 6px; }
+.feld label, .feld legend { font: 600 var(--mini)/1.4 var(--schrift-text); color: var(--text); }
+.feld-hilfe { font-size: var(--mini); color: var(--text-leise); }
+.feld input:not([type="checkbox"]):not([type="radio"]),
+.feld select,
+.feld textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px;
+  border: 1px solid var(--linie-formular); border-radius: var(--r-klein); background: var(--weiss);
+  font: 400 var(--text-gr)/1.4 var(--schrift-text); color: var(--tinte);
+}
+.feld textarea { min-height: 120px; resize: vertical; }
+.feld input:focus-visible, .feld select:focus-visible, .feld textarea:focus-visible {
+  outline: var(--fokus); outline-offset: 1px; border-color: var(--navy);
+}
+/* Fehler */
+.feld--fehler input, .feld--fehler select, .feld--fehler textarea { border-color: var(--rot); border-width: 2px; }
+.feld-fehler { display: flex; gap: 6px; align-items: flex-start; color: var(--rot); font-size: var(--mini); font-weight: 600; }
+.feld-fehler .icon { width: 16px; height: 16px; margin-top: 1px; }
+/* Checkbox / Radio */
+.auswahl { display: flex; gap: var(--a3); align-items: flex-start; font-size: var(--klein); color: var(--text); cursor: pointer; }
+.auswahl input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--rot); flex: none; }
+fieldset.feld { border: 0; padding: 0; margin: 0; }
+fieldset.feld .auswahl + .auswahl { margin-top: var(--a2); }
+.formular-datenschutz { font-size: var(--mini); color: var(--text-leise); }
+
+
+/* 22. HINWEIS-BOX -----------------------------------------------------
+   Rot hell, ohne Rahmen. Varianten: --erfolg (mit Rand), --info (Navy hell). */
+.hinweis {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--a3) var(--a4);
+  background: var(--rot-hell); border-radius: var(--r-gross); padding: var(--a5);
+}
+.hinweis > .icon { width: 24px; height: 24px; color: var(--rot); margin-top: 2px; }
+.hinweis-titel { font: 700 22px/1.25 var(--schrift-titel); color: var(--rot); }
+.hinweis p { color: var(--text); margin-top: var(--a1); }
+.hinweis--erfolg { box-shadow: inset 0 0 0 1px var(--rot-hell-rand); }
+.hinweis--info { background: var(--navy-hell); }
+.hinweis--info > .icon, .hinweis--info .hinweis-titel { color: var(--navy); }
+
+
+/* 23. ANSPRECHPERSON --------------------------------------------------
+   Kreis-Foto (oder Platzhalter), Name, Funktion, Kontaktwege. */
+.person {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--a4) var(--a5); align-items: center;
+  background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--r-gross); padding: var(--a5);
+}
+.person-bild {
+  width: 64px; height: 64px; border-radius: 50%; overflow: hidden; position: relative;
+  background: var(--flaeche); display: grid; place-items: center; color: var(--text-leise);
+  box-shadow: 0 0 0 4px var(--weiss), 0 0 0 calc(4px + var(--ol-strich)) var(--rot); /* Postenkreis */
+}
+.person-bild img { width: 100%; height: 100%; object-fit: cover; }
+.person-bild .icon { width: 30px; height: 30px; }
+@media (min-width: 560px) { .person-bild { width: 88px; height: 88px; } .person-bild .icon { width: 36px; height: 36px; } }
+.person-name { font: 700 var(--h3)/1.2 var(--schrift-titel); color: var(--navy); }
+.person-funktion { color: var(--text); font-size: var(--klein); }
+.person-kontakt { grid-column: 1 / -1; display: grid; gap: var(--a1); list-style: none; }
+.person-kontakt a { display: inline-flex; align-items: center; gap: var(--a2); min-height: 44px; font-weight: 600; word-break: break-word; }
+@media (min-width: 560px) { .person-kontakt { grid-column: 2; } }
+
+
+/* 24. ZITAT -----------------------------------------------------------
+   Grosses Zitat mit roter Linie links. Nur echte Zitate mit Namen! */
+.zitat { position: relative; margin: 0; padding-left: var(--a5); border-left: var(--ol-strich) solid var(--rot); max-width: 760px; }
+.zitat p { font: 500 clamp(22px, 2.6vw, 30px)/1.3 var(--schrift-titel); color: var(--tinte); letter-spacing: -0.01em; }
+.zitat footer { margin-top: var(--a3); font-size: var(--klein); color: var(--text-leise); }
+.zitat cite { font-style: normal; font-weight: 600; color: var(--text); }
+
+
+/* 25. ZIEL – Abschluss vor dem Footer ---------------------------------
+   Die Postenlinie endet hier im Ziel-Doppelkreis. Mit letzter Einladung. */
+.ziel { --abschnitt-grund: var(--grund); background: var(--grund); }
+.ziel > .innen { padding-top: var(--a8); padding-bottom: var(--a8); --lauf-ende-y: 66px; }
+.ziel-titel { font-size: clamp(40px, 6.4vw, 80px); line-height: 1; letter-spacing: -0.04em; color: var(--tinte); }
+.ziel-titel .rot { color: var(--rot); }
+.ziel .lead { margin-top: var(--a4); }
+.ziel .knopf-reihe { margin-top: var(--a6); }
+
+
+/* 26. FOOTER (Navy dunkel) -------------------------------------------- */
+.fuss {
+  position: relative; background: var(--navy-dunkel); color: var(--footer-text);
+  font-size: var(--klein); line-height: 1.7; overflow: hidden;
+}
+.fuss::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("../img/hoehenlinien-hell.svg") no-repeat left -200px bottom -260px / 900px auto;
+}
+.fuss > .innen { position: relative; padding-top: var(--a8); padding-bottom: var(--a6); }
+.fuss a { color: var(--footer-text); text-decoration: none; }
+.fuss a:hover { color: var(--weiss); text-decoration: underline; }
+.fuss-raster { display: grid; gap: var(--a6); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fuss-marke { grid-column: 1 / -1; }
+.fuss-marke img { width: 116px; height: auto; background: none; }
+.fuss-leitsatz { margin-top: var(--a4); font: 500 20px/1.35 var(--schrift-titel); color: var(--weiss); max-width: 340px; }
+.fuss h2 { font: 600 var(--klein)/1.4 var(--schrift-text); color: var(--weiss); letter-spacing: 0; margin-bottom: var(--a3); }
+.fuss ul { list-style: none; }
+.fuss li a { display: inline-flex; align-items: center; gap: var(--a2); min-height: 36px; }
+.fuss .icon { width: 18px; height: 18px; }
+.fuss-unten {
+  margin-top: var(--a7); padding-top: var(--a5); border-top: 1px solid var(--footer-linie);
+  display: flex; flex-wrap: wrap; gap: var(--a2) var(--a5); justify-content: space-between;
+  color: var(--footer-leise); font-size: var(--mini);
+}
+.fuss-unten ul { display: flex; flex-wrap: wrap; gap: var(--a1) var(--a5); }
+.fuss-unten a { color: var(--footer-leise); }
+@media (min-width: 900px) {
+  .fuss-raster { grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); }
+  .fuss-marke { grid-column: auto; }
+}
+
+
+/* 27. HANDY-LEISTE „Gratis schnuppern“ (nur unter 768 px) -------------
+   Klebt unten. site.js blendet sie ein, sobald kein anderer gelber
+   Button (.knopf--haupt) im Bild ist – so gibt es nie zwei Gelbe. */
+.handy-leiste { display: none; }
+@media (max-width: 767.98px) {
+  .js .handy-leiste {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: var(--a3) var(--rand) calc(var(--a3) + env(safe-area-inset-bottom));
+    background: var(--weiss); border-top: 1px solid var(--linie);
+    transform: translateY(110%); transition: transform var(--bewegung);
+  }
+  .js .handy-leiste.ist-sichtbar { transform: none; }
+  .js .handy-leiste .knopf { width: 100%; }
+  .js body.hat-handy-leiste { padding-bottom: 76px; }
+  .js .handy-leiste:not(.ist-sichtbar) { visibility: hidden; transition: transform var(--bewegung), visibility 0s linear 260ms; }
+}
+
+
+/* 28. EINBLENDEN beim Scrollen ----------------------------------------
+   Elemente mit data-einblenden gleiten sanft herein, sobald sie sichtbar
+   werden. Nur mit JS und nur, wenn niemand „weniger Bewegung“ eingestellt hat. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-einblenden] {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.7,.2,1);
+    transition-delay: var(--verzoegerung, 0ms);
+  }
+  .js [data-einblenden].ist-sichtbar { opacity: 1; transform: none; }
+}
+
+
+/* 29. HILFSKLASSEN ---------------------------------------------------- */
+.rot { color: var(--rot); }
+.navy { color: var(--navy); }
+.nur-handy { display: initial; }
+@media (min-width: 768px) { .nur-handy { display: none; } }
+.ab-tablet { display: none; }
+@media (min-width: 768px) { .ab-tablet { display: initial; } }
+
+/* Druck: Deko weg, Text schwarz */
+@media print {
+  .kopf, .handy-leiste, .band, .lauf::before, .lauf-start, .lauf-ziel, .posten-nr { display: none !important; }
+  body { background: #fff; }
+}
+
+/* Verzögerung beim Einblenden, damit Kacheln nacheinander kommen:
+   data-verz="1" | "2" | "3" (statt Inline-Styles) */
+[data-verz="1"] { --verzoegerung: 110ms; }
+[data-verz="2"] { --verzoegerung: 190ms; }
+[data-verz="3"] { --verzoegerung: 260ms; }
+
+/* Foto mit runden Ecken, frei platzierbar (z. B. neben einem Abschnittskopf) */
+.foto-rahmen { margin: 0; border-radius: var(--r-gross); overflow: hidden; position: relative; }
+.foto-rahmen img { width: 100%; height: auto; }
+.foto-rahmen figcaption { padding: var(--a2) var(--a1) 0; font-size: var(--mini); color: var(--text-leise); }
+
+/* Bildausschnitt steuern, wenn Köpfe abgeschnitten werden */
+img.bild-oben { object-position: center 15%; }
+img.bild-unten { object-position: center 85%; }
