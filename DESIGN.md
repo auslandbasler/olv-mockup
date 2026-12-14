@@ -35,7 +35,7 @@ redaktion). Wo das Mockup heute noch abweicht, steht das am Schluss unter
 | **Rot** | `#D6001C` | Hauptfarbe: Titel (H2), Links, Navigation, normale Buttons, roter Seitenkopf (Hero) | lange Fliesstexte |
 | Rot dunkel | `#A30015` | Links und rote Buttons beim Darüberfahren mit der Maus (Hover) | Flächen |
 | **Weiss** | `#FFFFFF` | Karten, Header, Formularfelder, Text auf Rot | – |
-| **Navy** | `#1F3A8A` | Akzent: kleine Überschriften (Kicker), H3 in Karten, Fokus-Rahmen, Schritt „3“ | Buttons, grosse Flächen |
+| **Navy** | `#1F3A8A` | Akzent: kleine Überschriften (Kicker), H3 in Karten, Fokus-Rahmen auf hellem Grund, Schritt „3“ | Buttons, grosse Flächen |
 | Navy dunkel | `#13265A` | Hintergrund des Footers | sonst nirgends |
 | **Gelb** | `#FFD200` | **nur** der wichtigste Button pro Bildschirm (Text darauf immer `#1A1C24`) | Text, Hintergründe, Deko |
 
@@ -79,6 +79,8 @@ Text muss sich klar vom Hintergrund abheben (Norm WCAG AA: mindestens 4.5 : 1, g
 | Tinte auf Gelb | 11.7 | ✅ |
 | Gelb auf Rot (als Text) | 3.7 | ❌ verboten für normalen Text |
 | Formularrahmen `#858997` auf Weiss | 3.5 | ✅ (der alte Wert `#C5C8D2` hat nur 1.7 ❌) |
+| Fokus-Rahmen Navy auf Rot / Footer | 1.9 / 1.4 | ❌ darum dort weisser Fokus-Rahmen |
+| Weiss mit Transparenz (80 %) auf Rot | 3.8 | ❌ Text auf Rot nie durchsichtig machen |
 
 **Faustregel:** Auf Rot nur Weiss oder die zwei hellen Töne oben. Gelb nie als Schriftfarbe.
 
@@ -202,7 +204,8 @@ Nicht jede Kartenreihe gleich machen: Eine grosse Karte neben zwei kleinen wirkt
 
 Zustände (gelten für alle):
 - **Darüberfahren:** Rot → `#A30015`; Gelb → `#F2C200`.
-- **Fokus (Tastatur):** 3 px Navy-Rahmen, 2 px Abstand (`outline: 3px solid #1F3A8A; outline-offset: 2px`). Nie entfernen.
+- **Fokus (Tastatur):** 3 px Rahmen mit 2 px Abstand. Nie entfernen.
+  Auf hellem Grund **Navy** (`outline: 3px solid #1F3A8A`), auf Rot, Footer und dunklen Flächen **Weiss** (`outline: 3px solid #FFFFFF`).
 - **Deaktiviert:** Grau `#E6E6EA`, Text `#636776`, kein Mauszeiger-Wechsel.
 - **Mindestgrösse:** 44 px hoch (Daumen!).
 - Beschriftung = Verb + was passiert: „Schnuppertraining anmelden“, nicht „Senden“ oder „Hier klicken“.
@@ -266,7 +269,9 @@ Höchstens drei Badges pro Karte.
 
 - Kontrast gemäss Tabelle in Kapitel 1.
 - Jede Seite hat genau **eine H1**, Überschriften ohne Sprünge (H2 → H3).
-- Ganze Seite mit der Tastatur bedienbar, Fokus immer sichtbar; „Zum Inhalt springen“-Link als erstes Element.
+- Ganze Seite mit der Tastatur bedienbar, Fokus immer sichtbar (Farbe je nach Grund, siehe 5.6); „Zum Inhalt springen“-Link als erstes Element.
+- Jede Seite hat die Bereiche `<header>`, `<main>` und `<footer>`.
+- Jede Seite enthält die Regel `[hidden]{display:none !important}`, damit ausgeblendete Teile wirklich verschwinden.
 - Seite funktioniert bei 200 % Zoom und auf 320 px Breite ohne seitliches Scrollen.
 - Bewegungen/Animationen nur dezent und mit `prefers-reduced-motion` abschaltbar.
 - Meldungen, die per JavaScript erscheinen, mit `role="status"` bzw. `aria-live`.
@@ -323,7 +328,8 @@ gemeinsame Datei `css/olv.css`, damit eine Änderung überall wirkt. Diese Namen
   /* Ecken und Schatten */
   --r-klein: 10px; --r-mittel: 14px; --r-gross: 20px; --r-pille: 999px;
   --schatten-box: 0 20px 50px rgba(0,0,0,.25);
-  --fokus: 3px solid #1F3A8A;
+  --fokus: 3px solid #1F3A8A;        /* auf hellem Grund */
+  --fokus-dunkel: 3px solid #FFFFFF; /* auf Rot, Footer, dunklen Flächen */
 }
 ```
 
@@ -339,4 +345,7 @@ Diese Punkte widersprechen den Regeln oben und werden bei der Umsetzung bereinig
 - Schriftgrössen 17, 18, 19, 21, 26, 28, 30, 36 px kommen vereinzelt vor → auf die Skala in Kapitel 2 runden.
 - Zwei fast gleiche Schwarztöne (`#1A1A1A` und `#1A1C24`) → nur noch `#1A1C24`.
 - H1 hat eine feste Grösse (76 px) und ist auf dem Handy zu gross → `clamp()` wie in Kapitel 10.
-- Gelb wird auf der Startseite mehrfach im selben Bildschirm verwendet (Hero-Button, Schritt „1“, Anmelde-Button) → pro Bildschirm nur einmal.
+- Fokus-Rahmen ist überall Navy und darum auf Rot und im Footer unsichtbar → dort Weiss.
+- `<main>` und „Zum Inhalt springen“ fehlen auf index, mitfahren und news-abo.
+- Gelb wird auf allen Seiten mehrfach im selben Bildschirm verwendet (z. B. Start: Hero-Button, Schritt „1“, Anmelde-Button, News-Box; Mitfahren: Umschalter und jedes „Platz anfragen“) → pro Bildschirm nur einmal.
+- H3 sind mal Navy, mal Rot, mal Schwarz → in Karten immer Navy.
