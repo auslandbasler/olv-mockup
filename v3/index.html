@@ -8,6 +8,39 @@
 @media(max-width:1050px){nav{display:none}.menu{display:block}.event{grid-template-columns:90px 1.5fr 1fr 1fr 42px}.ride{display:none}.stories{grid-template-columns:1fr 1fr}.story{font-size:19px}.hero>img{width:88%}.hero:after{background:linear-gradient(90deg,#102520 12%,#10252099 40%,transparent 70%)}}
 @media(max-width:760px){.wrap{width:89%}header .wrap{height:68px}header img{width:71px}.account{gap:16px}.account .link{display:none}.account .btn{min-height:40px;padding:0 12px;font-size:13px;gap:8px}.menu svg{width:26px;height:26px}.hero>img{width:100%;height:76%;object-position:49% top}.hero:after{background:linear-gradient(0deg,#102520 24%,transparent 74%),linear-gradient(48deg,#0d201e99,transparent 65%)}.hero .wrap{padding:210px 0 32px}.hero p{font-size:16px;max-width:330px}.eyebrow{font-size:10px;letter-spacing:1.5px}h1{font-size:clamp(50px,14vw,76px);margin:18px 0}.ctrl{top:16px;bottom:auto;gap:7px}.ctrl button{width:38px;height:38px}.track,.ctrl span{display:none}.actions{gap:16px;font-size:14px;flex-wrap:wrap;margin-top:22px}.actions .btn{padding:0 13px;gap:7px;min-height:48px}.block{padding:39px 0}.heading{align-items:start;gap:16px;flex-direction:column;margin-bottom:20px}.event{grid-template-columns:56px 1fr 30px;gap:4px 12px;padding:16px 0}.date{grid-row:span 3;display:block;font-size:30px;line-height:1}.date small{display:block;margin-top:5px}.date br{display:none}.event strong{font-size:17px}.meta{grid-column:2;font-size:14px}.meta svg{width:16px}.next{grid-area:1/3/4}.stories,.split{display:flex;flex-direction:column;align-items:stretch;gap:24px}.story:first-child{height:265px}.story:first-child>span{padding:52px 18px 18px;font-size:26px}.mobile{display:flex;position:fixed;bottom:0;background:white;left:0;right:0;justify-content:space-around;box-shadow:0 -1px 10px #0001;padding:8px 0 calc(7px + env(safe-area-inset-bottom));z-index:3}.mobile>*{font-size:11px;width:20%;text-align:center}.mobile svg{margin:0 auto 4px;display:block}footer{padding-bottom:105px}footer .row{flex-wrap:wrap}dialog{padding:24px}.choices button{font-size:14px;padding:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Kontraste auf wechselnden Fotos und hellen Flächen */
+:root{color-scheme:light}
+body,dialog{background:#fff;color:#101f32}
+.hero:after{background:linear-gradient(90deg,#0c201e 19%,rgba(7,23,26,.80) 34%,rgba(7,23,26,.64) 47%,transparent 62%),linear-gradient(0deg,#07171d70,transparent 35%)}
+.hero h1,.hero p,.hero .eyebrow,.hero .link{text-shadow:0 2px 6px #04151c80}
+.ctrl{background:#071922df;padding:6px 9px 6px 18px;border-radius:32px}
+.ctrl button{border-color:#e7edf1;background:#102732}
+.ctrl button:hover{background:#263f49}
+.track{background:#acbcc5}
+.story:first-child>span{padding-top:76px;background:linear-gradient(transparent,#071828e6 70px,#071828fa)}
+.story:first-child small{font-size:13px}
+.tag,.meta{color:#314052}
+.tag,.story small{font-size:12px}
+.ride,.choices button,dialog input,dialog select,dialog textarea{border:1px solid #687786}
+.ride:hover,.choices button:hover{border-color:var(--red)}
+.event{border-color:#b9c3cb}
+.dark button{border-color:#92a0ad}
+footer button:hover,.dark button:hover{color:var(--sun)}
+footer button{color:white}
+:focus-visible{outline:3px solid #0052a3;outline-offset:3px;box-shadow:0 0 0 3px white}
+.hero :focus-visible,.dark :focus-visible,footer :focus-visible{outline-color:var(--sun);box-shadow:0 0 0 3px #101f32}
+@media(min-width:761px) and (max-width:1050px){
+.hero:after{background:linear-gradient(90deg,#0c201e 12%,#07171acc 39%,#07171aa8 54%,transparent 71%)}
+.hero h1{font-size:7.8vw}
+.hero p{font-size:16px}
+}
+@media(max-width:760px){
+.hero:after{background:linear-gradient(180deg,transparent 95px,#07171a33 145px,#07171abc 206px,#07171ad4 350px,#102520 76%)}
+.ctrl{background:none;padding:0}
+.ctrl button{background:#071922ed}
+.story:first-child>span{font-size:24px;padding:64px 18px 18px;background:linear-gradient(transparent,#071828e6 60px,#071828fa)}
+.mobile{border-top:1px solid #acbac4;color:#101f32}
+}
 </style></head>
 <body id="start"><header><div class="wrap row"><a href="#start"><img src="../v2/img/logo-red.webp" alt="OLV Baselland"></a>
 <nav><a href="#mitmachen">Entdecken</a><button data-do="training">Training</button><a href="#agenda">Agenda</a><a href="#news">Aktuell</a><button data-do="club">Verein</button></nav>
