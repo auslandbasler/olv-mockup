@@ -14,7 +14,7 @@ header .wrap{height:94px;border-bottom:1px solid #d9dce2}header img{width:84px}n
 h1{font-size:min(7.35vw,112px);line-height:.98;font-weight:700;letter-spacing:-.035em;margin:28px 0 24px -.048em;white-space:nowrap}h1 span{color:var(--red)}
 .copy p{font-size:clamp(18px,1.43vw,22px);max-width:22em;width:92%;color:#30343e;line-height:1.48;letter-spacing:-.02em}
 .actions{display:flex;align-items:center;gap:28px;margin-top:34px}.actions .link{border-bottom:1px solid;padding:7px 0}.gallery{position:relative;isolation:isolate}.picture{position:relative;overflow:hidden;border-radius:32px;aspect-ratio:1.235;background:#e6e9ef}
-#photo{height:100%;object-position:50% 30%}.terrain{position:absolute;width:84%;height:100%;left:-46%;bottom:-27%;z-index:-1;opacity:.5;mask-image:radial-gradient(ellipse,#000 24%,transparent 70%)}.course{position:absolute;bottom:-6%;left:-20%;width:29%;height:auto;pointer-events:none;filter:drop-shadow(0 0 2px #fff)}
+#photo{height:100%;object-position:50% 30%}.course{position:absolute;bottom:-6%;left:-20%;width:29%;height:auto;pointer-events:none;filter:drop-shadow(0 0 2px #fff)}
 .ctrl{position:absolute;bottom:22px;right:22px;gap:8px}.ctrl span,.track{display:none}.ctrl button,.close,.next{width:45px;height:45px;border-radius:50%;background:white;color:var(--ink);display:grid;place-items:center}.ctrl button:hover,.close:hover,.next:hover{background:var(--red);color:white}.ctrl button:first-of-type{transform:rotate(180deg)}
 #agenda{border-top:1px solid #d9dce2;padding-top:42px}.heading{align-items:center}.heading>div{display:flex;gap:17px;align-items:center;flex-direction:row-reverse}.tag{margin:0;letter-spacing:.5px;color:#505460;font-size:12px;text-transform:none;font-weight:500}.tag:before,h2:after{display:none}h2{font-size:clamp(36px,3vw,50px);letter-spacing:-.025em}.heading .link{color:var(--ink);font-weight:600}.heading .link:hover{color:var(--red)}
 #events{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.event{padding:25px;border:1px solid #d9dce2;background:white;border-radius:22px;position:relative;transition:.2s}.event:hover{border-color:#737883;transform:translateY(-3px)}.date{color:var(--red);font-weight:700;font-size:15px}.event strong button{font-size:clamp(20px,1.7vw,27px);line-height:1.2;letter-spacing:-.02em;margin:22px 0 13px}.event strong button:after{content:'';position:absolute;inset:0;border-radius:22px}.next{position:absolute;right:18px;top:15px;background:#edf4ff;width:39px;height:39px}.meta,.details{display:flex;align-items:center;gap:7px;color:#343844;font-size:15px}.details{gap:16px;flex-wrap:wrap}.meta svg,.ride svg{width:17px;height:17px}.ride{position:relative;border-top:1px solid #d9dce2;margin-top:20px;padding:14px 0 0;width:100%;font-size:14px}
@@ -22,7 +22,7 @@ h1{font-size:min(7.35vw,112px);line-height:.98;font-weight:700;letter-spacing:-.
 @media(max-width:1050px){nav{display:none}.menu{display:block}.picture{aspect-ratio:1}.course{width:24%;left:-11%}.actions{gap:16px;font-size:14px}.actions .btn{padding:0 16px;gap:10px}.event{padding:20px}.details{gap:6px;flex-direction:column;align-items:start}.story{font-size:18px}.story:first-child>span{font-size:26px}.stories{grid-template-columns:1fr 1fr}.copy p{font-size:17px}}
 @media(max-width:800px){
 .wrap{width:89%}header .wrap{height:74px}header img{width:72px}.account{gap:18px}.account .link{display:none}.account .btn{min-height:40px;font-size:14px;padding:0 16px;gap:10px}.menu svg{width:26px;height:26px}
-.duo{display:flex;flex-direction:column;align-items:stretch;padding:32px 0 37px;gap:30px}.kicker{font-size:11px}.kicker svg{width:18px;height:18px}h1{font-size:min(15vw,86px);margin:16px 0}.copy p{width:100%;font-size:17px;max-width:28em}.actions{margin-top:22px;gap:20px}.actions .btn{min-height:48px}.picture{aspect-ratio:1.42;border-radius:22px}.course{width:34%;bottom:-9%;left:-5%}.terrain{left:40%;bottom:52%;width:60%;mask-image:linear-gradient(130deg,transparent 42%,#000)}.ctrl{bottom:14px;right:14px}.ctrl button{width:40px;height:40px}
+.duo{display:flex;flex-direction:column;align-items:stretch;padding:32px 0 37px;gap:30px}.kicker{font-size:11px}.kicker svg{width:18px;height:18px}h1{font-size:min(15vw,86px);margin:16px 0}.copy p{width:100%;font-size:17px;max-width:28em}.actions{margin-top:22px;gap:20px}.actions .btn{min-height:48px}.picture{aspect-ratio:1.42;border-radius:22px}.course{width:34%;bottom:-9%;left:-5%}.ctrl{bottom:14px;right:14px}.ctrl button{width:40px;height:40px}
 .block,#agenda{padding:36px 0}.heading{gap:10px;margin-bottom:22px}.heading>div{flex-direction:column;align-items:start;gap:5px}.heading .link{font-size:14px;gap:4px}h2{font-size:clamp(28px,7vw,35px)}#events{grid-template-columns:1fr;gap:12px}.details{flex-direction:row;gap:14px;flex-wrap:wrap}.event strong button{margin:16px 0 10px;font-size:22px}.ride{margin-top:15px}
 .stories,.split{display:flex;flex-direction:column;align-items:stretch;gap:24px}.story:first-child{height:265px}.story:first-child>span{padding:68px 18px 18px;font-size:25px}.story img{border-radius:14px}.dark button{min-height:50px}footer{padding-bottom:105px}footer .row{flex-wrap:wrap}.mobile{display:flex;position:fixed;bottom:0;background:white;left:0;right:0;justify-content:space-around;border-top:1px solid #bdc1ca;padding:9px 0 calc(8px + env(safe-area-inset-bottom));z-index:3}.mobile>*{font-size:11px;width:20%;text-align:center}.mobile svg{margin:0 auto 4px;display:block}dialog{padding:24px}.choices button{font-size:14px;padding:10px}}
 @media(max-width:370px){.actions{gap:12px}.actions .btn{padding:0 11px}.actions svg{width:16px}.heading{align-items:start;flex-direction:column}}
@@ -32,18 +32,44 @@ body{font-synthesis:none}.date,.tag,.meta,.eyebrow,.kicker,button,a{font-weight:
 .copy p{letter-spacing:0;text-wrap:balance}.tag{font-size:13px}.next{color:#00459e}.next:hover{color:white}
 .dark .eyebrow,.story:first-child small{color:#ffdc23}.dark button:hover,footer a:hover,footer button:hover{color:#ffdc23}
 footer{background:#0e1016}.ride:hover,.heading .link:hover{color:var(--red)}
+
+body{position:relative;isolation:isolate}.plain .course{display:none}
+#landscape{position:absolute;inset:0;pointer-events:none;background-position:center top;background-size:1440px 1680px;opacity:.145;z-index:0}
+.wrap{position:relative;z-index:1}
+.copy p,.meta,.kicker,nav,.tag,.heading,header .link,.actions .link,#route p,#result{ text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 7px #fff }
+.soft .heading,.soft .tag,.story:not(:first-child){text-shadow:0 0 4px #eff5ff}
+#contours{min-height:44px;display:inline-flex;align-items:center;gap:9px;font-size:15px}
+#contours[hidden]{display:none}
+#contours i{border:2px solid currentColor;width:36px;border-radius:20px;padding:3px;background:white;color:#474b56}
+#contours i:before{display:block;content:'';height:12px;width:12px;background:currentColor;border-radius:50%}
+#contours[aria-checked=true] i{background:#003d91;color:white;border-color:#003d91}
+#contours[aria-checked=true] i:before{margin-left:auto}
+.skip{position:absolute;left:8px;top:-150px;background:white;padding:14px;z-index:8}
+.skip:focus{top:8px}
+.choices button:not([aria-pressed=true]){background:white}
+.map{box-shadow:0 0 0 1px #ccd3de}
+.dark button:hover,footer button:hover,footer a:hover,.dark .eyebrow{color:#fff}
+.dark :focus-visible,footer :focus-visible{outline:3px solid #ffdc23;box-shadow:0 0 0 3px #101014}
+@media(max-width:1150px){nav{display:none}.menu{display:block}}
+@media(max-width:800px){
+.account .btn{display:none}#contours{font-size:14px}.account{gap:15px}
+#landscape{background-size:1080px 1260px;opacity:.115}
+body{scroll-padding-bottom:90px}html{scroll-padding-bottom:90px}}
+@media(prefers-contrast:more),(forced-colors:active),print{
+#landscape,#contours,.course{display:none!important}
+*{text-shadow:none!important}}
 </style></head>
-<body id="start"><header><div class="wrap row"><a href="#start"><img src="../v2/img/logo-red.webp" alt="OLV Baselland"></a>
+<body id="start"><a class="skip" href="#inhalt">Zum Inhalt</a><div id="landscape" hidden aria-hidden="true"></div><header><div class="wrap row"><a href="#start"><img src="../v2/img/logo-red.webp" alt="OLV Baselland"></a>
 <nav><a href="#mitmachen">Einstieg</a><button data-do="training">Training</button><a href="#agenda">Agenda</a><a href="#news">Aktuell</a><button data-do="club">Verein</button></nav>
-<div class="account row"><button class="link" data-do="intern"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2q0-5 8-5t8 5v2"/></svg> Intern</button><a href="#mitmachen" class="btn">Mitmachen <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><button class="menu" data-do="menu" aria-label="Menü öffnen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
-<main><section class="intro"><div class="wrap duo">
+<div class="account row"><button id="contours" role="switch" aria-checked="false" hidden>Höhenkurven<i aria-hidden="true"></i></button><button class="link" data-do="intern"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2q0-5 8-5t8 5v2"/></svg> Intern</button><a href="#mitmachen" class="btn">Mitmachen <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><button class="menu" data-do="menu" aria-label="Menü öffnen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<main id="inhalt" tabindex="-1"><section class="intro"><div class="wrap duo">
 <div class="copy"><div class="kicker"><svg viewBox="0 0 28 26" aria-hidden="true"><path stroke-width="3" d="M14 2 26 24H2Z"/></svg>OLV Baselland</div>
 <h1>Dein Lauf.<br><span>Deine Route.</span></h1>
 <p>Orientierungslauf im Baselbiet. Wir laufen mit Karte und Kompass durch Wald und Stadt. Komm mit!</p>
 <div class="actions"><a class="btn" href="#mitmachen">Gratis schnuppern <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><button class="link" data-do="training">Trainings <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div>
 
 </div>
-<div class="gallery"><svg aria-hidden="true" class="terrain" viewBox="0 0 540 440"><g stroke="#acbfe0" stroke-width="1.1"><path transform="translate(0 0)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(10 -4)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(20 -8)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(30 -12)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(40 -16)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(50 -20)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(60 -24)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(70 -28)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(80 -32)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(90 -36)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(100 -40)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(110 -44)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(120 -48)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(130 -52)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(140 -56)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(150 -60)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(160 -64)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(170 -68)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(180 -72)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(190 -76)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(200 -80)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(210 -84)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(220 -88)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(230 -92)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(240 -96)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(250 -100)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/><path transform="translate(260 -104)" d="M-21 510C-48 402 198 411 152 289S68 192 155 124 185 98 227 52 190 -20 246 -68"/></g></svg><div class="picture"><img id="photo" src="../v2/img/foto/kind-am-posten.webp" alt="Junge Läuferin im blau-gelben Vereinsdress am OL-Posten"><div class="ctrl"><span id="count">01</span><div class="track"><i id="progress"></i></div><span>03</span><button aria-label="Vorheriges Foto" data-do="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><button aria-label="Nächstes Foto" data-do="next"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div>
+<div class="gallery"><div class="picture"><img id="photo" src="../v2/img/foto/kind-am-posten.webp" alt="Junge Läuferin im blau-gelben Vereinsdress am OL-Posten"><div class="ctrl"><span id="count">01</span><div class="track"><i id="progress"></i></div><span>03</span><button aria-label="Vorheriges Foto" data-do="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><button aria-label="Nächstes Foto" data-do="next"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div>
 </div>
 <svg class="course" aria-hidden="true" viewBox="0 0 220 170"><g stroke-width="3" stroke="#d6001c"><path d="M16 158 18 130 41 146Z M39 138 110 86 M132 75 172 64"/><circle cx="121" cy="80" r="12"/><circle cx="188" cy="59" r="16"/><circle cx="188" cy="59" r="11"/></g></svg></div>
 </div></section>
@@ -98,4 +124,59 @@ if(k.startsWith('story')){let s=document.querySelectorAll('.story')[i];return sh
 if(/^r\d/.test(k)){document.querySelectorAll('.choices button').forEach((el,j)=>el.setAttribute('aria-pressed',j===i));$('#line').setAttribute('d',['M60 170L99 84 209 51 325 40 440 150','M60 170L440 150','M60 170L113 240 235 276 356 247 440 150'][i]);$('#result').textContent=['Nordweg · ca. 460 m. Du folgst dem Weg und sparst Höhenmeter. Achte auf den Knick vor dem Posten.','Direkt · ca. 380 m. Die kürzeste Strecke führt über den Hügel. Die engen Höhenkurven bedeuten einen steilen Anstieg.','Südweg · ca. 450 m. Ein gut erkennbarer Weg mit wenig Steigung. Du kannst bis zum Posten durchlaufen.'][i]}
 })
 const session=new Set()
+/* Schematisches, periodisches Relief. Die Kurven sind reine Dekoration. */
+function contourTile(){
+  const tile=document.createElement('canvas'), w=1440,h=1680, step=6
+  tile.width=w*2;tile.height=h*2
+  const ctx=tile.getContext('2d')
+  ctx.scale(2,2)
+  const {sin,cos,PI}=Math
+  function elevation(x,y){
+    const u=x*2*PI/w,v=y*2*PI/h
+    const a=u+.36*sin(v*2)+.09*cos(3*u+v)+.03*sin(5*u-4*v)
+    const b=v+.27*cos(u*2)+.12*sin(2*u-3*v)+.03*sin(6*v+u*4)
+    return 1.24*sin(2*a+b)+.9*cos(2*b-a)+.43*sin(3*b+2*a)+.19*cos(4*a-3*b)+.1*sin(6*a+b)
+  }
+  ctx.strokeStyle='#6883a9';ctx.lineCap='round'
+  const paths=[new Path2D(),new Path2D()]
+  const row=y=>Array.from({length:1+w/step},(_,i)=>elevation(i*step,y))
+  let top=row(0)
+  for(let y=0;y<h;y+=step){
+    const bottom=row(y+step)
+    for(let i=0;i<w/step;i++){
+      const x=i*step,z=[top[i],top[i+1],bottom[i+1],bottom[i]]
+      const lo=Math.ceil(Math.min(...z)/.26),hi=Math.floor(Math.max(...z)/.26)
+      for(let k=lo;k<=hi;k++){
+        const level=k*.26,points=[]
+        for(let j=0;j<4;j++){
+          const s=z[j],t=z[(j+1)%4]
+          if((s<level)===(t<level))continue
+          const d=step*(level-s)/(t-s)
+          points.push([[x+d,y],[x+step,y+d],[x+step-d,y+step],[x,y+step-d]][j])
+        }
+        const path=paths[k%5===0?1:0]
+        if(points.length===4 && (z.reduce((a,b)=>a+b)/4<level)===(z[0]<level))points.unshift(points.pop())
+        for(let n=0;n<points.length;n+=2){path.moveTo(...points[n]);path.lineTo(...points[n+1])}
+      }
+    }
+    top=bottom
+  }
+  ctx.lineWidth=1;ctx.stroke(paths[0]);ctx.lineWidth=1.65;ctx.stroke(paths[1])
+  return 'url('+tile.toDataURL()+')'
+}
+const landscape=document.getElementById('landscape'),toggle=document.getElementById('contours')
+const contrast=matchMedia('(prefers-contrast: more), (forced-colors: active)')
+let preferred=true
+try{preferred=localStorage.getItem('olvD.relief')!=='off'}catch{}
+function applyRelief(){
+  const enabled=preferred&&!contrast.matches
+  if(enabled&&!landscape.style.backgroundImage)landscape.style.backgroundImage=contourTile()
+  landscape.hidden=!enabled
+  toggle.hidden=contrast.matches
+  document.body.classList.toggle("plain",!enabled)
+  toggle.setAttribute('aria-checked',String(enabled))
+}
+toggle.onclick=()=>{preferred=!preferred;applyRelief();try{localStorage.setItem('olvD.relief',preferred?'on':'off')}catch{}}
+contrast.addEventListener('change',applyRelief)
+applyRelief()
 </script></body></html>
